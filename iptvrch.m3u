@@ -1082,7 +1082,7 @@ http://bsttv.bonus-tv.ru/cdn/salyam/playlist.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://svoetv.mediacdn.ru/cdn/svoetv/index.m3u8
 
-#EXTINF:-1 group-title="Региональные" tvg-id="svoyo-tv-stavropol",Своё ТВ Ставрополь
+#EXTINF:-1 group-title="Региональные" tvg-id="tavria",Таврия ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://rtpmedia-pull-hls.cdnvideo.ru/rtpmedia-pull/stream1/playlist.m3u8
 
