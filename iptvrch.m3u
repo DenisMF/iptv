@@ -104,7 +104,7 @@ https://bl.rutube.ru/livestream/d0c0d69362edfbe706cb82d973439bb5/index.m3u8?s=1_
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=b3s_17FkGRK8z6vg8UyU9A&e=2096190137&scheme=https
 
-#EXTINF:-1 group-title="Эфирные" tvg-id="vsio-tv" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/cq5q1vrir4sqiatbghsg.png" channelId="211" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Всё ТВ HD
+#EXTINF:-1 group-title="Эфирные" tvg-id="no_epg" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/cq5q1vrir4sqiatbghsg.png" channelId="211" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Всё ТВ HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_VSETVHD/variant.m3u8
 
@@ -206,7 +206,7 @@ https://bl.rutube.ru/livestream/3bbbfe178e58ca0830a701e0624f20d8/index.m3u8?s=S3
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/601ca3d760de90391c18772e43d5190e/index.m3u8?s=cg6ilktjRyiqPx7t5aTSiw&e=2096159033&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2025-01-16/54/91/5491a84433b5414ab2ef20790aeb50f1.jpg?width=300",ТМК
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-01-16/54/91/5491a84433b5414ab2ef20790aeb50f1.jpg?width=300",ТМК
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/740503607d216b5d467694a1e8fb39a8/index.m3u8?s=OjJe5P4aQ3dunOTyE2lBVg&e=2096159022&scheme=https
 
@@ -286,11 +286,11 @@ https://bl.rutube.ru/livestream/9927a61345cbec5aac6558f6c5454d61/index.m3u8?s=Jg
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/0115cdc35fb5234242a89de98137dca9/index.m3u8?s=GAKCJbrxxK4UfiMtu_HBHA&e=2096159054&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-id="impuls-sewera" tvg-logo="https://pic.rtbcdn.ru/video/13/7a/137a45eae1a2345ebe4e08ea452df4f0.jpg?width=300",Импульс Севера
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/13/7a/137a45eae1a2345ebe4e08ea452df4f0.jpg?width=300",Импульс Севера
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/342a3e4f3c9bb0d7830a52af0d956c44/index.m3u8?s=9KGZfWxcWSKRKMLYZx7hdA&e=2096159051&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/cc/6b/cc6b0d0c3499421eea3a2540b5d87ed0.jpg?width=300",БТВ
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/cc/6b/cc6b0d0c3499421eea3a2540b5d87ed0.jpg?width=300",БТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/671239d68ada3000a154a68efa0c7813/index.m3u8?s=0t1GrB8aMxaasExx3o2Lzw&e=2096159053&scheme=https
 
@@ -334,7 +334,7 @@ https://bl.rutube.ru/livestream/f6160b4e48cb32b4d5438c66c83b69dc/index.m3u8?s=uw
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/37d722b7752cd193a3f94d71cc9d60f5/index.m3u8?s=5_tx_KfDMSe49OBVWj0cyQ&e=2096159031&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2025-04-30/e4/8f/e48ff4dbc78a47d9a8d7b59faac55f97.jpg?width=300",Сангат
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-04-30/e4/8f/e48ff4dbc78a47d9a8d7b59faac55f97.jpg?width=300",Сангат
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/dce1080977de5e89dcbd1dd24d014b4e/index.m3u8?s=5mJ4amOBu5lgXQ1T0dnVTw&e=2096159021&scheme=https
 
@@ -358,7 +358,7 @@ https://bl.rutube.ru/livestream/673b559e08f8b99d65a4e8fbbceb911b/index.m3u8?s=3c
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/067561b5754d0b7844762fa92939716b/index.m3u8?s=HvHaCu3bs8VyQ4qdWuR70g&e=2096159018&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-09/b4/22/b422cb51aae61c450e29574b06685ba1.jpg?width=300",Невский проспект онлайн веб-камера Санкт-Петербург
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-09/b4/22/b422cb51aae61c450e29574b06685ba1.jpg?width=300",Невский проспект онлайн веб-камера Санкт-Петербург
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/746aa7922a210086f18daff094a5e63d/index.m3u8?s=BoRDJuJ3GQ7--ycDFxN5-Q&e=2096206563&scheme=https
 
@@ -382,19 +382,19 @@ https://bl.rutube.ru/livestream/da760ca73396be9f7bc1589dba81036b/index.m3u8?s=jf
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/b68e4526d60f0945b36853edee93aca8/index.m3u8?s=coZ3ig_wFvRzRddHzTNSkg&e=2096206819&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2026-04-29/e1/a0/e1a030ca047e1e5df368a40950c5eea1.jpg?width=300",Калининградский зоопарк. Насыщенная жизнь трубкозуба Теренса
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-04-29/e1/a0/e1a030ca047e1e5df368a40950c5eea1.jpg?width=300",Калининградский зоопарк. Насыщенная жизнь трубкозуба Теренса
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/99e5a191615a398b5fd3c1d6020c07f1/index.m3u8?s=i35VrEO217S7oynOJttOfQ&e=2096201871&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-08/ac/b2/acb28e70a2aedf063e092542befbd3d3.jpg?width=300",Калининградский зоопарк. Наблюдаем за выдрами
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-08/ac/b2/acb28e70a2aedf063e092542befbd3d3.jpg?width=300",Калининградский зоопарк. Наблюдаем за выдрами
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e00423314d16d4696640a39963cc8be3/index.m3u8?s=-fpKLhLoNdlj2Mc-Fuqzeg&e=2096201939&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-10/3c/c7/3cc7a9b9143624b88fbab52b1d3d8a05.jpg?width=300",Невский пр. Аничков дворец онлайн Санкт-Петербург
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-10/3c/c7/3cc7a9b9143624b88fbab52b1d3d8a05.jpg?width=300",Невский пр. Аничков дворец онлайн Санкт-Петербург
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/a996e6508b2ff81cd523dae2d14f7bf6/index.m3u8?s=gd1Y7IPTT9Cy6OwFnveEmQ&e=2096201988&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-23/0b/0e/0b0e398a6f8c698fb107b1019ea997bc.jpg?width=300",Загородный проспект онлайн веб-камера Санкт-Петербург
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-23/0b/0e/0b0e398a6f8c698fb107b1019ea997bc.jpg?width=300",Загородный проспект онлайн веб-камера Санкт-Петербург
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/92e79cc0d122fb94647b79d4e7778773/index.m3u8?s=-b0GBdzHepKWzcvbUJ7kxw&e=2096206926&scheme=https
 
@@ -402,7 +402,7 @@ https://bl.rutube.ru/livestream/92e79cc0d122fb94647b79d4e7778773/index.m3u8?s=-b
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/7748a2530116682fa185a156ce1d09a3/index.m3u8?s=TmQJVeultEKHdUb2ZP1-eQ&e=2096206956&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-24/5b/c8/5bc845ae94af4fbf678737923f35631f.jpg?width=300",Дворцовый мост и панорама Невы онлайн веб-камера Санкт-Петербург
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-24/5b/c8/5bc845ae94af4fbf678737923f35631f.jpg?width=300",Дворцовый мост и панорама Невы онлайн веб-камера Санкт-Петербург
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/86e2f45785378c866d212e7f5f5447b0/index.m3u8?s=T82kbWkHnu8_ATa8mEF5_g&e=2096206995&scheme=https
 
@@ -410,7 +410,7 @@ https://bl.rutube.ru/livestream/86e2f45785378c866d212e7f5f5447b0/index.m3u8?s=T8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/ed40abd9d832e9f91ea0e0b0fde36e44/index.m3u8?s=MUJN4osP_QJEzhYCZWomvg&e=2096207036&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-29/1c/cd/1ccd55cd3d235f8bcd0f7bb7dc707dc3.jpg?width=300",Легендарный крейсер «Аврора» онлайн веб-камера Санкт-Петербург
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-29/1c/cd/1ccd55cd3d235f8bcd0f7bb7dc707dc3.jpg?width=300",Легендарный крейсер «Аврора» онлайн веб-камера Санкт-Петербург
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/2c5000420be8aa08a969a21614e2d33e/index.m3u8?s=s5PKaA67Dq5zstK6UoGfhQ&e=2096207071&scheme=https
 
@@ -418,7 +418,7 @@ https://bl.rutube.ru/livestream/2c5000420be8aa08a969a21614e2d33e/index.m3u8?s=s5
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/047d8b76295c88df33da226a057f2492/index.m3u8?s=R5Y5GPZNbQ87nC4LPcVVEw&e=2096207112&scheme=https
 
-#EXTINF:-1 group-title="Региональные"  tvg-logo="https://pic.rtbcdn.ru/video/2026-09-05/ba/6d/ba6dce8c3abb9eed322c61f4e3adc247.jpg?width=300",Гостиный двор онлайн веб-камера Невский проспект и Садовая улица
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-05/ba/6d/ba6dce8c3abb9eed322c61f4e3adc247.jpg?width=300",Гостиный двор онлайн веб-камера Невский проспект и Садовая улица
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/1217bd14907ff59c5c64bcc4cbe1af41/index.m3u8?s=k9PsmHRE7ZQRvWtbN7MM9g&e=2096207183&scheme=https
 
@@ -558,7 +558,7 @@ http://rt-ural-chel-htlive.cdn.ngenix.net/hls/CH_R02_OTT_URAL1/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-uude-htlive.cdn.ngenix.net/hls/CH_R01_ATVMEDIA/variant.m3u8
 
-#EXTINF:-1 tvg-id="atv-stavropol" group-title="Региональные" channelId="1775" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",АТВ-Ставрополь
+#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" channelId="1775" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",АТВ-Ставрополь
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-stavr-htlive.cdn.ngenix.net/hls/CH_R01_ATV/variant.m3u8
 
@@ -606,7 +606,7 @@ http://rt-ct-bryansk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_CT_BRYANSK_BRGRUBER/va
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-lipetsk-htlive.cdn.ngenix.net/hls/CH_R01_VOTTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="vektor-24" tvg-name="Вектор 24" group-title="Региональные" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Вектор 24
+#EXTINF:-1 tvg-id="no_epg" tvg-name="Вектор 24" group-title="Региональные" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Вектор 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R02_VEKTOR24_GUBK/variant.m3u8
 
@@ -678,7 +678,7 @@ http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R01_OTT_PERVIYSOVETSKIY/variant.
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R01_KTVLUCH/variant.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" tvg-logo="https://kamchatka1.tv/wp-content/uploads/2020/11/logo-300x121.png"  catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Камчатка 1 HD
+#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" tvg-logo="https://kamchatka1.tv/wp-content/uploads/2020/11/logo-300x121.png" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Камчатка 1 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s14131.cdn.ngenix.net/hls/CH_R41_OTT_DV_KAM_KAMCHATKA/variant.m3u8
 
@@ -722,7 +722,11 @@ http://s34351.cdn.ngenix.net/hls/CH_R14_OTT_DV_YKT_MAMONT/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R04_OTT_MIG_TV_URAL_YNF/variant.m3u8
 
-#EXTINF:-1 tvg-id="muravlenko24" group-title="Региональные" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муравленко 24
+#EXTINF:-1 group-title="Региональные" tvg-id="moskva-24",Москва 24
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://stream.smotrim.ru/hls/moscow_24/playlist.m3u8?entity=channel&id=76&sign=e8e1bc15ce94ee7718ef8948500e5d21
+
+#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муравленко 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_MURAVLENKO_24/variant.m3u8
 
@@ -1046,10 +1050,6 @@ http://cdn-01.bonus-tv.ru:80/tvm_edge/tracks-v1a1/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://cdn-01.bonus-tv.ru:80/Kaleidoskop_edge/index.m3u8
 
-#EXTINF:-1 group-title="Региональные" tvg-id="moskva-24",Москва 24
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://stream.smotrim.ru/hls/moscow_24/playlist.m3u8?entity=channel&id=76&sign=e8e1bc15ce94ee7718ef8948500e5d21
-
 
 
 #EXTINF:-1 tvg-id="2na2-pl2" group-title="Региональные плюс" channelId="14" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",2x2 (+2)
@@ -1168,7 +1168,7 @@ http://zabava-htlive.cdn.ngenix.net/hls/CH_NTV_4/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R03_NTV_IRKUTSK/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv-pl6" group-title="Региональные плюс" channelId="6" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+6)
+#EXTINF:-1 tvg-id="ntv-pl7" group-title="Региональные плюс" channelId="6" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-chita-htlive.cdn.ngenix.net/hls/CH_R03_NTV_CHITA/variant.m3u8
 
@@ -1686,11 +1686,11 @@ http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R01_OMSKTV/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-bul-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_BUL_TOLK/variant.m3u8
 
-#EXTINF:-1 group-title="Новости" tvg-id="impuls-sewera" tvg-logo="https://pic.rtbcdn.ru/video/13/7a/137a45eae1a2345ebe4e08ea452df4f0.jpg?width=300" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Импульс Севера
+#EXTINF:-1 group-title="Новости" tvg-id="no_epg_news" tvg-logo="https://pic.rtbcdn.ru/video/13/7a/137a45eae1a2345ebe4e08ea452df4f0.jpg?width=300" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Импульс Севера
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R02_IMPULS_NBK/variant.m3u8
 
-#EXTINF:-1 group-title="Новости" tvg-logo="https://pic.rtbcdn.ru/video/cc/6b/cc6b0d0c3499421eea3a2540b5d87ed0.jpg?width=300",БТВ
+#EXTINF:-1 group-title="Новости" tvg-id="no_epg_news" tvg-logo="https://pic.rtbcdn.ru/video/cc/6b/cc6b0d0c3499421eea3a2540b5d87ed0.jpg?width=300",БТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/671239d68ada3000a154a68efa0c7813/index.m3u8?s=mnzRCFHIsALTi-pkehs6yQ&e=2096215378&scheme=https
 
@@ -1722,7 +1722,7 @@ http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e553770139adc990ee5f54972ff4121b/index.m3u8?s=PwaOA5R7amzCT_5AYX9JXg&e=2096192475&scheme=https
 
-#EXTINF:-1 group-title="Новости" tvg-id="tsargrad" tvg-logo="https://pic.rtbcdn.ru/video/59/f3/59f30518fabc2e0145c2e6d27cbc23df.jpg?width=300",Царьград
+#EXTINF:-1 group-title="Новости" tvg-id="no_epg_news" tvg-logo="https://pic.rtbcdn.ru/video/59/f3/59f30518fabc2e0145c2e6d27cbc23df.jpg?width=300",Царьград
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/91815da4edb167b5bd617bae490e57da/index.m3u8?s=RyqdXh62DRGsUhB83o_FKA&e=2096159015&scheme=https
 
@@ -1738,7 +1738,7 @@ https://bl.rutube.ru/livestream/f6a6d5c955180d0d0f80c66d0b6150d3/index.m3u8?s=nH
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f372aa2aff09518d050ecdf70956012c/index.m3u8?s=nSksftrSTDvJq0cvV3EGKA&e=2096159025&scheme=https
 
-#EXTINF:-1 group-title="Новости" tvg-logo="https://pic.rtbcdn.ru/video/44/a7/44a7aef1947a73af98759ed6d8e81caa.jpg?width=300",ОСН ТВ
+#EXTINF:-1 group-title="Новости" tvg-id="no_epg_news" tvg-logo="https://pic.rtbcdn.ru/video/44/a7/44a7aef1947a73af98759ed6d8e81caa.jpg?width=300",ОСН ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/1f550a23c44ec7f287324b0b3e4f5a29/index.m3u8?s=_Q_nK9bEAnnRk5vNP6tyYg&e=2096194496&scheme=https
 
@@ -1824,7 +1824,7 @@ http://zabava-htlive.cdn.ngenix.net/hls/CH_MIR/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MUZTV/variant.m3u8
 
-#EXTINF:-1 group-title="Развлекательные" tvg-id="rutube-tv" tvg-logo="https://pic.rtbcdn.ru/video/2025-04-09/e4/ef/e4ef29d8b167677392a51f5cf430b38f.jpg?width=300",RUTUBE TV
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-04-09/e4/ef/e4ef29d8b167677392a51f5cf430b38f.jpg?width=300",RUTUBE TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/9ae8e8a6dc58bdad66190475f9872ecd/index.m3u8?s=v28B5VMsQZ-Up5sMJgFfXQ&e=2096159006&scheme=https
 
@@ -1892,7 +1892,7 @@ https://bl.rutube.ru/livestream/f712ae5ff3db23ec09b3674133d44daa/index.m3u8?s=Fv
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/406973c72e9d0449feef05ef7811ad01/index.m3u8?s=aEzG4dB2HZker2cHhsyjAA&e=2096159005&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-id="detskoe-radio" tvg-logo="https://pic.rtbcdn.ru/video/ff/ae/ffae8e578d22efca1b88ddfbde2b77ec.jpg?width=300",Детское радио
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/video/ff/ae/ffae8e578d22efca1b88ddfbde2b77ec.jpg?width=300",Детское радио
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/bf296006751f4344e359b3b5dc70be25/index.m3u8?s=fCTi83ypABa8x6BI3IMvZQ&e=2096195516&scheme=https
 
@@ -1916,11 +1916,11 @@ https://bl.rutube.ru/livestream/89e4d6310399df1d824f861e4b312b49/index.m3u8?s=d3
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/ee6a3d5ba98066c2aaace3c428a3170c/index.m3u8?s=zCFnrXKuImsdLWpT_6jL5g&e=2096195829&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-id="sony-cine" tvg-logo="https://pic.rtbcdn.ru/video/2025-08-08/0c/86/0c865ab946525f93ac0dda617a8abefd.jpg?width=300",Sony Cine
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2025-08-08/0c/86/0c865ab946525f93ac0dda617a8abefd.jpg?width=300",Sony Cine
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/053ac917a4334e240103ca55941f869f/index.m3u8?s=oeeNSDieqdcVlG2vrUnnXg&e=2096195869&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-id="telemundo" tvg-logo="https://pic.rtbcdn.ru/video/2025-01-10/44/7e/447edaefe1cefedad57f499e137f5a68.jpg?width=300",Telemundo TV
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-01-10/44/7e/447edaefe1cefedad57f499e137f5a68.jpg?width=300",Telemundo TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/d080f8ee5c63ea2ba83bd6d2969d1e84/index.m3u8?s=xWm2bXk1wtR_axLJZ1Z-VA&e=2096195910&scheme=https
 
@@ -1956,39 +1956,39 @@ https://bl.rutube.ru/livestream/21f3993ed8291b70208aa06c982c731f/index.m3u8?s=K9
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/7c3d1a4cc0b4dff1176aa2dbb0b90000/index.m3u8?s=xelQ9XmKXFt1HUvv_2f1Ug&e=2096158992&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/ca/a5/caa5c9301410d6df8f8b27998305f9eb.jpg?width=300",Лучшие Комедийные Фильмы
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/ca/a5/caa5c9301410d6df8f8b27998305f9eb.jpg?width=300",Лучшие Комедийные Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/7758ac4d77fac95e187144ee2c8b368d/index.m3u8?s=9svWJwxS6m7hc8Avq682XA&e=2096158992&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-21/09/35/0935e4132f01e8643086341c2a597a95.jpg?width=300",Amazon Prime Video Live
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-21/09/35/0935e4132f01e8643086341c2a597a95.jpg?width=300",Amazon Prime Video Live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/99f8f1d827641b766de62fe9023642fa/index.m3u8?s=jnTCocjfonBMkWl3FrgWDQ&e=2096159000&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-21/73/d0/73d04308984b0ccdfd3e64def993519e.jpg?width=300",Твой кинотеатр
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-21/73/d0/73d04308984b0ccdfd3e64def993519e.jpg?width=300",Твой кинотеатр
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e08e513c4e33f52fce3a975b5cb6932c/index.m3u8?s=r9EhbQde07GMC-1OPK0SHw&e=2096158993&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-26/5f/5f/5f5f4258f912baf2c5a5c0a07550183a.jpg?width=300",Вселенная Marvel
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-26/5f/5f/5f5f4258f912baf2c5a5c0a07550183a.jpg?width=300",Вселенная Marvel
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/3abeb7577fd38ac4b8130bb8e03418f2/index.m3u8?s=W8oDFSLn4BEqdWoK3XseBA&e=2096158989&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-27/c1/58/c158f2953bf501c79015111beffbc606.jpg?width=300",Вселенная Гарри Поттера
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-27/c1/58/c158f2953bf501c79015111beffbc606.jpg?width=300",Вселенная Гарри Поттера
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f6a3656e5ef574982994ddf2e5003341/index.m3u8?s=fz-ZAo1yyeTTXf3UrhWMXg&e=2096158988&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-28/66/0b/660b249cc8ae5b083c3f6a6f9761ad75.jpg?width=300",Вселенная Звездных Войн
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-28/66/0b/660b249cc8ae5b083c3f6a6f9761ad75.jpg?width=300",Вселенная Звездных Войн
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/dcd36c7833f9431e6e6c902515c6c3ac/index.m3u8?s=8Mt879HCzy5un8xY1pjgeg&e=2096158994&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-02/f3/6a/f36a09e79444ed3436bfd55907095b31.jpg?width=300",Лучшие Драматические Фильмы
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-02/f3/6a/f36a09e79444ed3436bfd55907095b31.jpg?width=300",Лучшие Драматические Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/680dfe110840cf882437082b948578d6/index.m3u8?s=BdVnPewbFJQHueu_kw9tfw&e=2096159003&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-23/3d/bf/3dbf4826992062aede34c24be9ae9b3c.jpg?width=300",Apple TV+ Live
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-23/3d/bf/3dbf4826992062aede34c24be9ae9b3c.jpg?width=300",Apple TV+ Live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/74bb437ef478a52f42198c50d4241dc7/index.m3u8?s=UuuDf5rrbgydASnE-evu_w&e=2096159005&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-02/e0/04/e00430cb17c2537d11eb3a0bd6722afe.jpg?width=300",Фильмач
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-02/e0/04/e00430cb17c2537d11eb3a0bd6722afe.jpg?width=300",Фильмач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/300560a65014ec501a25b1f79df9ad90/index.m3u8?s=OMI-3JXcCXRRlfCiFGAYuQ&e=2096158999&scheme=https
 
@@ -1996,67 +1996,67 @@ https://bl.rutube.ru/livestream/300560a65014ec501a25b1f79df9ad90/index.m3u8?s=OM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/4196566bc9c3b7b854074ad1a9a2db36/index.m3u8?s=0J2HJWZNo6Q8GWg4Kkit_g&e=2096196549&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-22/c4/b5/c4b5532615d00561704f79b6ca6ed7c1.jpg?width=300",Вселенная Рика и Морти
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-22/c4/b5/c4b5532615d00561704f79b6ca6ed7c1.jpg?width=300",Вселенная Рика и Морти
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/478a825bfd784e1e9de08ceceb3d2121/index.m3u8?s=lYN04M2pnNMvc1kbXp-gw&e=2096158999&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-18/2b/54/2b542ef6e1b644244296338f14173661.jpg?width=300",Мультач
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-18/2b/54/2b542ef6e1b644244296338f14173661.jpg?width=300",Мультач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/76de13007ff82a001f786f148e9fd39a/index.m3u8?s=zKQFJGKbGUpTNX01kB_Wdw&e=2096159004&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/51/5b/515ba20c74cb650d45b3d81f1e50f540.jpg?width=300",Анимач
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/51/5b/515ba20c74cb650d45b3d81f1e50f540.jpg?width=300",Анимач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/b3019a8983105f5e33f038246f860c32/index.m3u8?s=ke0yL3nxYRpXUDpB4hwPCQ&e=2096159007&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/a8/94/a894fa3bcad2e25253bb7f311f2da823.jpg?width=300",Дорамы без перерыва
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/a8/94/a894fa3bcad2e25253bb7f311f2da823.jpg?width=300",Дорамы без перерыва
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/5e3edd063411550ed6b67a8c0d7c96ea/index.m3u8?s=DaOkEPFXMBuS5Z1oO-L_Mg&e=2096159006&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/9b/a0/9ba0916de7dd6c488248223ac405353d.jpg?width=300",Индийские фильмы и сериалы
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/9b/a0/9ba0916de7dd6c488248223ac405353d.jpg?width=300",Индийские фильмы и сериалы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/8b077d20877c0cd70b5bc4a090b9f37e/index.m3u8?s=Ng5SEII_ext08nu3wC64vw&e=2096159006&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/21/06/21063442854de9f84726f9e4520383bf.jpg?width=300",Турецкие фильмы и сериалы
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/21/06/21063442854de9f84726f9e4520383bf.jpg?width=300",Турецкие фильмы и сериалы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/2814e12b4ef6c528967736441c2e2803/index.m3u8?s=wDesPBk9aOKKm6B4M_hgAA&e=2096159037&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/3b/47/3b47709d219aefcf7946b80a3ca32cd8.jpg?width=300",Латиноамериканские фильмы и сериалы
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/3b/47/3b47709d219aefcf7946b80a3ca32cd8.jpg?width=300",Латиноамериканские фильмы и сериалы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/4d06d4d152d087f3792a5b15dc729562/index.m3u8?s=bzMO6hszxyI1_x5BzhkSdg&e=2096159027&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/3d/b3/3db36fb9a1d796bc13f72105222b988a.jpg?width=300",Музач
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_music" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/3d/b3/3db36fb9a1d796bc13f72105222b988a.jpg?width=300",Музач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e7e04192431a24a750fd8704fa221461/index.m3u8?s=UGBcELHgETC68QhtTlFtNg&e=2096159036&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-28/ed/c3/edc380ef9dba0a64686651a8cba23b50.jpg?width=300",Вселенная Властелина колец
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-28/ed/c3/edc380ef9dba0a64686651a8cba23b50.jpg?width=300",Вселенная Властелина колец
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/6f99d2a36810a41acc8f66af25441ae3/index.m3u8?s=RQkbfnLsBqlgfYbDF6JVJg&e=2096218319&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-01/ef/87/ef87463ec5f8ecd3179dee870ca6230b.jpg?width=300",Вселенная DC
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-01/ef/87/ef87463ec5f8ecd3179dee870ca6230b.jpg?width=300",Вселенная DC
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/31cd70d4054fbbde3b169d9a6972515c/index.m3u8?s=G-h4YOmzJ6gX1ZhtD_0xSw&e=2096159002&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-07/1b/0b/1b0b3e946ffe7f4c6ba2e73e588712e0.jpg?width=300",Мультаташечки
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-07/1b/0b/1b0b3e946ffe7f4c6ba2e73e588712e0.jpg?width=300",Мультаташечки
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/25a96d214a176541fba1d342ac760ee9/index.m3u8?s=CEQwNbKaZUCOZZU_sJD-qg&e=2096159001&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-26/32/b2/32b2cc6484bb0e9dcd61ab154296b4a0.jpg?width=300",FON TV
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_music" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-26/32/b2/32b2cc6484bb0e9dcd61ab154296b4a0.jpg?width=300",FON TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/73a6a9716be23b7683fb61b94f52729f/index.m3u8?s=vNwL-ZQHSEckp--P79ylYw&e=2096196922&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/3c/65/3c6546eba5d3e10aff069884cefd2a17.jpg?width=300",Лучшие Фантастические фильмы
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/3c/65/3c6546eba5d3e10aff069884cefd2a17.jpg?width=300",Лучшие Фантастические фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/54de765aeea96a73d23a24b4e2cab07d/index.m3u8?s=VmFZs1czrU-IpjVLvaBlsA&e=2096112100&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/18/bf/18bfabdeaddf9b7659a87498cfb6fe27.jpg?width=300",Лучшие Экшн Фильмы
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/18/bf/18bfabdeaddf9b7659a87498cfb6fe27.jpg?width=300",Лучшие Экшн Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/1786622e52a6864eb3fd66b83733fef5/index.m3u8?s=PBfR7aFb26yrlwrlMDuvNQ&e=2096158989&scheme=https
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-27/ab/a8/aba83009d445d9c644397565711d56a9.jpg?width=300",Дорамач
+#EXTINF:-1 group-title="Развлекательные" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-27/ab/a8/aba83009d445d9c644397565711d56a9.jpg?width=300",Дорамач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/566a7c0d905a03713f73bbb1da10a727/index.m3u8?s=PHmf055VruDFAMY3di59jA&e=2096197044&scheme=https
 
-#EXTINF:-1 tvg-id="doverie" group-title="Развлекательные"  channelId="395" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Москва. Доверие
+#EXTINF:-1 tvg-id="doverie" group-title="Развлекательные" channelId="395" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Москва. Доверие
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-mos-htlive.cdn.ngenix.net/hls/CH_R04_DOVERIE/variant.m3u8
 
@@ -2064,19 +2064,19 @@ http://rt-mos-htlive.cdn.ngenix.net/hls/CH_R04_DOVERIE/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-mos-htlive.cdn.ngenix.net/hls/CH_R01_TEOTV/variant.m3u8
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/156/264/01.jpg",Смотрим 100% к 1
+#EXTINF:-1 group-title="Развлекательные" tvg-id="smotrim-100-k-odnomu" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/156/264/01.jpg",Смотрим 100% К одному
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv08/playlist.m3u8?entity=channel&id=988&sign=0c3243bc91d0b7cd23688d61c7a98d08
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/156/431/83.jpg",Смотрим 100% Ток-шоу
+#EXTINF:-1 group-title="Развлекательные" tvg-id="smotrim-100-talkshow" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/156/431/83.jpg",Смотрим 100% Ток-шоу
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv09/playlist.m3u8?entity=channel&id=989&sign=f162a12fb019693aaba8dc6bc68d5e55
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/594/9.png",Смотрим 100% Факты
+#EXTINF:-1 group-title="Развлекательные" tvg-id="smotrim-100-fakty" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/594/9.png",Смотрим 100% Факты
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv06/playlist.m3u8?entity=channel&id=395&sign=1dc4ca8fb01e025545b0e6e70164cbf6
 
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/7.png",Смотрим 100% Праздник
+#EXTINF:-1 group-title="Развлекательные" tvg-id="smotrim-100-prazdnik" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/7.png",Смотрим 100% Праздник
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv04/playlist.m3u8?entity=channel&id=399&sign=8e6c4c2402fda78775905b18525359fa
 
@@ -2178,183 +2178,183 @@ https://bl.rutube.ru/livestream/4965b7b928c4a143d708ab424be01d37/index.m3u8?s=-L
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/32dc45cf878497abe1c9695e228f039b/index.m3u8?s=kyuD0J0OwAcPiA3TOcTMVQ&e=2096158997&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-id="epic-media-plus",EPIC MEDIA
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="epic-media-plus",Epic Media Plus
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/0ed0696149c131d3a7349372d730d4e6/index.m3u8?s=i2yvDW66H-G9bCJNYKeeeA&e=2096159000&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-20/ea/a1/eaa1fe1fe39884b91604d7a57d833beb.jpg?width=300",Вдох
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-20/ea/a1/eaa1fe1fe39884b91604d7a57d833beb.jpg?width=300",Вдох
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/988ec7330fa38c8a1e5980ba7d02dbbe/index.m3u8?s=ha38D49oumaYCWMCoGTnnQ&e=2096159020&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-id="epic-media-love",EPIC MEDIA Love
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="epic-media-love",Epic Media Love
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/21f3993ed8291b70208aa06c982c731f/index.m3u8?s=D5j6fRim7gC9tUw6Vz9cwg&e=2096217719&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/ca/a5/caa5c9301410d6df8f8b27998305f9eb.jpg?width=300",Лучшие Комедийные Фильмы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/ca/a5/caa5c9301410d6df8f8b27998305f9eb.jpg?width=300",Лучшие Комедийные Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/7758ac4d77fac95e187144ee2c8b368d/index.m3u8?s=vtTHkps3w4ZqG422G0wxew&e=2096217775&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-21/09/35/0935e4132f01e8643086341c2a597a95.jpg?width=300",Amazon Prime Video Live
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-21/09/35/0935e4132f01e8643086341c2a597a95.jpg?width=300",Amazon Prime Video Live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/99f8f1d827641b766de62fe9023642fa/index.m3u8?s=soClmvfKqMtQJ0eR_gfBeg&e=2096217797&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-21/73/d0/73d04308984b0ccdfd3e64def993519e.jpg?width=300",Твой кинотеатр
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-21/73/d0/73d04308984b0ccdfd3e64def993519e.jpg?width=300",Твой кинотеатр
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e08e513c4e33f52fce3a975b5cb6932c/index.m3u8?s=B4nPB6AJmuBhCHgc7ChNPg&e=2096217826&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-26/5f/5f/5f5f4258f912baf2c5a5c0a07550183a.jpg?width=300",Вселенная Marvel
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-26/5f/5f/5f5f4258f912baf2c5a5c0a07550183a.jpg?width=300",Вселенная Marvel
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/3abeb7577fd38ac4b8130bb8e03418f2/index.m3u8?s=k2EyOBT_36L_JYzlyTX4Og&e=2096217854&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-27/c1/58/c158f2953bf501c79015111beffbc606.jpg?width=300",Вселенная Гарри Поттера
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-27/c1/58/c158f2953bf501c79015111beffbc606.jpg?width=300",Вселенная Гарри Поттера
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f6a3656e5ef574982994ddf2e5003341/index.m3u8?s=yLwCuX2fLlIq3lNPUIxcqw&e=2096217881&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-28/66/0b/660b249cc8ae5b083c3f6a6f9761ad75.jpg?width=300",Вселенная Звездных Войн
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-28/66/0b/660b249cc8ae5b083c3f6a6f9761ad75.jpg?width=300",Вселенная Звездных Войн
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/dcd36c7833f9431e6e6c902515c6c3ac/index.m3u8?s=hfnRCrg_ntEy8l7l9UC9nQ&e=2096217908&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-02/f3/6a/f36a09e79444ed3436bfd55907095b31.jpg?width=300",Лучшие Драматические Фильмы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-02/f3/6a/f36a09e79444ed3436bfd55907095b31.jpg?width=300",Лучшие Драматические Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/680dfe110840cf882437082b948578d6/index.m3u8?s=s02NYLCLWdDkKbMfk5BYUA&e=2096217937&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-23/3d/bf/3dbf4826992062aede34c24be9ae9b3c.jpg?width=300",Apple TV+ Live
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-23/3d/bf/3dbf4826992062aede34c24be9ae9b3c.jpg?width=300",Apple TV+ Live
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/74bb437ef478a52f42198c50d4241dc7/index.m3u8?s=VS1MBnQcYoVA8L9A-gMJxw&e=2096217960&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-02/e0/04/e00430cb17c2537d11eb3a0bd6722afe.jpg?width=300",Фильмач
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-02/e0/04/e00430cb17c2537d11eb3a0bd6722afe.jpg?width=300",Фильмач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/300560a65014ec501a25b1f79df9ad90/index.m3u8?s=TqNxflrcicBEMYhVUPdqZg&e=2096217988&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы",FX
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="fox",FX
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/bcf8e82a331067e567f765d65ed52b21/index.m3u8?s=MaV9PMVughJW4J2U_iyd-g&e=2096198307&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы",FX Life
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="foxlife",FX Life
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f27b804a6f805cb66ff83d4930bd17ff/index.m3u8?s=y1B6Tv4Qan4cWoyK-ExC4g&e=2096198325&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-10/34/f3/34f311d0d2ef9bbc9881f7a2fef8e464.jpg?width=300",Наше Аниме
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-10/34/f3/34f311d0d2ef9bbc9881f7a2fef8e464.jpg?width=300",Наше Аниме
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/ec5267347fa50d03edba227906eba679/index.m3u8?s=8EqFkQ_hw-nM_W2-kKoVOg&e=2096159004&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-22/c4/b5/c4b5532615d00561704f79b6ca6ed7c1.jpg?width=300",Вселенная Рика и Морти
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-22/c4/b5/c4b5532615d00561704f79b6ca6ed7c1.jpg?width=300",Вселенная Рика и Морти
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/478a825bfd784e1e9de08ceceb3d2121/index.m3u8?s=cbavRZGYTUWlGvQq2xLE-A&e=2096218048&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-18/2b/54/2b542ef6e1b644244296338f14173661.jpg?width=300",Мультач
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-18/2b/54/2b542ef6e1b644244296338f14173661.jpg?width=300",Мультач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/76de13007ff82a001f786f148e9fd39a/index.m3u8?s=yJTWjLg051KY9PHeXkO_ag&e=2096218096&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/a8/94/a894fa3bcad2e25253bb7f311f2da823.jpg?width=300",Дорамы без перерыва
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/a8/94/a894fa3bcad2e25253bb7f311f2da823.jpg?width=300",Дорамы без перерыва
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/5e3edd063411550ed6b67a8c0d7c96ea/index.m3u8?s=OoZi4MqpoXpapm7phjixvg&e=2096218191&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/9b/a0/9ba0916de7dd6c488248223ac405353d.jpg?width=300",Индийские фильмы и сериалы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/9b/a0/9ba0916de7dd6c488248223ac405353d.jpg?width=300",Индийские фильмы и сериалы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/8b077d20877c0cd70b5bc4a090b9f37e/index.m3u8?s=EPaqFLNu9w5yAb_dJ69O9w&e=2096218224&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/21/06/21063442854de9f84726f9e4520383bf.jpg?width=300",Турецкие фильмы и сериалы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/21/06/21063442854de9f84726f9e4520383bf.jpg?width=300",Турецкие фильмы и сериалы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/2814e12b4ef6c528967736441c2e2803/index.m3u8?s=FdBUM8Ul53jSev8Jk5jNZw&e=2096218248&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/3b/47/3b47709d219aefcf7946b80a3ca32cd8.jpg?width=300",Латиноамериканские фильмы и сериалы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/3b/47/3b47709d219aefcf7946b80a3ca32cd8.jpg?width=300",Латиноамериканские фильмы и сериалы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/4d06d4d152d087f3792a5b15dc729562/index.m3u8?s=QoxK0uN3s-qrpYyqJ1ZSAA&e=2096218270&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-28/ed/c3/edc380ef9dba0a64686651a8cba23b50.jpg?width=300",Вселенная Властелина колец
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-28/ed/c3/edc380ef9dba0a64686651a8cba23b50.jpg?width=300",Вселенная Властелина колец
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/6f99d2a36810a41acc8f66af25441ae3/index.m3u8?s=mZd4sh592XCcLYfeU_swGw&e=2096158996&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-01/ef/87/ef87463ec5f8ecd3179dee870ca6230b.jpg?width=300",Вселенная DC
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-01/ef/87/ef87463ec5f8ecd3179dee870ca6230b.jpg?width=300",Вселенная DC
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/31cd70d4054fbbde3b169d9a6972515c/index.m3u8?s=m1HhOg0z8hayQdx-bvWGdg&e=2096218357&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/3c/65/3c6546eba5d3e10aff069884cefd2a17.jpg?width=300",Лучшие Фантастические фильмы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/3c/65/3c6546eba5d3e10aff069884cefd2a17.jpg?width=300",Лучшие Фантастические фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/54de765aeea96a73d23a24b4e2cab07d/index.m3u8?s=pVnulgyU9w4QbHx3V0HkaQ&e=2096218437&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/18/bf/18bfabdeaddf9b7659a87498cfb6fe27.jpg?width=300",Лучшие Экшн Фильмы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-30/18/bf/18bfabdeaddf9b7659a87498cfb6fe27.jpg?width=300",Лучшие Экшн Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/1786622e52a6864eb3fd66b83733fef5/index.m3u8?s=9LAnKGw6s4ZmnCDRbLxR-Q&e=2096218465&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-09/16/00/160074e954dca324b5f269b4e06b6917.jpg?width=300",Лучшие Триллеры
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-09/16/00/160074e954dca324b5f269b4e06b6917.jpg?width=300",Лучшие Триллеры
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f7c1387e288223779b2b53937843233a/index.m3u8?s=yRWopHX8hIBCHQlizHMhIQ&e=2096158996&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-10/e2/e7/e2e70e59b38045d5324586fab19bb133.jpg?width=300",Лучшие Ужасы и Хорроры
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-10/e2/e7/e2e70e59b38045d5324586fab19bb133.jpg?width=300",Лучшие Ужасы и Хорроры
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/1e74326173960505fb60f107e132fe6f/index.m3u8?s=OqYUNOKg7x0UZCx5rb9SQw&e=2096158994&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-12/e5/1a/e51a530646961cedc666380276b3e6d3.jpg?width=300",Анимешечка
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-12/e5/1a/e51a530646961cedc666380276b3e6d3.jpg?width=300",Анимешечка
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/5cc3ad508ccf825b275c2815ba05d2f7/index.m3u8?s=JtwjZ2vzf8Tz0G6G9EJiQw&e=2096159007&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-13/93/62/9362bcbfba90d08146b25b2a50cdd4ff.jpg?width=300",Лучшие Приключенческие Фильмы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-13/93/62/9362bcbfba90d08146b25b2a50cdd4ff.jpg?width=300",Лучшие Приключенческие Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/202d41c36b5ed9245216f5288be3a235/index.m3u8?s=jMUWe7649k7aIet4FFUhkA&e=2096158988&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-13/15/b0/15b058ea525c4699916ba955ac4e7727.jpg?width=300",Лучшие Мелодрамы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-13/15/b0/15b058ea525c4699916ba955ac4e7727.jpg?width=300",Лучшие Мелодрамы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/73cbe695b3c624629c2ff056e38ead75/index.m3u8?s=X73HADDihnDCuzNSs8DP6g&e=2096158998&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-16/f2/a1/f2a151d0db8fb9133140c3f9ad661f87.jpg?width=300",Лучшие Криминальные Фильмы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-16/f2/a1/f2a151d0db8fb9133140c3f9ad661f87.jpg?width=300",Лучшие Криминальные Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/87d8eb5aac1c9edae08717331f2adf3a/index.m3u8?s=9Vr_dhXjmZNtxb9tbrfyMA&e=2096158994&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-16/60/84/60848b6b84239a36e339ea60f7ca3704.jpg?width=300",Лучшие Фэнтези Фильмы
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-16/60/84/60848b6b84239a36e339ea60f7ca3704.jpg?width=300",Лучшие Фэнтези Фильмы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/40fce8bc38735c864c0369228a72e59b/index.m3u8?s=qjvTwIFKhRr17jVZMHbw8Q&e=2096158992&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-27/ab/a8/aba83009d445d9c644397565711d56a9.jpg?width=300",Дорамач
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-27/ab/a8/aba83009d445d9c644397565711d56a9.jpg?width=300",Дорамач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/566a7c0d905a03713f73bbb1da10a727/index.m3u8?s=fB-pBeRfGMM30ydfpP1lvw&e=2096218486&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-02/e0/04/e00430cb17c2537d11eb3a0bd6722afe.jpg?width=300",Детективы каждый день
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-02/e0/04/e00430cb17c2537d11eb3a0bd6722afe.jpg?width=300",Детективы каждый день
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e05401be60a9cc719fa7075b6e77b86d/index.m3u8?s=KvaCbf_BmHjN4N2oHavx-A&e=2096112103&scheme=https
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/156/126/57.jpg",Смотрим 100% Горького
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="smotrim-100-gorkogo" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/156/126/57.jpg",Смотрим 100% Горького
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv07/playlist.m3u8?entity=channel&id=987&sign=068d9e19b5e2c691f86307d1f36b6f78
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn.smotrim.ru/photobank/prod/medium/901/594/7.png",Смотрим 100% Любовь
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="smotrim-100-lubov" tvg-logo="https://cdn.smotrim.ru/photobank/prod/medium/901/594/7.png",Смотрим 100% Любовь
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv01/playlist.m3u8?entity=channel&id=394&sign=c87e698e917734d17feb8a476630eb24
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/1.png",Смотрим 100% Классика
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="smotrim-100-klassika" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/1.png",Смотрим 100% Классика
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv03/playlist.m3u8?entity=channel&id=396&sign=cdfd92654242e9941ad31b03459fd34b
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/5.png",Смотрим 100% Мужское
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="smotrim-100-muzhskoe" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/5.png",Смотрим 100% Мужское
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv02/playlist.m3u8?entity=channel&id=398&sign=2511a45ee2ce6981dce0de5a9e423490
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/sp_vert_live8.jpg",НТВ-Сериал. Скорая помощь
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/sp_vert_live8.jpg",НТВ-Сериал. Скорая помощь
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-dvr.ntv.ru/Skoraja_pomosh/rewind-3600.m3u8
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/pes_live_vert.jpg",НТВ-Сериал. Пёс
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/pes_live_vert.jpg",НТВ-Сериал. Пёс
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-dvr.ntv.ru/Pes/rewind-3600.m3u8
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20251021/5minut_vert.jpg",НТВ-Сериал. Пять минут тишины
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20251021/5minut_vert.jpg",НТВ-Сериал. Пять минут тишины
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-dvr.ntv.ru/5_minut_tishiny/rewind-3600.m3u8
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/1st_otdel_vert_live.jpg",НТВ-Сериал. Первый отдел
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/1st_otdel_vert_live.jpg",НТВ-Сериал. Первый отдел
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-dvr.ntv.ru/Perviy_otdel/rewind-3600.m3u8
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/shef_vert_live_1.jpg",НТВ-Сериал. Шеф
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/shef_vert_live_1.jpg",НТВ-Сериал. Шеф
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-dvr.ntv.ru/Shef/rewind-3600.m3u8
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/nevs_black_live3.jpg",НТВ-Сериал. Невский
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20250926/nevs_black_live3.jpg",НТВ-Сериал. Невский
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-dvr.ntv.ru/Nevskiy/rewind-3600.m3u8
 
-#EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20251021/balabol_vse_vert.jpg",НТВ-Сериал. Балабол
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="no_epg_cinema" tvg-logo="https://cdn2-static.ntv.ru/home/schedule/2025/20251021/balabol_vse_vert.jpg",НТВ-Сериал. Балабол
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-dvr.ntv.ru/Balabol/rewind-3600.m3u8
 
@@ -2458,7 +2458,7 @@ http://zabava-htlive.cdn.ngenix.net/hls/CH_KARUSEL/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/2dba20a8405e57935827cb5721c2b759/index.m3u8?s=KDIhI1SZZgZEpXoI_xwrCw&e=2096216943&scheme=https
 
-#EXTINF:-1 group-title="Детские" tvg-id="detskoe-radio" tvg-logo="https://pic.rtbcdn.ru/video/ff/ae/ffae8e578d22efca1b88ddfbde2b77ec.jpg?width=300",Детское радио
+#EXTINF:-1 group-title="Детские" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/video/ff/ae/ffae8e578d22efca1b88ddfbde2b77ec.jpg?width=300",Детское радио
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/bf296006751f4344e359b3b5dc70be25/index.m3u8?s=Cp585n3os5dceVqn7Eu3WA&e=2096217396&scheme=https
 
@@ -2470,15 +2470,15 @@ https://bl.rutube.ru/livestream/2f052691c75d72b3ed7f3c33ea956a41/index.m3u8?s=gV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/9ad2099eed71b4a0e577292c3bfd0708/index.m3u8?s=048kL7l_KqMDSsr8QZS5_A&e=2096219114&scheme=https
 
-#EXTINF:-1 group-title="Детские" tvg-logo="https://pic.rtbcdn.ru/video/2024-12-17/06/62/06620a34cfbdfb6b0297340d2c2d5c13.jpg?width=300",Moonbug Kids TV
+#EXTINF:-1 group-title="Детские" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2024-12-17/06/62/06620a34cfbdfb6b0297340d2c2d5c13.jpg?width=300",Moonbug Kids TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/2b06a5c4c688fdc05014acb4cba83de0/index.m3u8?s=ZeyJnX5-G4USExJp6YElsQ&e=2096300476&scheme=https
 
-#EXTINF:-1 group-title="Детские" tvg-logo="https://pic.rtbcdn.ru/video/2025-12-19/56/cf/56cf3398388a803e6595c3c5dceb4fd8.jpg?width=300",Ключайка
+#EXTINF:-1 group-title="Детские" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2025-12-19/56/cf/56cf3398388a803e6595c3c5dceb4fd8.jpg?width=300",Ключайка
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/ed497bdb28846536f3928849f8f7e469/index.m3u8?s=uUbzccZIDah4GJ3_oW5kDA&e=2096159008&scheme=https
 
-#EXTINF:-1 group-title="Детские" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-24/7b/76/7b76859627f9cce825152c5f31054672.jpg?width=300",Мультимейшн
+#EXTINF:-1 group-title="Детские" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-24/7b/76/7b76859627f9cce825152c5f31054672.jpg?width=300",Мультимейшн
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/bc2933d28daf33f5a68257ebc72787cd/index.m3u8?s=B9Df9A3aXvQQBRptaxTPiA&e=2096158990&scheme=https
 
@@ -2490,15 +2490,15 @@ https://bl.rutube.ru/livestream/e902c1a059034a1537430b2aa5aedece/index.m3u8?s=qp
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/d2119cfb95146b3983cf05c1fe35e66f/index.m3u8?s=ly_Y_OFAfxypOrbpjc8Wiw&e=2096158997&scheme=https
 
-#EXTINF:-1 group-title="Детские" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-18/2b/54/2b542ef6e1b644244296338f14173661.jpg?width=300",Мультач
+#EXTINF:-1 group-title="Детские" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-18/2b/54/2b542ef6e1b644244296338f14173661.jpg?width=300",Мультач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/76de13007ff82a001f786f148e9fd39a/index.m3u8?s=_DSGrzGoN2QQWxKOJ6-o9A&e=2096218109&scheme=https
 
-#EXTINF:-1 group-title="Детские" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-07/1b/0b/1b0b3e946ffe7f4c6ba2e73e588712e0.jpg?width=300",Мультаташечки
+#EXTINF:-1 group-title="Детские" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-07/1b/0b/1b0b3e946ffe7f4c6ba2e73e588712e0.jpg?width=300",Мультаташечки
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/25a96d214a176541fba1d342ac760ee9/index.m3u8?s=f4JjhI17hfYZ2Jjki2I62A&e=2096218384&scheme=https
 
-#EXTINF:-1 group-title="Детские" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/3.png",Смотрим 100% Детское
+#EXTINF:-1 group-title="Детские" tvg-id="smotrim-100-detskoe" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/3.png",Смотрим 100% Детское
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv05/playlist.m3u8?entity=channel&id=397&sign=3f2815ff49d992157fb3d2e817d17cfa
 
@@ -2508,11 +2508,11 @@ https://stream.smotrim.ru/hls3/fasttv05/playlist.m3u8?entity=channel&id=397&sign
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/392b4686b770bae2da6bf5ac4574add5/index.m3u8?s=UHl1aj32QF5YApI00ikJaA&e=2096217006&scheme=https
 
-#EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2025-08-08/7c/51/7c517346ff960196d4032ea511e6e1be.jpg?width=300",Wasabi la chaine anime
+#EXTINF:-1 group-title="Мультфильмы" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2025-08-08/7c/51/7c517346ff960196d4032ea511e6e1be.jpg?width=300",Wasabi la chaine anime
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/ee3c34823d370bae91c0a7c1bd5b502c/index.m3u8?s=EMIN8Awbkypj4sT4OLbn7A&e=2096218700&scheme=https
 
-#EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-24/7b/76/7b76859627f9cce825152c5f31054672.jpg?width=300",Мультимейшн
+#EXTINF:-1 group-title="Мультфильмы" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-08-24/7b/76/7b76859627f9cce825152c5f31054672.jpg?width=300",Мультимейшн
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/bc2933d28daf33f5a68257ebc72787cd/index.m3u8?s=HOxDLhlYmQIzBxO1-7qr7Q&e=2096219150&scheme=https
 
@@ -2524,15 +2524,15 @@ https://bl.rutube.ru/livestream/e902c1a059034a1537430b2aa5aedece/index.m3u8?s=rQ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/d2119cfb95146b3983cf05c1fe35e66f/index.m3u8?s=b5qcShpfGmxSrJHfioKnIA&e=2096219192&scheme=https
 
-#EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-18/2b/54/2b542ef6e1b644244296338f14173661.jpg?width=300",Мультач
+#EXTINF:-1 group-title="Мультфильмы" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-18/2b/54/2b542ef6e1b644244296338f14173661.jpg?width=300",Мультач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/76de13007ff82a001f786f148e9fd39a/index.m3u8?s=sNB-_m6NlyF43NDbCCO6nQ&e=2096219210&scheme=https
 
-#EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-07/1b/0b/1b0b3e946ffe7f4c6ba2e73e588712e0.jpg?width=300",Мультаташечки
+#EXTINF:-1 group-title="Мультфильмы" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-07/1b/0b/1b0b3e946ffe7f4c6ba2e73e588712e0.jpg?width=300",Мультаташечки
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/25a96d214a176541fba1d342ac760ee9/index.m3u8?s=q0ETCnrGpYyXNnddD1IIJA&e=2096219227&scheme=https
 
-#EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/51/5b/515ba20c74cb650d45b3d81f1e50f540.jpg?width=300",Анимач
+#EXTINF:-1 group-title="Мультфильмы" tvg-id="no_epg_mult" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/51/5b/515ba20c74cb650d45b3d81f1e50f540.jpg?width=300",Анимач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/b3019a8983105f5e33f038246f860c32/index.m3u8?s=CzSnxUfqTflFvOBWv93uHw&e=2096218146&scheme=https
 
@@ -3022,7 +3022,7 @@ https://bl.rutube.ru/livestream/c0de1d61969a7fbdf6c68ca0b8a67769/index.m3u8?s=Dr
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://rt-sib-bul-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_BUL_TOLK/variant.m3u8
 
-#EXTINF:-1 group-title="Познавательные" tvg-id="impuls-sewera" tvg-logo="https://pic.rtbcdn.ru/video/13/7a/137a45eae1a2345ebe4e08ea452df4f0.jpg?width=300",Импульс Севера
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/13/7a/137a45eae1a2345ebe4e08ea452df4f0.jpg?width=300",Импульс Севера
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/342a3e4f3c9bb0d7830a52af0d956c44/index.m3u8?s=TyvaL-3zgL_5jk23fJyYiQ&e=2096215305&scheme=https
 
@@ -3050,7 +3050,7 @@ https://bl.rutube.ru/livestream/43269ba8fb179e298b1e497f557e8d2d/index.m3u8?s=pH
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e553770139adc990ee5f54972ff4121b/index.m3u8?s=mEVq9nUqgB7si_AQReuVbw&e=2096215775&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-id="tsargrad" tvg-logo="https://pic.rtbcdn.ru/video/59/f3/59f30518fabc2e0145c2e6d27cbc23df.jpg?width=300",Царьград
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/59/f3/59f30518fabc2e0145c2e6d27cbc23df.jpg?width=300",Царьград
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/91815da4edb167b5bd617bae490e57da/index.m3u8?s=ZOPxA_cOXG11rVtxng5vUw&e=2096215822&scheme=https
 
@@ -3078,7 +3078,7 @@ https://bl.rutube.ru/livestream/406973c72e9d0449feef05ef7811ad01/index.m3u8?s=Wd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/13b0320238d7938a2deffb4065068986/index.m3u8?s=17RP2WZINLZOx6w-wwdqeA&e=2096217429&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-id="akc-tv" tvg-logo="https://pic.rtbcdn.ru/video/2024-10-24/36/d5/36d551370ccf3a7fe75513dc2f956226.jpg?width=300",AKC.tv
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2024-10-24/36/d5/36d551370ccf3a7fe75513dc2f956226.jpg?width=300",AKC.tv
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/89e4d6310399df1d824f861e4b312b49/index.m3u8?s=1EzVanGqV1EXkJWZAqHqMA&e=2096217497&scheme=https
 
@@ -3094,11 +3094,11 @@ https://bl.rutube.ru/livestream/965a025e4ebbaf0957415f80c6de8534/index.m3u8?s=Q8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/c93be53cba8a4ba6ac311b395a00f4d5/index.m3u8?s=SkLunP3Y1vTRN8tiUP9Pvg&e=2096159015&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://pic.rtbcdn.ru/video/2025-02-17/bc/53/bc539df910aac0d7488fbdba3c45fe22.jpg?width=300",HHQ
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-02-17/bc/53/bc539df910aac0d7488fbdba3c45fe22.jpg?width=300",HHQ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/2d7fa51716500fba52586d594201777f/index.m3u8?s=vyoEQEJ2kM1Gl8f03dDfdA&e=2096159018&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://pic.rtbcdn.ru/video/2025-08-08/dd/ca/ddca346b3a35b8d8a16f1bc3002a071e.jpg?width=300",WaterBear
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-08-08/dd/ca/ddca346b3a35b8d8a16f1bc3002a071e.jpg?width=300",WaterBear
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/8ceccbefd972496f7c2dd5a7acc476fc/index.m3u8?s=ZugWPtgLq16n1mLAnM1uYA&e=2096201648&scheme=https
 
@@ -3110,7 +3110,7 @@ https://bl.rutube.ru/livestream/fc2476d9dea912529d8b996f6d330202/index.m3u8?s=vG
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f6160b4e48cb32b4d5438c66c83b69dc/index.m3u8?s=OQAv3wetc4hBaoy6nobRcQ&e=2096219800&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://pic.rtbcdn.ru/video/2025-04-30/e4/8f/e48ff4dbc78a47d9a8d7b59faac55f97.jpg?width=300",Сангат
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-04-30/e4/8f/e48ff4dbc78a47d9a8d7b59faac55f97.jpg?width=300",Сангат
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/dce1080977de5e89dcbd1dd24d014b4e/index.m3u8?s=n3QPDKWjDZu10x1oBRiWrw&e=2096219819&scheme=https
 
@@ -3130,15 +3130,15 @@ https://bl.rutube.ru/livestream/99d4597cea881a27cf7dd6e65a74dade/index.m3u8?s=5v
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/ee431650738a594119c3516ceda72775/index.m3u8?s=0fmpnBiZ4VcnKtQoAWuLnw&e=2096217693&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-04-29/e1/a0/e1a030ca047e1e5df368a40950c5eea1.jpg?width=300",Калининградский зоопарк. Насыщенная жизнь трубкозуба Теренса
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-04-29/e1/a0/e1a030ca047e1e5df368a40950c5eea1.jpg?width=300",Калининградский зоопарк. Насыщенная жизнь трубкозуба Теренса
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/99e5a191615a398b5fd3c1d6020c07f1/index.m3u8?s=m1gkfh3HiJmpQz-DxZGHlw&e=2096219874&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-08/ac/b2/acb28e70a2aedf063e092542befbd3d3.jpg?width=300",Калининградский зоопарк. Наблюдаем за выдрами
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-08/ac/b2/acb28e70a2aedf063e092542befbd3d3.jpg?width=300",Калининградский зоопарк. Наблюдаем за выдрами
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e00423314d16d4696640a39963cc8be3/index.m3u8?s=lV3vkmFAHwoX2CaFyw0nHg&e=2096219892&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-10/3c/c7/3cc7a9b9143624b88fbab52b1d3d8a05.jpg?width=300",Невский пр. Аничков дворец онлайн Санкт-Петербург
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-05-10/3c/c7/3cc7a9b9143624b88fbab52b1d3d8a05.jpg?width=300",Невский пр. Аничков дворец онлайн Санкт-Петербург
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/a996e6508b2ff81cd523dae2d14f7bf6/index.m3u8?s=t2k0kc9GR-fUqQCDW5OUlQ&e=2096219913&scheme=https
 
@@ -3182,11 +3182,11 @@ https://bl.rutube.ru/livestream/a91d58870b9a0d23b2309d020ac4b354/index.m3u8?s=qF
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/4196566bc9c3b7b854074ad1a9a2db36/index.m3u8?s=srY7S8hIfmsqWHRhMny3bQ&e=2096218019&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/1c/01/1c01996f7f9f1f635ba8421a4c791e63.jpg?width=300",Образовач
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/1c/01/1c01996f7f9f1f635ba8421a4c791e63.jpg?width=300",Образовач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/eddcc86d1dee0b5def546ea388eb38ea/index.m3u8?s=xHasz9KNBCsKlAcNIhA10Q&e=2096203989&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://pic.rtbcdn.ru/video/2025-03-11/52/03/520345dda423bb762bcab7a9bad78572.jpg?width=300",ТБВ
+#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-03-11/52/03/520345dda423bb762bcab7a9bad78572.jpg?width=300",ТБВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/68b2533a29f7de163842baf1b9dfc17e/index.m3u8?s=ctfrHBSXV7DmBJU5L9oecw&e=2096159024&scheme=https
 
@@ -3204,11 +3204,11 @@ https://cdn.ntv.ru/unknown_russia/tracks-v1a1/playlist.m3u8
 
 
 
-#EXTINF:-1 group-title="Телемагазин" tvg-logo="https://pic.rtbcdn.ru/video/2026-02-05/5d/6f/5d6f179a26d4acaed3faf3fb3b9cccde.jpg?width=300",Мой мир
+#EXTINF:-1 group-title="Телемагазин" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-02-05/5d/6f/5d6f179a26d4acaed3faf3fb3b9cccde.jpg?width=300",Мой мир
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/0064bd09060c8b8469fef19f269e8a8a/index.m3u8?s=DcjRe6a-6GzLFRNzaHyslg&e=2096159030&scheme=https
 
-#EXTINF:-1 group-title="Телемагазин" tvg-logo="https://pic.rtbcdn.ru/video/2026-04-03/25/8d/258de167fb2f56cad95d27f8b591eadd.jpg?width=300",Shopping at Home
+#EXTINF:-1 group-title="Телемагазин" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-04-03/25/8d/258de167fb2f56cad95d27f8b591eadd.jpg?width=300",Shopping at Home
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/75d440a39a0aa9b71f55a71341bebe1e/index.m3u8?s=2877xnf6t3jeePDf_q5jpw&e=2096204361&scheme=https
 
