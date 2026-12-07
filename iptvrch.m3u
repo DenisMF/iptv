@@ -486,6 +486,10 @@ https://bl.rutube.ru/livestream/9feaea12e270b1e23f7c7e65da5652af/index.m3u8?s=Kx
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/cf71a03fba2c98f47a539e0e39b9d333/index.m3u8?s=KfJWpxM3Cuu9IXvJ6wUCwQ&e=2096112118&scheme=https
 
+#EXTINF:-1 group-title="Региональные" tvg-id="tst-cheremchovo",ТСТ
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/9a19dcd9b6307fcbd85af3950b988012/index.m3u8?s=iCooW2mXoSFFX3g3CGzZqA&e=2096159044&scheme=https
+
 #EXTINF:-1 group-title="Региональные" tvg-id="vyborg-tv" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Выборг ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-spb-htlive.cdn.ngenix.net/hls/CH_R02_VMK/variant.m3u8
@@ -762,7 +766,7 @@ http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R04_OTT_RADUZNYI/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-orb-htlive.cdn.ngenix.net/hls/CH_R03_ORTPLANET/variant.m3u8
 
-#EXTINF:-1 tvg-id="otv-eburg" group-title="Региональные" channelId="306",ОТВ Екатеринбург HD
+#EXTINF:-1 tvg-id="otv-eburg" group-title="Региональные" channelId="306" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ Екатеринбург HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R02_OTT_OTV_URAL_EKT/variant.m3u8
 
@@ -2494,10 +2498,6 @@ https://bl.rutube.ru/livestream/76de13007ff82a001f786f148e9fd39a/index.m3u8?s=_D
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/25a96d214a176541fba1d342ac760ee9/index.m3u8?s=f4JjhI17hfYZ2Jjki2I62A&e=2096218384&scheme=https
 
-#EXTINF:-1 group-title="Детские" tvg-id="tst-cheremchovo",ТСТ
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/9a19dcd9b6307fcbd85af3950b988012/index.m3u8?s=iCooW2mXoSFFX3g3CGzZqA&e=2096159044&scheme=https
-
 #EXTINF:-1 group-title="Детские" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/3.png",Смотрим 100% Детское
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv05/playlist.m3u8?entity=channel&id=397&sign=3f2815ff49d992157fb3d2e817d17cfa
@@ -2532,21 +2532,9 @@ https://bl.rutube.ru/livestream/76de13007ff82a001f786f148e9fd39a/index.m3u8?s=sN
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/25a96d214a176541fba1d342ac760ee9/index.m3u8?s=q0ETCnrGpYyXNnddD1IIJA&e=2096219227&scheme=https
 
-#EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-10/34/f3/34f311d0d2ef9bbc9881f7a2fef8e464.jpg?width=300",Наше Аниме
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/ec5267347fa50d03edba227906eba679/index.m3u8?s=HqwM-FMpZ79dTXvpZQf6og&e=2096218821&scheme=https
-
 #EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-25/51/5b/515ba20c74cb650d45b3d81f1e50f540.jpg?width=300",Анимач
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/b3019a8983105f5e33f038246f860c32/index.m3u8?s=CzSnxUfqTflFvOBWv93uHw&e=2096218146&scheme=https
-
-#EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2026-11-12/e5/1a/e51a530646961cedc666380276b3e6d3.jpg?width=300",Анимешечка
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/5cc3ad508ccf825b275c2815ba05d2f7/index.m3u8?s=VOYbOxkwbG90CnGP7g1Icg&e=2096218907&scheme=https
-
-#EXTINF:-1 group-title="Мультфильмы" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-22/c4/b5/c4b5532615d00561704f79b6ca6ed7c1.jpg?width=300",Вселенная Рика и Морти
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/478a825bfd784e1e9de08ceceb3d2121/index.m3u8?s=pH5gNEn5mKnDu-d8jbDpHg&e=2096218060&scheme=https
 
 
 
@@ -2616,301 +2604,305 @@ http://s45177.cdn.ngenix.net/hls/CH_R02_MATURTV/variant.m3u8
 
 
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Вести FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Вести FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls/vesti_fm/playlist.m3u8?entity=channel&id=199&sign=7a04ce47ac48dd9b7ee0a99025656417
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Маяк
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Радио Маяк
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://podcast.smotrim.ru/radio/hls3/RadioMayak/playlist.m3u8?entity=channel&id=81&sign=9b76f51f90488f3bc48e5faed32e5b97
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио России
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Радио России
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://podcast.smotrim.ru/radio/hls3/RadioRFM/playlist.m3u8?entity=channel&id=93&sign=9c18927b43b20a46b46a7e764caf83f8
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Культура
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Радио Культура
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://podcast.smotrim.ru/radio/hls3/RadioKultura/playlist.m3u8?entity=channel&id=200&sign=aaab2b8d18a2ee408c85d5c6ddc92e3e
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Юность
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Радио Юность
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://podcast.smotrim.ru/radio/hls3/RadioUnost/playlist.m3u8?entity=channel&id=248&sign=72a2b3e2f098492a9fb5178348464221
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Песни от всей души
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Песни от всей души
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://hls-01-povd.hostingradio.ru/povd/playlist.m3u8
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Maximum Grunge
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-09-28/29/13/29135ddc8c5c329ce21f0c2759c72b0c.jpg",Радио Maximum Grunge
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/c798e67fecdd41afe670d233081d84d7/index.m3u8?s=dzoHuI3B7_DSB6E4GueYiw&e=2096202255&scheme=https
+https://bl.rutube.ru/livestream/c798e67fecdd41afe670d233081d84d7/index.m3u8?s=sx3OP1UT0kHN_IvgBY8jQA&e=2096628105&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Maximum Indie
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-09-28/29/13/29135ddc8c5c329ce21f0c2759c72b0c.jpg",Радио Maximum Indie
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/55f17916204b249211f7f380f5dee8f3/index.m3u8?s=3B8gpiiEV45ZjoFr-WczHA&e=2096202255&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Maximum Русская сборка
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-09-28/29/13/29135ddc8c5c329ce21f0c2759c72b0c.jpg",Радио Maximum 90-е
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/86c964855d0300d2fe287d6cbe6a23cd/index.m3u8?s=DNcV8sOjLxbqT8s_oIQ7Tg&e=2096628344&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-09-28/29/13/29135ddc8c5c329ce21f0c2759c72b0c.jpg",Радио Maximum EMO
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/3786436ee8174a128790968712fb89e8/index.m3u8?s=8ECk7omYC8qqvj4I8dCbIw&e=2096300858&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-09-28/29/13/29135ddc8c5c329ce21f0c2759c72b0c.jpg",Радио Maximum PUNK
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/33c20c55bededdfd81937e2dfacbeb8d/index.m3u8?s=oCtyyiaijBVVJ7x_MshJgQ&e=2096628463&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-09-28/29/13/29135ddc8c5c329ce21f0c2759c72b0c.jpg",Радио Maximum Русская сборка
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/92e4c4dbb2236bd412736843f4aa90c7/index.m3u8?s=FOBJqkKq9vsj9M-bLISsUg&e=2096202256&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Мурка FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Мурка FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/11597f31f003ea26b95319f784685fe4/index.m3u8?s=Y79a91YFljb7WpyMk5n_sQ&e=2096202257&scheme=https
+https://bl.rutube.ru/livestream/11597f31f003ea26b95319f784685fe4/index.m3u8?s=n69ooKIrojTGX4bgATzRuQ&e=2096628568&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Маяк
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-15/34/e1/34e1639bd740177b7c14943c1bc26a9d.jpg?size=s",Радио Маяк
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/c4021cfb3dfe887ce0a9be43274e9182/index.m3u8?s=O7vHfCy9JS67-wmpXuxnWg&e=2096202257&scheme=https
+https://bl.rutube.ru/livestream/c4021cfb3dfe887ce0a9be43274e9182/index.m3u8?s=wrMglj76brCk8E_2cp0uQA&e=2096628722&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Mega Dance
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Mega Dance
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/c46388369b95918ba963e48144ca0e54/index.m3u8?s=Sd4KqnSqjR6f0kvqmV2RPA&e=2096202257&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Русское FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Радио Русское FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/091626531eebd645dd370b8e152cc0df/index.m3u8?s=40431p6wMC4vjIdRqMj0lQ&e=2096202258&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио ХИТ FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2025-03-04/c4/74/c474caf15dbfb7cfe796a2afa569c60f.jpg",Радио ХИТ FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/dbcbcba85af66edd5dec95ec5145a568/index.m3u8?s=FSlzjHewW_MoFJ82ORZeig&e=2096202258&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Русские Песни
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Радио Русские Песни
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/9b54c09fec31a62f36539236aaf01264/index.m3u8?s=GC5r9h2-ESy022pV-UINYQ&e=2096202258&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Music Box Radio
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Music Box Radio
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/91930b7609f032daa6413f2de94b2daa/index.m3u8?s=Mffb8SbxzloG1qFcHeS6jg&e=2096202259&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Mega Radio
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Mega Radio
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/2adfb5bed5b53838f383c237f58a15a5/index.m3u8?s=yAgENnAsmvOotDzG0Ny0ZQ&e=2096202259&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио МИР. Прямой эфир
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-14/7a/e4/7ae473d56ae5c038ce3c472a340f47a6.jpg",Радио МИР. Прямой эфир
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/1862a8e88d2fe49ef8efc0058ff0b5bf/index.m3u8?s=xujbhUz-AmhF8KLiDAYF8Q&e=2096202259&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Сказка FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Сказка FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/3aa8bad61ee2d41d3d00528ef5c21f61/index.m3u8?s=Dp_mwfWMwzU0QAnXkpdijw&e=2096202260&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио России - Башкортостан
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-15/34/e1/34e1639bd740177b7c14943c1bc26a9d.jpg?size=s",Радио России - Башкортостан
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/184f7262c1b2908d56ee65334f7a2f60/index.m3u8?s=XpOPS1W6eB4mDOnJN7O07g&e=2096202260&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Chilla FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Chilla FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/0d83568524defc53fb427b6125e64bc1/index.m3u8?s=ceS79a7yj11eeP_9fw4ZBw&e=2096202260&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",DJIN FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio DJIN FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/7de5e51a59bcc07ee804264028dd812c/index.m3u8?s=gqGlN3OXDUaQ00RY2NxiGw&e=2096202260&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Умное Радио
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Умное Радио
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/47dc4a7c0f7c81e666b45982614cf586/index.m3u8?s=njdW9S9TLT6iv_OE4a8kBg&e=2096202261&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Звуки Природы
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Звуки Природы
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/d63b1ef50ff9a5a783f0605457b383d9/index.m3u8?s=tAHPRIPp-AKEyU4eF5FeFQ&e=2096202261&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Russian Hits
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Russian Hits
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/b5f4e1d43e11888455a0a66f0872e77b/index.m3u8?s=DtJ5pUsV1rxgEjTJXdYgkw&e=2096202262&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",УлетайРадио
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2025-05-06/df/e4/dfe4285e5727b6b6b28ea5912e3e3e49.jpg",УлетайРадио
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/22fe5d5cc634b2f112b7982c8a85b47f/index.m3u8?s=U2V0o-wfjMExicvqP8BV5w&e=2096202262&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Шторм FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Шторм FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/b4f228a228ae86ed36c6dd0be9641670/index.m3u8?s=l5Wv4yVwvQrIWmvZkIQfNg&e=2096202262&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Classic FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Classic FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/63d7c7b33182745d4ff4082ee3d34196/index.m3u8?s=I05YxxF_kZ2wsf8lFz89OQ&e=2096202262&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Latino Radio
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Latino Radio
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/1e4aab06c8e30559339a2509e767f8b3/index.m3u8?s=N_RbqzhJ8UpHeeXKZA-6Gw&e=2096202263&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",FRESH Radio
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio FRESH
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/1a5498cde5aea01aabe893fadc3f97dd/index.m3u8?s=dwM5s9gJcDAFKQ3Hfwwn9A&e=2096202263&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Radio FUNK
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Radio FUNK
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f3f0ff9cc6010f342ed09158a7bfc26f/index.m3u8?s=Tmb44nR_nx0zfacO-1ycuw&e=2096202263&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",СПРАВЕДЛИВОЕ РАДИО
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-11-16/8c/ae/8caea1693671cf9a22cdef085ed52e92.jpg",СПРАВЕДЛИВОЕ РАДИО
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f3e1ac77d234bcc185eb3c9fa824f249/index.m3u8?s=qgjWOVTH2NQt7IoZNwXgXQ&e=2096202264&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Megamix
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Megamix
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/60b73481dcc9880850f22690142c8d17/index.m3u8?s=LUfaf9GTDPfIj3R1M6QryA&e=2096202264&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Сталинград
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Радио Сталинград
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/36c4fec2084fe38240e7e05613635bc7/index.m3u8?s=rp2u-DvAM54xA0zPxb6erw&e=2096202264&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Lite FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Lite FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/479f13e58fd9e64fb643dd2b2c1ec68b/index.m3u8?s=6eODxqkOzhbs5DGn-VgoiQ&e=2096202264&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Deep
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Deep
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/9249feec1c78e5414f68ecf40a6645d2/index.m3u8?s=ZGh6K7Rg2Y7EGWApyf6neQ&e=2096202265&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Мечта
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Радио Мечта
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/4b28a0d49f45f1706d7deb18f525f900/index.m3u8?s=qwMMSj6udCNAA-P_N75AMQ&e=2096202265&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Таврия
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-05-17/d8/cd/d8cdd6a02260b3f2fca299970ba2812c.jpg",Радио Таврия
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/a969ca8279415378bc8abd345fcfded9/index.m3u8?s=OD7eJAPwblLcq8LMpml6ug&e=2096202265&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Гоп FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Гоп FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/b575eaf54bd00d5fb079c55988bc0f24/index.m3u8?s=iswyszggld2MepktKvto4A&e=2096202266&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Trance by Trancemission
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Trancemission
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/26aeb9043f519687846255556ee891aa/index.m3u8?s=abiK41ObFmzrx8-ZkAfGsw&e=2096202266&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Rock
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Rock
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/a1bad1d3fee40a92df8f3d8d3de16821/index.m3u8?s=-xbqySwN6vOMSx3G-21tgw&e=2096202266&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Big Hits
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Big Hits
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/c7b8a6f89c95f9d224d7811d4489d5f7/index.m3u8?s=WB2-gjh6filXUCGBKHgsYA&e=2096202266&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Chill House
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Chill House
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/149b862a6f45faed8800e28c15066c21/index.m3u8?s=mcUSFGH6oJQSP3AUCHokfw&e=2096202267&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Chill-Out
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Chill-Out
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/6ad623fe9b908f3823c47e77cd981cd4/index.m3u8?s=amuJlngVWULkMc6SmdMTGg&e=2096202267&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Techno by Innocence
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Techno by Innocence
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/a385dcd78395ea7740d1aed28980fe6c/index.m3u8?s=_9MfvbT4vhL5sSpj9j5fIw&e=2096202267&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Drum'n'Bass by Pirate Station
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Drum'n'Bass by Pirate Station
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/dc756dfadfdb320e9cec39b35def79e3/index.m3u8?s=kt0I8NyCVoWq_uWMTJj1wg&e=2096202268&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Phonk
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Phonk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/f972da70f03eee3d14fcff4113a8b6e4/index.m3u8?s=0X-AziBEVFOfO6-hrE0WVg&e=2096202268&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Кавказ Хит
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/71/12/7112b2c0b9ce833752fbd83dc99b0d01.jpg",Радио Кавказ Хит
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/38e04dbb62622328ce8c175610402cff/index.m3u8?s=rbsARF1agTMl635DQ6yPkQ&e=2096202268&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радиогора 99.5 FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/79/32/793283cbaedf0a65efd2007046d5def0.jpg",РАДИОГОРА
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/672840c9c25a3af43e10bf809fbd6b0b/index.m3u8?s=V1luuh1CAIjqTCw5N31hlg&e=2096202268&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Русское Радио Родные нулевые
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-20/29/14/2914e9ebfb9906450ca159bb9779619c.jpg",Русское Радио Детский канал
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/23e400403eef4764df4fc61a94a94f07/index.m3u8?s=YJ8GaHaMDMlW0kiy7CgEug&e=2096202270&scheme=https
+https://bl.rutube.ru/livestream/4a29eeec91727e05f35a1d720e70421e/index.m3u8?s=YhGO_nVv0lK-IJtjldeTsw&e=2096629838&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Детское радио
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/bf296006751f4344e359b3b5dc70be25/index.m3u8?s=zHx34AeJH2osoGp6qBURmQ&e=2096202270&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Русский Рок
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/63c01924c5305e6d6ceed5bc0f59cfe7/index.m3u8?s=jKy78uVAJOtTBVT4BTNecw&e=2096202270&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Маруся FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/d1988e932364478039ddcb0be412af3a/index.m3u8?s=bypkBF9yvPQzQ29DzSoIxg&e=2096202270&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Авторадио
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/0054a8346fa6645eff79901062d77dee/index.m3u8?s=pjR-1HtHs-Zx76waVallMw&e=2096202271&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Русское Радио
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/b4f990404c36ba118019af06badac46e/index.m3u8?s=WUIgBF6-JS-h9mIQUEeqVA&e=2096202271&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Родные Песни
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/f4c28369344b5ac8a0f98ff6c96b4840/index.m3u8?s=I0LKeyoOoeB1tfXx7ME7zg&e=2096202272&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Deep FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/7b8f2701588b71ac0d68834bef33aa80/index.m3u8?s=bA0frAAvjlFlNilnd07j-g&e=2096202272&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Хорошее Радио
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/4a4d06c39ff08bcccab342821805e0a1/index.m3u8?s=UMN4Mj16WyMQmtO_u7FWfw&e=2096202272&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Radio Cafe
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/263e9355ae76454b6625132310875007/index.m3u8?s=F-3B5S_wIZfpIzC8Fc5vlQ&e=2096202273&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Ретро Хит
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/775b7b3039bd50eed12667e5179e7e82/index.m3u8?s=rRL89Y3JyUTFUdjwfQ7wUg&e=2096202273&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Remix FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/9f790cf77286a9a761393b1fdf69436a/index.m3u8?s=GVxF6GEaFcZ7p2D8XDeNwg&e=2096202274&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Хайп FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/cb350934c65d7c540b6796e1462e2244/index.m3u8?s=VINqHo_0WWkqxD0Y0wKvHw&e=2096202274&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Русская Волна
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/3975e26edeb0e390b7eb77f95b5f811c/index.m3u8?s=SLN8VUx7lfJsMzJGRGVtfA&e=2096202274&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Супердискотека 90-х
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/351f0e84a7db69a73658bbf61debcf62/index.m3u8?s=zFLCFPfu2msmgyjXrvSjtw&e=2096202274&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Russian Mix
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/2f3e5c6a66617c063f12d8d5d49248c7/index.m3u8?s=zP_0rfzNA8hHtwTVeClg4g&e=2096202275&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Record Dance Radio
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/21675e5154442266a0c154f168a6b019/index.m3u8?s=y_rigxZh2E3DYM3hwKx58w&e=2096202275&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",ТЕЛЕЦЕНТРLIVE
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/e04c56c1e77111c6b0033b125ee90789/index.m3u8?s=U0taAU5962TuRC2tZcSrHQ&e=2096202276&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Радио Хит
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/18eda61a347b781dd765b410133ef33a/index.m3u8?s=ewLKibc7OwMasrQSlxsJoA&e=2096202276&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",MAXIMUM 90-е
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/86c964855d0300d2fe287d6cbe6a23cd/index.m3u8?s=Ft5NcNaBcr7rChx6XJFwkg&e=2096300801&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",EMO
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/86c964855d0300d2fe287d6cbe6a23cd/index.m3u8?s=8ECk7omYC8qqvj4I8dCbIw&e=2096300858&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",PUNK
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/33c20c55bededdfd81937e2dfacbeb8d/index.m3u8?s=lkbpkMUwI7PYRE317RmmOA&e=2096300884&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Детский канал
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/4a29eeec91727e05f35a1d720e70421e/index.m3u8?s=fTTinvrZoFQgcyDKt3PpFA&e=2096301199&scheme=https
-
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Хайповые двадцатые
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-20/29/14/2914e9ebfb9906450ca159bb9779619c.jpg",Русское Радио Хайповые двадцатые
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/7afef601f3b9425e9f8a6406efab330d/index.m3u8?s=Xm4eFuGuc_rUf0JL_B_sog&e=2096301248&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Крылатые десятые
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-20/29/14/2914e9ebfb9906450ca159bb9779619c.jpg",Русское Радио Крылатые десятые
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/27033b1bc14612a7bc2f01dee9757480/index.m3u8?s=HNpsghZPyb8kfrn5Hk1Seg&e=2096301290&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-20/29/14/2914e9ebfb9906450ca159bb9779619c.jpg",Русское Радио Родные нулевые
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/23e400403eef4764df4fc61a94a94f07/index.m3u8?s=YJ8GaHaMDMlW0kiy7CgEug&e=2096202270&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/5a/0a/5a0a80014f20a20ef9868fa3ab9eb751.jpg",Детское радио
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/bf296006751f4344e359b3b5dc70be25/index.m3u8?s=zHx34AeJH2osoGp6qBURmQ&e=2096202270&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Радио Русский Рок
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/63c01924c5305e6d6ceed5bc0f59cfe7/index.m3u8?s=jKy78uVAJOtTBVT4BTNecw&e=2096202270&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Маруся FM
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/d1988e932364478039ddcb0be412af3a/index.m3u8?s=bypkBF9yvPQzQ29DzSoIxg&e=2096202270&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/7a/c8/7ac801027034587ad587b07d8c98f71f.jpg",Авторадио
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/0054a8346fa6645eff79901062d77dee/index.m3u8?s=pjR-1HtHs-Zx76waVallMw&e=2096202271&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="ru-tv" tvg-logo="https://pic.rtbcdn.ru/user/2026-04-27/35/65/3565e83a76dafafc1ff2d981290511a1.jpg",RU.TV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/b1eb8e90d7e636677b3eb73b4fcbb717/index.m3u8?s=Zm-1T2HN_Bbm3LsyW88Gow&e=2096630071&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-20/29/14/2914e9ebfb9906450ca159bb9779619c.jpg",Русское Радио
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/b4f990404c36ba118019af06badac46e/index.m3u8?s=WUIgBF6-JS-h9mIQUEeqVA&e=2096202271&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Родные Песни
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/f4c28369344b5ac8a0f98ff6c96b4840/index.m3u8?s=I0LKeyoOoeB1tfXx7ME7zg&e=2096202272&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Deep FM
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/7b8f2701588b71ac0d68834bef33aa80/index.m3u8?s=bA0frAAvjlFlNilnd07j-g&e=2096202272&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Хорошее Радио
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/4a4d06c39ff08bcccab342821805e0a1/index.m3u8?s=UMN4Mj16WyMQmtO_u7FWfw&e=2096202272&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Radio Cafe
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/263e9355ae76454b6625132310875007/index.m3u8?s=F-3B5S_wIZfpIzC8Fc5vlQ&e=2096202273&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Ретро Хит
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/775b7b3039bd50eed12667e5179e7e82/index.m3u8?s=rRL89Y3JyUTFUdjwfQ7wUg&e=2096202273&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Remix FM
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/9f790cf77286a9a761393b1fdf69436a/index.m3u8?s=GVxF6GEaFcZ7p2D8XDeNwg&e=2096202274&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Хайп FM
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/cb350934c65d7c540b6796e1462e2244/index.m3u8?s=VINqHo_0WWkqxD0Y0wKvHw&e=2096202274&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/b3/33/b333f9d95f1aecc9c325fe888ea91e32.jpg",AMG Radio Русская Волна
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/3975e26edeb0e390b7eb77f95b5f811c/index.m3u8?s=SLN8VUx7lfJsMzJGRGVtfA&e=2096202274&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Радио Супердискотека 90-х
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/351f0e84a7db69a73658bbf61debcf62/index.m3u8?s=zFLCFPfu2msmgyjXrvSjtw&e=2096202274&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Russian Mix
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/2f3e5c6a66617c063f12d8d5d49248c7/index.m3u8?s=zP_0rfzNA8hHtwTVeClg4g&e=2096202275&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-07-27/82/6a/826a3885f847c10c99fd91dde9286b7b.jpg",Radio Record Dance Radio
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/21675e5154442266a0c154f168a6b019/index.m3u8?s=y_rigxZh2E3DYM3hwKx58w&e=2096202275&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/2026-01-15/34/e1/34e1639bd740177b7c14943c1bc26a9d.jpg",ТЕЛЕЦЕНТРLIVE
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/e04c56c1e77111c6b0033b125ee90789/index.m3u8?s=U0taAU5962TuRC2tZcSrHQ&e=2096202276&scheme=https
+
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://pic.rtbcdn.ru/user/15/50/15508462dbaab469935641a60c762e9c.jpg",Радио Хит
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/18eda61a347b781dd765b410133ef33a/index.m3u8?s=ewLKibc7OwMasrQSlxsJoA&e=2096202276&scheme=https
 
 
 
