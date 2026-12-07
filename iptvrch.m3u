@@ -86,7 +86,7 @@ https://bl.rutube.ru/livestream/bbf23277dbd0dd0e6a623526d4c3f8c9/index.m3u8?s=sl
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="che",ЧЕ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/5bbff90167d1b1d88fda92376ec7a651/index.m3u8?s=jtJW_N8eshbImg0VYmzqZw&e=2096158989&scheme=https
+https://bl.rutube.ru/livestream/5bbff90167d1b1d88fda92376ec7a651/index.m3u8?s=GB54eiSTVJ9z_A0J30QBHQ&e=2096631228&scheme=https
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="rossia1",Россия 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
@@ -104,7 +104,7 @@ https://bl.rutube.ru/livestream/d0c0d69362edfbe706cb82d973439bb5/index.m3u8?s=1_
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=b3s_17FkGRK8z6vg8UyU9A&e=2096190137&scheme=https
 
-#EXTINF:-1 group-title="Эфирные" tvg-id="vsio-tv" channelId="211" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Всё ТВ HD
+#EXTINF:-1 group-title="Эфирные" tvg-id="vsio-tv" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/cq5q1vrir4sqiatbghsg.png" channelId="211" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Всё ТВ HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_VSETVHD/variant.m3u8
 
@@ -2096,11 +2096,11 @@ https://bl.rutube.ru/livestream/c37cd74192c6bc3d6cd6077c0c4fd686/index.m3u8?s=Ab
 
 #EXTINF:-1 group-title="Кино и сериалы" tvg-id="ntv-serial" audio-track="rus",НТВ-Сериал
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-http://cdn.ntv.ru/th_serial/mono.m3u8
+https://cdn.ntv.ru/th_serial/index.m3u8
 
 #EXTINF:-1 group-title="Кино и сериалы" tvg-id="ntv-xit" audio-track="rus",НТВ-Хит
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-http://cdn.ntv.ru/th_hit/tracks-v1a1/playlist.m3u8
+https://cdn.ntv.ru/th_hit/index.m3u8
 
 #EXTINF:-1 group-title="Кино и сериалы" tvg-id="5kanal-ru" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
@@ -2604,27 +2604,27 @@ http://s45177.cdn.ngenix.net/hls/CH_R02_MATURTV/variant.m3u8
 
 
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Вести FM
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/584/9.png",Смотрим. Вести FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls/vesti_fm/playlist.m3u8?entity=channel&id=199&sign=7a04ce47ac48dd9b7ee0a99025656417
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Радио Маяк
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/584/4.png",Смотрим. Радио Маяк
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://podcast.smotrim.ru/radio/hls3/RadioMayak/playlist.m3u8?entity=channel&id=81&sign=9b76f51f90488f3bc48e5faed32e5b97
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Радио России
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/584/7.png",Смотрим. Радио России
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://podcast.smotrim.ru/radio/hls3/RadioRFM/playlist.m3u8?entity=channel&id=93&sign=9c18927b43b20a46b46a7e764caf83f8
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Радио Культура
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/585/3.png",Смотрим. Радио Культура
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://podcast.smotrim.ru/radio/hls3/RadioKultura/playlist.m3u8?entity=channel&id=200&sign=aaab2b8d18a2ee408c85d5c6ddc92e3e
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Радио Юность
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/585/6.png",Смотрим. Радио Юность
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://podcast.smotrim.ru/radio/hls3/RadioUnost/playlist.m3u8?entity=channel&id=248&sign=72a2b3e2f098492a9fb5178348464221
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio",Смотрим. Песни от всей души
+#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/900/708/7.png",Смотрим. Песни от всей души
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://hls-01-povd.hostingradio.ru/povd/playlist.m3u8
 
@@ -2912,11 +2912,11 @@ https://bl.rutube.ru/livestream/c37cd74192c6bc3d6cd6077c0c4fd686/index.m3u8?s=8F
 
 #EXTINF:-1 group-title="Познавательные" tvg-id="ntv-pravo" audio-track="rus",НТВ-Право
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-http://cdn.ntv.ru/th_pravo/tracks-v1a1/mono.m3u8
+https://cdn.ntv.ru/th_pravo/index.m3u8
 
 #EXTINF:-1 group-title="Познавательные" tvg-id="ntv-style" audio-track="rus",НТВ-Стиль
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-http://cdn.ntv.ru/th_style/tracks-v1a1/playlist.m3u8
+https://cdn.ntv.ru/th_style/index.m3u8
 
 #EXTINF:-1 group-title="Познавательные" tvg-id="spas",Спас
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
