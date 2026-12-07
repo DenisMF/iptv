@@ -2484,10 +2484,6 @@ http://zabava-htlive.cdn.ngenix.net/hls/CH_MATCHTV/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8
 
-#EXTINF:-1 group-title="Спорт" tvg-id="match-nash-sport",Матч! Страна
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.video.matchtv.ru/media/playlist/ch_084c84850bfede0beb0c1534136e49b9/17_72477605/1080/5d5b300c8b2936a87dbfe378fdbb023f/1796680800.m3u8&ref=https%3A%2F%2Fmatchtv.ru%2Fvideo%2Fchannel%2Fstrana
-
 #EXTINF:-1 group-title="Спорт" tvg-id="voleybol",Волейбол
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/cc1b56aa4955a144f324ad58998513bb/index.m3u8?s=EyjhIM3AI6soUaWbOugp5w&e=2096158997&scheme=https
@@ -2564,11 +2560,7 @@ https://tv.cdn.xsg.ge/gpb-2tv/tracks-v1a1/mono.ts.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://ngtrk.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/playlist.m3u8
 
-#EXTINF:-1 group-title="Спорт" tvg-id="no_epg_sport",Конный мир
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-http://cdn-01.bonus-tv.ru/kmir/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 group-title="Спорт" tvg-id="sportivny",Спортивный
+#EXTINF:-1 group-title="Спорт" tvg-id="sportivny",ТВ Спорт
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://live-3.otcnet.ru/sportivny/index.m3u8
 
