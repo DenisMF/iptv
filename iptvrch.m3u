@@ -2602,6 +2602,8 @@ http://31.148.5.241/Eurosport_1_HD/index.m3u8
 http://31.148.5.241/Eurosport_2_HD/index.m3u8
 #EXTINF:-1 group-title="Спорт" tvg-id="fightbox-hd",FightBox HD
 https://nosignal1.antenaplay.ro/hls/fightbox-hd/index.m3u8
+#EXTINF:-1 group-title="Спорт" tvg-id="viasat-sport",viju+ Sport
+http://31.148.5.241/Viasat_Sport/index.m3u8
 
 
 
