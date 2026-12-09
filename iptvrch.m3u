@@ -1,4 +1,4 @@
-#EXTM3U deinterlace=1 m3uautoload=1 url-tvg="https://iptvx.one/EPG,https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz"
+#EXTM3U deinterlace=1 m3uautoload=1 url-tvg="https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz,https://iptvx.one/EPG"
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="pervy",Первый канал
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
@@ -513,95 +513,95 @@ https://live-gtrk.smotrim.ru/vgtrk/arhangelsk/arktika24-hd/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-spb-htlive.cdn.ngenix.net/hls/CH_R02_VMK/variant.m3u8
 
-#EXTINF:-1 tvg-id="kabardino-balkaria" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",1КБР
+#EXTINF:-1 group-title="Региональные" tvg-id="kabardino-balkaria" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",1КБР
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-nalch-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_NALCH_KBR/variant.m3u8
 
-#EXTINF:-1 tvg-id="nash-dom" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",11 Экспресс
+#EXTINF:-1 group-title="Региональные" tvg-id="nash-dom" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",11 Экспресс
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-penza-htlive.cdn.ngenix.net/hls/CH_R03_NASHDOM/variant.m3u8
 
-#EXTINF:-1 tvg-id="12-omsk" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",12 канал (Омск)
+#EXTINF:-1 group-title="Региональные" tvg-id="12-omsk" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",12 канал (Омск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_OMSK_12CHANNEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="kanal-12-cherepovec" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",12 канал (Череповец)
+#EXTINF:-1 group-title="Региональные" tvg-id="kanal-12-cherepovec" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",12 канал (Череповец)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-vol-htlive.cdn.ngenix.net/hls/CH_R01_12CHANNEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="31-kanal-chelyabinsk" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",31 канал (Челябинск)
+#EXTINF:-1 group-title="Региональные" tvg-id="31-kanal-chelyabinsk" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",31 канал (Челябинск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-chel-htlive.cdn.ngenix.net/hls/CH_R01_OTT_31TVK_CHEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="vtk-argus" tvg-name="ВТК Аргус" group-title="Региональные" tvg-logo="https://41-tv.ru/wp-content/uploads/2023/10/cropped-logo_long_big.png" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",41 канал (Воронеж)
+#EXTINF:-1 group-title="Региональные" tvg-id="vtk-argus" tvg-name="ВТК Аргус" tvg-logo="https://41-tv.ru/wp-content/uploads/2023/10/cropped-logo_long_big.png" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",41 канал (Воронеж)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-vrzh-htlive.cdn.ngenix.net/hls/CH_R01_ARGUS/variant.m3u8
 
-#EXTINF:-1 tvg-id="49kanal" group-title="Региональные" channelId="271" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",49 канал (Новосибирск)
+#EXTINF:-1 group-title="Региональные" tvg-id="49kanal" channelId="271" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",49 канал (Новосибирск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-nsk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_NSK_49CHANNEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="6tv" tvg-name="6ТВ (Хабаровск)" group-title="Региональные" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",6ТВ (Хабаровск)
+#EXTINF:-1 group-title="Региональные" tvg-id="6tv" tvg-name="6ТВ (Хабаровск)" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",6ТВ (Хабаровск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s97982.cdn.ngenix.net/hls/CH_R27_OTT_DV_HVSK_6TV/variant.m3u8
 
-#EXTINF:-1 tvg-id="8vladik" group-title="Региональные" channelId="1535" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",8 канал (Владивосток)
+#EXTINF:-1 group-title="Региональные" tvg-id="8vladik" channelId="1535" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",8 канал (Владивосток)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s91030.cdn.ngenix.net/hls/CH_R01_OTT_DV_VLD_OTT8KANAL/variant.m3u8
 
-#EXTINF:-1 tvg-id="8kanal-krasnoyarsk" group-title="Региональные" channelId="2480" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",8 канал (Красноярский край)
+#EXTINF:-1 group-title="Региональные" tvg-id="8kanal-krasnoyarsk" channelId="2480" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",8 канал (Красноярский край)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-krsk-htlive.cdn.ngenix.net/hls/CH_R02_OTT_SIB_KRSK_8CHANNEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="8kanal-novosibirsk" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",8 канал (Новосибирск)
+#EXTINF:-1 group-title="Региональные" tvg-id="8kanal-novosibirsk" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",8 канал (Новосибирск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-nsk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_NSK_8CHANNEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="next-tv" group-title="Региональные" channelId="667" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",NEXT-TV (Нефтекамск)
+#EXTINF:-1 group-title="Региональные" tvg-id="next-tv" channelId="667" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",NEXT-TV (Нефтекамск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s45177.cdn.ngenix.net/hls/CH_R01_NEXTTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="tmtv" group-title="Региональные" channelId="1914" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",TMTV
+#EXTINF:-1 group-title="Региональные" tvg-id="tmtv" channelId="1914" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",TMTV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-kzn-htlive.cdn.ngenix.net/hls/CH_R03_TMTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvoya-tumen" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",TVоя Тюмень
+#EXTINF:-1 group-title="Региональные" tvg-id="tvoya-tumen" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",TVоя Тюмень
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-tum-htlive.cdn.ngenix.net/hls/CH_R01_OTT_TVOYATUMEN/variant.m3u8
 
-#EXTINF:-1 tvg-id="ural1" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",URAL1 (Челябинск)
+#EXTINF:-1 group-title="Региональные" tvg-id="ural1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",URAL1 (Челябинск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-chel-htlive.cdn.ngenix.net/hls/CH_R02_OTT_URAL1/variant.m3u8
 
-#EXTINF:-1 tvg-id="atv-media" group-title="Региональные" channelId="1775" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",АТВ-Медиа
+#EXTINF:-1 group-title="Региональные" tvg-id="atv-media" channelId="1775" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",АТВ-Медиа
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-uude-htlive.cdn.ngenix.net/hls/CH_R01_ATVMEDIA/variant.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" channelId="1775" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",АТВ-Ставрополь
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" channelId="1775" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",АТВ-Ставрополь
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-stavr-htlive.cdn.ngenix.net/hls/CH_R01_ATV/variant.m3u8
 
-#EXTINF:-1 tvg-id="aist" group-title="Региональные" channelId="611" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Аист HD
+#EXTINF:-1 group-title="Региональные" tvg-id="aist" channelId="611" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Аист HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_IRK_AIST/variant.m3u8
 
-#EXTINF:-1 tvg-id="aktis" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Актис HD
+#EXTINF:-1 group-title="Региональные" tvg-id="aktis" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Актис HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_IRK_AKTIS/variant.m3u8
 
-#EXTINF:-1 tvg-id="1obl-blagoveschensk" group-title="Региональные" channelId="776" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Амурское областное телевидение
+#EXTINF:-1 group-title="Региональные" tvg-id="1obl-blagoveschensk" channelId="776" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Амурское областное телевидение
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s84942.cdn.ngenix.net/hls/CH_R28_OTT_DV_BLAG_AOT/variant.m3u8
 
-#EXTINF:-1 tvg-id="arktik-tv" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Арктик-TV
+#EXTINF:-1 group-title="Региональные" tvg-id="arktik-tv" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Арктик-TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-murm-htlive.cdn.ngenix.net/hls/CH_R03_ARCTIC/variant.m3u8
 
-#EXTINF:-1 tvg-id="arxyz24" group-title="Региональные" channelId="313" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Архыз-24 HD
+#EXTINF:-1 group-title="Региональные" tvg-id="arxyz24" channelId="313" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Архыз-24 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-cherks-htlive.cdn.ngenix.net/hls/CH_R03_OTT_STH_CHERKS_ARKHIZ241/variant.m3u8
 
-#EXTINF:-1 tvg-id="astraxan24" group-title="Региональные" channelId="1723" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Астрахань 24 HD
+#EXTINF:-1 group-title="Региональные" tvg-id="astraxan24" channelId="1723" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Астрахань 24 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/CH_R01_ASTRAKHAN24/variant.m3u8
 
@@ -609,35 +609,35 @@ http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/CH_R01_ASTRAKHAN24/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s45177.cdn.ngenix.net/hls/CH_R01_BELORETSK/variant.m3u8
 
-#EXTINF:-1 tvg-id="bst-bratsk" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",БСТ 24 (Братск)
+#EXTINF:-1 group-title="Региональные" tvg-id="bst-bratsk" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",БСТ 24 (Братск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R01_TNT_BR/variant.m3u8
 
-#EXTINF:-1 tvg-id="belgorod24" group-title="Региональные" channelId="2879" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Белгород 24
+#EXTINF:-1 group-title="Региональные" tvg-id="belgorod24" channelId="2879" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Белгород 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-belg-htlive.cdn.ngenix.net/hls/CH_R02_BELGOROD24/variant.m3u8
 
-#EXTINF:-1 tvg-id="brianskaya-gubernia" group-title="Региональные" channelId="803" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Брянская Губерния
+#EXTINF:-1 group-title="Региональные" tvg-id="brianskaya-gubernia" channelId="803" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Брянская Губерния
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-bryansk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_CT_BRYANSK_BRGRUBER/variant.m3u8
 
-#EXTINF:-1 tvg-id="vot-tv" group-title="Региональные" channelId="37" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ВОТ ТВ
+#EXTINF:-1 group-title="Региональные" tvg-id="vot-tv" channelId="37" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ВОТ ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-lipetsk-htlive.cdn.ngenix.net/hls/CH_R01_VOTTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" tvg-name="Вектор 24" group-title="Региональные" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Вектор 24
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-name="Вектор 24" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Вектор 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R02_VEKTOR24_GUBK/variant.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Верхнекамье-ТВ (Березники)
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Верхнекамье-ТВ (Березники)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-perm-htlive.cdn.ngenix.net/hls/CH_R02_VERHTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="volgograd-1" group-title="Региональные" channelId="1812" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Волгоград 1 HD
+#EXTINF:-1 group-title="Региональные" tvg-id="volgograd-1" channelId="1812" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Волгоград 1 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-vgrad-htlive.cdn.ngenix.net/hls/CH_R06_OTT_STH_VGRAD_VOLGOGRAD1/variant.m3u8
 
-#EXTINF:-1 tvg-id="volgograd-24" group-title="Региональные" channelId="126" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Волгоград 24
+#EXTINF:-1 group-title="Региональные" tvg-id="volgograd-24" channelId="126" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Волгоград 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-vgrad-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_VGRAD_VOLGOGRAD24/variant.m3u8
 
@@ -645,7 +645,7 @@ http://rt-sth-vgrad-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_VGRAD_VOLGOGRAD24/v
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/volgograd/volgograd24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="vostok-24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Восток 24
+#EXTINF:-1 group-title="Региональные" tvg-id="vostok-24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Восток 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s91030.cdn.ngenix.net/hls/CH_R01_OTT_DV_VLD_VOSTOK24_OTT/variant.m3u8
 
@@ -653,15 +653,15 @@ http://s91030.cdn.ngenix.net/hls/CH_R01_OTT_DV_VLD_VOSTOK24_OTT/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/vladivostok/vostok24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="gis-samara" group-title="Региональные" channelId="957" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ГИС (Самара)
+#EXTINF:-1 group-title="Региональные" tvg-id="gis-samara" channelId="957" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ГИС (Самара)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R02_SAMARAGIS/variant.m3u8
 
-#EXTINF:-1 tvg-id="gorod" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Город! (Рязань)
+#EXTINF:-1 group-title="Региональные" tvg-id="gorod" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Город! (Рязань)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-ryaz-htlive.cdn.ngenix.net/hls/CH_R02_GOROD/variant.m3u8
 
-#EXTINF:-1 tvg-id="gorodskoy-yaroslavl" group-title="Региональные" channelId="579" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Городской телеканал (Ярославль)
+#EXTINF:-1 group-title="Региональные" tvg-id="gorodskoy-yaroslavl" channelId="579" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Городской телеканал (Ярославль)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-yarl-htlive.cdn.ngenix.net/hls/CH_R02_OTT_CT_YARL_GTREG/variant.m3u8
 
@@ -669,23 +669,23 @@ http://rt-ct-yarl-htlive.cdn.ngenix.net/hls/CH_R02_OTT_CT_YARL_GTREG/variant.m3u
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/UUMLQVAYVlZyH14GRENQVV0G/2/1.m3u8
 
-#EXTINF:-1 tvg-id="gubernia" group-title="Региональные" channelId="779" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Губерния (Хабаровск)
+#EXTINF:-1 group-title="Региональные" tvg-id="gubernia" channelId="779" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Губерния (Хабаровск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s97982.cdn.ngenix.net/hls/CH_R27_OTT_DV_HVSK_GUBERNYA/variant.m3u8
 
-#EXTINF:-1 tvg-id="gubernia-samara" group-title="Региональные" channelId="710" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Губерния Самара
+#EXTINF:-1 group-title="Региональные" tvg-id="gubernia-samara" channelId="710" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Губерния Самара
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R02_GUBERNIA/variant.m3u8
 
-#EXTINF:-1 tvg-id="deviatka" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Девятка ТВ
+#EXTINF:-1 group-title="Региональные" tvg-id="deviatka" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Девятка ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-kirov-htlive.cdn.ngenix.net/hls/CH_R02_9TV/variant.m3u8
 
-#EXTINF:-1 tvg-id="10kanal-novokuzneck" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Десятка (Новокузнецк)
+#EXTINF:-1 group-title="Региональные" tvg-id="10kanal-novokuzneck" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Десятка (Новокузнецк)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-nvkz-htlive.cdn.ngenix.net/hls/CH_R01_DESYATKA/variant.m3u8
 
-#EXTINF:-1 tvg-id="dzenzhinsk-tv" group-title="Региональные" channelId="1387" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Дзержинск ТВ
+#EXTINF:-1 group-title="Региональные" tvg-id="dzenzhinsk-tv" channelId="1387" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Дзержинск ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-nn-htlive.cdn.ngenix.net/hls/CH_R01_DZERZHINSK/variant.m3u8
 
@@ -693,19 +693,19 @@ http://rt-vlg-nn-htlive.cdn.ngenix.net/hls/CH_R01_DZERZHINSK/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/kaliningrad/zapad24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="ivanovo-ot" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ивановское общественное телевидение
+#EXTINF:-1 group-title="Региональные" tvg-id="ivanovo-ot" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ивановское общественное телевидение
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-ivan-htlive.cdn.ngenix.net/hls/CH_R02_OTT_CT_IVAN_IOT/variant.m3u8
 
-#EXTINF:-1 tvg-id="izvestia" group-title="Региональные",Известия
+#EXTINF:-1 group-title="Региональные" tvg-id="izvestia",Известия
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://igi-hls.cdnvideo.ru/igi/igi_tcode/playlist.m3u8
 
-#EXTINF:-1 tvg-id="izvestia" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Известия - НТК (Биробиджан)
+#EXTINF:-1 group-title="Региональные" tvg-id="izvestia" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Известия - НТК (Биробиджан)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s97982.cdn.ngenix.net/hls/CH_R79_OTT_DV_HVSK_NTK/variant.m3u8
 
-#EXTINF:-1 tvg-id="ktv-luch" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",КТВ-Луч (Сызрань)
+#EXTINF:-1 group-title="Региональные" tvg-id="ktv-luch" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",КТВ-Луч (Сызрань)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R01_KTVLUCH/variant.m3u8
 
@@ -713,11 +713,11 @@ http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R01_KTVLUCH/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/stavropol/kavkaz24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" tvg-logo="https://kamchatka1.tv/wp-content/uploads/2020/11/logo-300x121.png" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Камчатка 1 HD
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" tvg-logo="https://kamchatka1.tv/wp-content/uploads/2020/11/logo-300x121.png" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Камчатка 1 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s14131.cdn.ngenix.net/hls/CH_R41_OTT_DV_KAM_KAMCHATKA/variant.m3u8
 
-#EXTINF:-1 tvg-id="kaskad24" group-title="Региональные" channelId="1912" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Каскад-24
+#EXTINF:-1 group-title="Региональные" tvg-id="kaskad24" channelId="1912" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Каскад-24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R01_KASKAD/variant.m3u8
 
@@ -725,7 +725,7 @@ http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R01_KASKAD/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://cdn-01.bonus-tv.ru:80/Kaleidoskop_edge/index.m3u8
 
-#EXTINF:-1 tvg-id="kolyma-plus" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Колыма-Плюс
+#EXTINF:-1 group-title="Региональные" tvg-id="kolyma-plus" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Колыма-Плюс
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s20441.cdn.ngenix.net/hls/CH_R49_KOLYMA/variant.m3u8
 
@@ -733,15 +733,15 @@ http://s20441.cdn.ngenix.net/hls/CH_R49_KOLYMA/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-tvkrasnodar.cdnvideo.ru/tvkrasnodar/tvkrasnodar.sdp/playlist.m3u8
 
-#EXTINF:-1 tvg-id="krasnodar" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Краснодар HD
+#EXTINF:-1 group-title="Региональные" tvg-id="krasnodar" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Краснодар HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-krdar-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_KRDAR_KRASNODAR/variant.m3u8
 
-#EXTINF:-1 tvg-id="kuban-24" group-title="Региональные" channelId="1778" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Кубань 24
+#EXTINF:-1 group-title="Региональные" tvg-id="kuban-24" channelId="1778" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Кубань 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-krdar-htlive.cdn.ngenix.net/hls/CH_R04_KUBAN24/variant.m3u8
 
-#EXTINF:-1 tvg-id="kuzbas1" group-title="Региональные" tvg-name="Кузбасс 1" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Кузбасс Первый HD
+#EXTINF:-1 group-title="Региональные" tvg-id="kuzbas1" tvg-name="Кузбасс 1" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Кузбасс Первый HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-kem-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_KEM_GTRK/variant.m3u8
 
@@ -749,23 +749,23 @@ http://rt-sib-kem-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_KEM_GTRK/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bsttv.bonus-tv.ru/cdn/kurai/index.m3u8
 
-#EXTINF:-1 tvg-id="metr" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",МЭТР (Йошкар-Ола)
+#EXTINF:-1 group-title="Региональные" tvg-id="metr" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",МЭТР (Йошкар-Ола)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-yola-htlive.cdn.ngenix.net/hls/CH_R03_METR/variant.m3u8
 
-#EXTINF:-1 tvg-id="maydan" group-title="Региональные" channelId="398" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Майдан
+#EXTINF:-1 group-title="Региональные" tvg-id="maydan" channelId="398" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Майдан
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-kzn-htlive.cdn.ngenix.net/hls/CH_R05_MAIDAN/variant.m3u8
 
-#EXTINF:-1 tvg-id="kuban-24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Майкопское телевидение
+#EXTINF:-1 group-title="Региональные" tvg-id="kuban-24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Майкопское телевидение
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-krdar-htlive.cdn.ngenix.net/hls/CH_R04_OTT_STH_KRDAR_MAYKOP/variant.m3u8
 
-#EXTINF:-1 tvg-id="mamonttv" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мамонт ТВ (Якутск)
+#EXTINF:-1 group-title="Региональные" tvg-id="mamonttv" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мамонт ТВ (Якутск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s34351.cdn.ngenix.net/hls/CH_R14_OTT_DV_YKT_MAMONT/variant.m3u8
 
-#EXTINF:-1 tvg-id="my-i-gorod" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",МиГ ТВ
+#EXTINF:-1 group-title="Региональные" tvg-id="my-i-gorod" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",МиГ ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R04_OTT_MIG_TV_URAL_YNF/variant.m3u8
 
@@ -773,23 +773,23 @@ http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R04_OTT_MIG_TV_URAL_YNF/variant.
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://stream.smotrim.ru/hls/moscow_24/playlist.m3u8?entity=channel&id=76&sign=e8e1bc15ce94ee7718ef8948500e5d21
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муравленко 24
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муравленко 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_MURAVLENKO_24/variant.m3u8
 
-#EXTINF:-1 tvg-id="my-i-gorod" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мы и город
+#EXTINF:-1 group-title="Региональные" tvg-id="my-i-gorod" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мы и город
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R04_OTT_MIGOR_URAL_KRASN/variant.m3u8
 
-#EXTINF:-1 tvg-id="nnt" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ННТ-Махачкала (Дагестан)
+#EXTINF:-1 group-title="Региональные" tvg-id="nnt" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ННТ-Махачкала (Дагестан)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-mahachk-htlive.cdn.ngenix.net/hls/CH_R01_NNT/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv" group-title="Региональные" channelId="6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (Мурманск)
+#EXTINF:-1 group-title="Региональные" tvg-id="ntv" channelId="6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (Мурманск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-murm-htlive.cdn.ngenix.net/hls/CH_R03_OTT_NW_MURM_NTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntm" group-title="Региональные" channelId="580" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТМ (Мордовия)
+#EXTINF:-1 group-title="Региональные" tvg-id="ntm" channelId="580" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТМ (Мордовия)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-srnk-htlive.cdn.ngenix.net/hls/CH_R01_NTM/variant.m3u8
 
@@ -801,11 +801,11 @@ http://peqk71plnjy.a.trbcdn.net/livemaster/w4kz7pki62_nts_tv/playlist.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://ingushetia.mediacdn.ru/cdn/ingushetia/index.m3u8
 
-#EXTINF:-1 tvg-id="nts-irbit" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТС-Ирбит
+#EXTINF:-1 group-title="Региональные" tvg-id="nts-irbit" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТС-Ирбит
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R04_IRBITVEST_EKT/variant.m3u8
 
-#EXTINF:-1 tvg-id="nashi-goroda" tvg-name="Наши города" group-title="Региональные" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Наши Города (Когалым)
+#EXTINF:-1 group-title="Региональные" tvg-id="nashi-goroda" tvg-name="Наши города" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Наши Города (Когалым)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R04_OTT_NGOR_URAL_SUR/variant.m3u8
 
@@ -813,95 +813,95 @@ http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R04_OTT_NGOR_URAL_SUR/variant.m3
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/nigniynovgorod/nigniynovgorod24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="novgorodskoe-obl-tv" group-title="Региональные" channelId="764" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Новгородское областное телевидение
+#EXTINF:-1 group-title="Региональные" tvg-id="novgorodskoe-obl-tv" channelId="764" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Новгородское областное телевидение
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-novg-htlive.cdn.ngenix.net/hls/CH_R02_NOVGORODTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="novoe-vremia" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Новое время (Радужный)
+#EXTINF:-1 group-title="Региональные" tvg-id="novoe-vremia" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Новое время (Радужный)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R04_OTT_RADUZNYI/variant.m3u8
 
-#EXTINF:-1 tvg-id="ort-planeta-orenburg" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОРТ-Планета (Оренбург)
+#EXTINF:-1 group-title="Региональные" tvg-id="ort-planeta-orenburg" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОРТ-Планета (Оренбург)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-orb-htlive.cdn.ngenix.net/hls/CH_R03_ORTPLANET/variant.m3u8
 
-#EXTINF:-1 tvg-id="otv-eburg" group-title="Региональные" channelId="306" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Екатеринбург)
+#EXTINF:-1 group-title="Региональные" tvg-id="otv-eburg" channelId="306" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Екатеринбург)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R02_OTT_OTV_URAL_EKT/variant.m3u8
 
-#EXTINF:-1 tvg-id="otv-eburg" group-title="Региональные" channelId="306" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Екатеринбург)
+#EXTINF:-1 group-title="Региональные" tvg-id="otv-eburg" channelId="306" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Екатеринбург)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R01_OTT_INKOMTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="otv-primorie" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Приморье)
+#EXTINF:-1 group-title="Региональные" tvg-id="otv-primorie" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Приморье)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s91030.cdn.ngenix.net/hls/CH_R25_OTT_DV_VLD_OTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="otv-saxalin" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Сахалин)
+#EXTINF:-1 group-title="Региональные" tvg-id="otv-saxalin" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Сахалин)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s14553.cdn.ngenix.net/hls/CH_R65_OTT_DV_SLIN_OTV_SLIN/variant.m3u8
 
-#EXTINF:-1 tvg-id="otv-chelyabinsk" group-title="Региональные" channelId="1917" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Челябинск)
+#EXTINF:-1 group-title="Региональные" tvg-id="otv-chelyabinsk" channelId="1917" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТВ (Челябинск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-chel-htlive.cdn.ngenix.net/hls/CH_R02_OTT_OTV_CHEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl2" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР - ОТВ (Екатеринбург)
+#EXTINF:-1 group-title="Региональные" tvg-id="otr-pl2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР - ОТВ (Екатеринбург)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R01_OTT_OTR_EKT/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР - Каскад 24 (Калининград)
+#EXTINF:-1 group-title="Региональные" tvg-id="otr" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР - Каскад 24 (Калининград)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R01_OTR_KLNG_FILIAL/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl2" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР - ОРТ-Планета (Оренбург)
+#EXTINF:-1 group-title="Региональные" tvg-id="otr-pl2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР - ОРТ-Планета (Оренбург)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-orb-htlive.cdn.ngenix.net/hls/CH_R01_OTR/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР - Юрган (Сыктывкар)
+#EXTINF:-1 group-title="Региональные" tvg-id="otr" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР - Юрган (Сыктывкар)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-komi-htlive.cdn.ngenix.net/hls/CH_R01_OTR_SKTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="oblast45" group-title="Региональные" tvg-name="Область 45" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Область 45
+#EXTINF:-1 group-title="Региональные" tvg-id="oblast45" tvg-name="Область 45" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Область 45
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-krg-htlive.cdn.ngenix.net/hls/CH_R04_OTT_OBLAST45/variant.m3u8
 
-#EXTINF:-1 tvg-id="osetia-iryston" group-title="Региональные" channelId="4161" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Осетия-Ирыстон
+#EXTINF:-1 group-title="Региональные" tvg-id="osetia-iryston" channelId="4161" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Осетия-Ирыстон
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-vkaz-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_VKAZ_IRISTON/variant.m3u8
 
-#EXTINF:-1 tvg-id="panorama-tv-tver" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Панорама ТВ (Тверь)
+#EXTINF:-1 group-title="Региональные" tvg-id="panorama-tv-tver" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Панорама ТВ (Тверь)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-tver-htlive.cdn.ngenix.net/hls/CH_R01_PANORAMATV/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-gorodskoy-kirov" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый городской (Киров)
+#EXTINF:-1 group-title="Региональные" tvg-id="pervy-gorodskoy-kirov" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый городской (Киров)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-kirov-htlive.cdn.ngenix.net/hls/CH_R03_PERVYGORODSKOY/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-gorodskoy-omsk" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый городской (Омск)
+#EXTINF:-1 group-title="Региональные" tvg-id="pervy-gorodskoy-omsk" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый городской (Омск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_OMSK_1GORODSKOY/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl8" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+8) (Магадан)
+#EXTINF:-1 group-title="Региональные" tvg-id="pervy-pl8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+8) (Магадан)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s20441.cdn.ngenix.net/hls/CH_R03_1TV_MGDNOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-oblastnoy-orel" group-title="Региональные" channelId="521" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый Областной (Орел)
+#EXTINF:-1 group-title="Региональные" tvg-id="pervy-oblastnoy-orel" channelId="521" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый Областной (Орел)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-orl-htlive.cdn.ngenix.net/hls/CH_R01_PERVOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pskovsky" group-title="Региональные",Первый Псковский
+#EXTINF:-1 group-title="Региональные" tvg-id="pervy-pskovsky",Первый Псковский
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://live-3.otcnet.ru/pskov/index.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый советский
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый советский
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R01_OTT_PERVIYSOVETSKIY/variant.m3u8
 
-#EXTINF:-1 tvg-id="pro-astrahan" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Про Астрахань
+#EXTINF:-1 group-title="Региональные" tvg-id="pro-astrahan" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Про Астрахань
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/CH_R03_PRO_ASTRAKHAN/variant.m3u8
 
-#EXTINF:-1 tvg-id="pro-zhizn" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Про жизнь HD
+#EXTINF:-1 group-title="Региональные" tvg-id="pro-zhizn" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Про жизнь HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-nvkz-htlive.cdn.ngenix.net/hls/CH_R01_PROJIZN/variant.m3u8
 
@@ -909,55 +909,55 @@ http://rt-sib-nvkz-htlive.cdn.ngenix.net/hls/CH_R01_PROJIZN/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://dagestan.mediacdn.ru/cdn/dagestan/playlist.m3u8
 
-#EXTINF:-1 tvg-id="rimtv" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РИМ
+#EXTINF:-1 group-title="Региональные" tvg-id="rimtv" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РИМ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R04_OTT_RIM_URAL_KURAL/variant.m3u8
 
-#EXTINF:-1 tvg-id="zabajkajkalje" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РТК (Забайкалье)
+#EXTINF:-1 group-title="Региональные" tvg-id="zabajkajkalje" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РТК (Забайкалье)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-chita-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_CHITA_RTKZAB/variant.m3u8
 
-#EXTINF:-1 tvg-id="rts-abakan" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РТС (Абакан)
+#EXTINF:-1 group-title="Региональные" tvg-id="rts-abakan" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РТС (Абакан)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-abakan-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_ABAKAN_RTS/variant.m3u8
 
-#EXTINF:-1 tvg-id="region29" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Регион 29 (Архангельск)
+#EXTINF:-1 group-title="Региональные" tvg-id="region29" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Регион 29 (Архангельск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-arkh-htlive.cdn.ngenix.net/hls/CH_R02_PRAVDASEVERA/variant.m3u8
 
-#EXTINF:-1 tvg-id="reportior-73" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Репортер 73
+#EXTINF:-1 group-title="Региональные" tvg-id="reportior-73" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Репортер 73
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-ul-htlive.cdn.ngenix.net/hls/CH_R03_REP73/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl7" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 - ГТРК Дальневосточная (Хабаровск)
+#EXTINF:-1 group-title="Региональные" tvg-id="rossia1-pl7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 - ГТРК Дальневосточная (Хабаровск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s97982.cdn.ngenix.net/hls/CH_R01_ROSSIA1_HBRKRAY_MP4/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia-24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 24 - ГТРК Урал (Екатеринбург)
+#EXTINF:-1 group-title="Региональные" tvg-id="rossia-24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 24 - ГТРК Урал (Екатеринбург)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R01_OTT_ROSSIA24_EKT/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia-24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 24 - ГТРК Магадан
+#EXTINF:-1 group-title="Региональные" tvg-id="rossia-24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 24 - ГТРК Магадан
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s20441.cdn.ngenix.net/hls/CH_R01_ROSSIA24_MGDNOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia-24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 24 - ГТРК Иртыш (Омск)
+#EXTINF:-1 group-title="Региональные" tvg-id="rossia-24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 24 - ГТРК Иртыш (Омск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R01_ROSSIA24_OMSKOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia-24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 24 - ГТРК Дальневосточная (Хабаровск)
+#EXTINF:-1 group-title="Региональные" tvg-id="rossia-24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 24 - ГТРК Дальневосточная (Хабаровск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s97982.cdn.ngenix.net/hls/CH_R01_ROSSIA24_HBRKRAY_MP4/variant.m3u8
 
-#EXTINF:-1 tvg-id="russky-sever" group-title="Региональные" channelId="844" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Русский Север
+#EXTINF:-1 group-title="Региональные" tvg-id="russky-sever" channelId="844" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Русский Север
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-vol-htlive.cdn.ngenix.net/hls/CH_R01_TV7/variant.m3u8
 
-#EXTINF:-1 tvg-id="rusj" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Русь (Кострома)
+#EXTINF:-1 group-title="Региональные" tvg-id="rusj" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Русь (Кострома)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-kostroma-htlive.cdn.ngenix.net/hls/CH_R01_OTT_CT_KOSTROMA_RUS/variant.m3u8
 
-#EXTINF:-1 tvg-id="rybinsk40" group-title="Региональные" channelId="3959" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Рыбинск-40
+#EXTINF:-1 group-title="Региональные" tvg-id="rybinsk40" channelId="3959" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Рыбинск-40
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-yarl-htlive.cdn.ngenix.net/hls/CH_R01_RYBINSK40/variant.m3u8
 
@@ -965,11 +965,11 @@ http://rt-ct-yarl-htlive.cdn.ngenix.net/hls/CH_R01_RYBINSK40/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://bsttv.bonus-tv.ru/cdn/salyam/playlist.m3u8
 
-#EXTINF:-1 tvg-id="salam" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Салям HD
+#EXTINF:-1 group-title="Региональные" tvg-id="salam" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Салям HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s45177.cdn.ngenix.net/hls/CH_R02_SALYAM/variant.m3u8
 
-#EXTINF:-1 tvg-id="samara24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Самара 24
+#EXTINF:-1 group-title="Региональные" tvg-id="samara24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Самара 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R03_SAMARA24/variant.m3u8
 
@@ -977,11 +977,11 @@ http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R03_SAMARA24/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/samara/samara24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="sampo-tv" group-title="Региональные" channelId="674" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Сампо ТВ
+#EXTINF:-1 group-title="Региональные" tvg-id="sampo-tv" channelId="674" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Сампо ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-pzav-htlive.cdn.ngenix.net/hls/CH_R01_SAMPOTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="sankt-peterburg" group-title="Региональные" channelId="597" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Санкт-Петербург HD
+#EXTINF:-1 group-title="Региональные" tvg-id="sankt-peterburg" channelId="597" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Санкт-Петербург HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-spb-htlive.cdn.ngenix.net/hls/CH_R02_SPBREGIONALHD/variant.m3u8
 
@@ -989,7 +989,7 @@ http://rt-nw-spb-htlive.cdn.ngenix.net/hls/CH_R02_SPBREGIONALHD/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://svoetv.mediacdn.ru/cdn/svoetv/index.m3u8
 
-#EXTINF:-1 tvg-id="svoyo-tv-stavropol" group-title="Региональные" channelId="3966" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Своё ТВ (Ставрополь) HD
+#EXTINF:-1 group-title="Региональные" tvg-id="svoyo-tv-stavropol" channelId="3966" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Своё ТВ (Ставрополь) HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-stavr-htlive.cdn.ngenix.net/hls/CH_R03_STV-PLUS/variant.m3u8
 
@@ -997,39 +997,39 @@ http://rt-sth-stavr-htlive.cdn.ngenix.net/hls/CH_R03_STV-PLUS/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/novosibirsk/sibir24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="sochi24" group-title="Региональные" tvg-name="Сочи24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Сочи24 HD
+#EXTINF:-1 group-title="Региональные" tvg-id="sochi24" tvg-name="Сочи24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Сочи24 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-krdar-htlive.cdn.ngenix.net/hls/CH_R01_MAKS241/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr" group-title="Региональные" channelId="13" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (Мурманск)
+#EXTINF:-1 group-title="Региональные" tvg-id="tvcentr" channelId="13" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (Мурманск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-murm-htlive.cdn.ngenix.net/hls/CH_R04_OTT_NW_MURM_TVC/variant.m3u8
 
-#EXTINF:-1 tvg-id="tv7-abakan" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ-7 (Абакан)
+#EXTINF:-1 group-title="Региональные" tvg-id="tv7-abakan" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ-7 (Абакан)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-abakan-htlive.cdn.ngenix.net/hls/CH_R01_TV7/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvk-krasnoyarsk" group-title="Региональные" channelId="356" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВК6 (Красноярск)
+#EXTINF:-1 group-title="Региональные" tvg-id="tvk-krasnoyarsk" channelId="356" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВК6 (Красноярск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-krsk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_KRSK_TVK24/variant.m3u8
 
-#EXTINF:-1 tvg-id="tk-variant" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТК Вариант
+#EXTINF:-1 group-title="Региональные" tvg-id="tk-variant" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТК Вариант
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-vlad-htlive.cdn.ngenix.net/hls/CH_R01_VARIANT_V/variant.m3u8
 
-#EXTINF:-1 tvg-id="trk-ryazan" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТКР Рязань
+#EXTINF:-1 group-title="Региональные" tvg-id="trk-ryazan" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТКР Рязань
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-ryaz-htlive.cdn.ngenix.net/hls/CH_R01_OTT_CT_RYAZ_TKP/variant.m3u8
 
-#EXTINF:-1 tvg-id="tnv" group-title="Региональные" channelId="34" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНВ-Татарстан
+#EXTINF:-1 group-title="Региональные" tvg-id="tnv" channelId="34" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНВ-Татарстан
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-kzn-htlive.cdn.ngenix.net/hls/CH_R01_TNVT/variant.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНР24 (Нижневартовск)
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНР24 (Нижневартовск)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R01_OTT_TNR24/variant.m3u8
 
-#EXTINF:-1 tvg-id="trk-yugansk" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТРК Юганск
+#EXTINF:-1 group-title="Региональные" tvg-id="trk-yugansk" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТРК Юганск
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R01_OTT_YUGANSK/variant.m3u8
 
@@ -1037,63 +1037,63 @@ http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R01_OTT_YUGANSK/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://rtpmedia-pull-hls.cdnvideo.ru/rtpmedia-pull/stream1/playlist.m3u8
 
-#EXTINF:-1 tvg-id="tagil-tv-24" group-title="Региональные" channelId="2486" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тагил-ТВ 24
+#EXTINF:-1 group-title="Региональные" tvg-id="tagil-tv-24" channelId="2486" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тагил-ТВ 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R04_OTT_TAGILTV_URAL_TAG/variant.m3u8
 
-#EXTINF:-1 tvg-id="takt" group-title="Региональные" channelId="680" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Такт
+#EXTINF:-1 group-title="Региональные" tvg-id="takt" channelId="680" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Такт
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-kursk-htlive.cdn.ngenix.net/hls/CH_R01_OTT_CT_KURSK_TAKT/variant.m3u8
 
-#EXTINF:-1 tvg-id="tamyr" group-title="Региональные" channelId="712" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тамыр
+#EXTINF:-1 group-title="Региональные" tvg-id="tamyr" channelId="712" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тамыр
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s45177.cdn.ngenix.net/hls/CH_R03_TAMYRTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="tatarstan24" group-title="Региональные" channelId="3961" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Татарстан-24
+#EXTINF:-1 group-title="Региональные" tvg-id="tatarstan24" channelId="3961" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Татарстан-24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-kzn-htlive.cdn.ngenix.net/hls/CH_R02_EFIR24/variant.m3u8
 
-#EXTINF:-1 tvg-id="tverskoy-prospekt" group-title="Региональные" channelId="537" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тверской проспект
+#EXTINF:-1 group-title="Региональные" tvg-id="tverskoy-prospekt" channelId="537" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тверской проспект
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ct-tver-htlive.cdn.ngenix.net/hls/CH_R01_TVERPROSP/variant.m3u8
 
-#EXTINF:-1 tvg-id="tivikom" group-title="Региональные" channelId="1102" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тивиком HD
+#EXTINF:-1 group-title="Региональные" tvg-id="tivikom" channelId="1102" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тивиком HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-uude-htlive.cdn.ngenix.net/hls/CH_R01_TIVICOM/variant.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тобольское время
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тобольское время
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-tum-htlive.cdn.ngenix.net/hls/CH_R01_OTT_TOBOLSKOEVREMYA/variant.m3u8
 
-#EXTINF:-1 tvg-id="tolyatti24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тольятти 24
+#EXTINF:-1 group-title="Региональные" tvg-id="tolyatti24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тольятти 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R01_TOLYTTI24/variant.m3u8
 
-#EXTINF:-1 tvg-id="tomskoe-vremia" group-title="Региональные" channelId="2484" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Томское время HD
+#EXTINF:-1 group-title="Региональные" tvg-id="tomskoe-vremia" channelId="2484" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Томское время HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-tomsk-htlive.cdn.ngenix.net/hls/CH_R01_TOMSKVREMIA/variant.m3u8
 
-#EXTINF:-1 tvg-id="tuva24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тува 24
+#EXTINF:-1 group-title="Региональные" tvg-id="tuva24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тува 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s93498.cdn.ngenix.net/hls/CH_R01_TUVA24/variant.m3u8
 
-#EXTINF:-1 tvg-id="tuva24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тува 24 - Кызыл
+#EXTINF:-1 group-title="Региональные" tvg-id="tuva24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тува 24 - Кызыл
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://s93498.cdn.ngenix.net/hls/CH_R01_TUVA24_KYZYL/variant.m3u8
 
-#EXTINF:-1 tvg-id="tugan-tel" group-title="Региональные" channelId="1486" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Туган Тел
+#EXTINF:-1 group-title="Региональные" tvg-id="tugan-tel" channelId="1486" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Туган Тел
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s45177.cdn.ngenix.net/hls/CH_R01_TUGANTEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="no_epg" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Туринская телекомпания Вектор
+#EXTINF:-1 group-title="Региональные" tvg-id="no_epg" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Туринская телекомпания Вектор
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R01_OTT_VEKTOR/variant.m3u8
 
-#EXTINF:-1 tvg-id="tumenskoe-vremia" group-title="Региональные" channelId="719" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тюменское время
+#EXTINF:-1 group-title="Региональные" tvg-id="tumenskoe-vremia" channelId="719" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Тюменское время
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-tum-htlive.cdn.ngenix.net/hls/CH_R01_OTT_TUMVR_URAL_TUM/variant.m3u8
 
-#EXTINF:-1 tvg-id="udmurtia" group-title="Региональные" channelId="3963" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Удмуртия
+#EXTINF:-1 group-title="Региональные" tvg-id="udmurtia" channelId="3963" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Удмуртия
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-izhsk-htlive.cdn.ngenix.net/hls/CH_R03_MYUDMURTIA/variant.m3u8
 
@@ -1101,27 +1101,27 @@ http://rt-vlg-izhsk-htlive.cdn.ngenix.net/hls/CH_R03_MYUDMURTIA/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/chelyabinsk/ural24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="uchaly-tv" group-title="Региональные" channelId="488" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Учалы ТВ
+#EXTINF:-1 group-title="Региональные" tvg-id="uchaly-tv" channelId="488" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Учалы ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s45177.cdn.ngenix.net/hls/CH_R02_UCHALYTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="xamdan-kalm24" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Хамдан-Калмыкия 24 (Элиста)
+#EXTINF:-1 group-title="Региональные" tvg-id="xamdan-kalm24" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Хамдан-Калмыкия 24 (Элиста)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-elista-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_ELISTA_HAMDAN/variant.m3u8
 
-#EXTINF:-1 tvg-id="chavash-en" group-title="Региональные" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Чаваш ЕН
+#EXTINF:-1 group-title="Региональные" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Чаваш ЕН
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-chr-htlive.cdn.ngenix.net/hls/CH_R01_NATIONALTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="shayantv" group-title="Региональные" channelId="4163" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Шаян ТВ
+#EXTINF:-1 group-title="Региональные" tvg-id="shayantv" channelId="4163" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Шаян ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s45177.cdn.ngenix.net/hls/CH_R03_SHAYNTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="express" group-title="Региональные" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Экспресс HD
+#EXTINF:-1 group-title="Региональные" tvg-id="express" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Экспресс HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-penza-htlive.cdn.ngenix.net/hls/CH_R01_EXPRESS/variant.m3u8
 
-#EXTINF:-1 tvg-id="efir24-relax" group-title="Региональные" tvg-name="Эфир" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Эфир
+#EXTINF:-1 group-title="Региональные" tvg-id="efir24-relax" tvg-name="Эфир" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Эфир
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-kzn-htlive.cdn.ngenix.net/hls/CH_R01_EFIR/variant.m3u8
 
@@ -1129,493 +1129,493 @@ http://rt-vlg-kzn-htlive.cdn.ngenix.net/hls/CH_R01_EFIR/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://live-echotv.cdnvideo.ru/echotv/echotv.sdp/playlist.m3u8
 
-#EXTINF:-1 tvg-id="ugra-travel" group-title="Региональные" channelId="3158" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Югра Тревел
+#EXTINF:-1 group-title="Региональные" tvg-id="ugra-travel" channelId="3158" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Югра Тревел
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-sur-htlive.cdn.ngenix.net/hls/CH_R04_OTT_UGRA_TRAVEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="utv-cheboxary" group-title="Региональные" channelId="1795" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ЮТВ Чебоксары
+#EXTINF:-1 group-title="Региональные" tvg-id="utv-cheboxary" channelId="1795" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ЮТВ Чебоксары
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-chr-htlive.cdn.ngenix.net/hls/CH_R01_UTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="vremia-arktiki" group-title="Региональные" channelId="267" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ямал 1
+#EXTINF:-1 group-title="Региональные" tvg-id="vremia-arktiki" channelId="267" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ямал 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/CH_R04_OTT_ARKTIKA24_URAL_YNF/variant.m3u8
 
 
 
-#EXTINF:-1 tvg-id="2na2-pl2" group-title="Региональные плюс" channelId="14" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",2x2 (+2)
+#EXTINF:-1 tvg-id="2na2-pl2" channelId="14" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",2x2 (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_2X2_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="2na2-pl4" group-title="Региональные плюс" channelId="14" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",2x2 (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="2na2-pl4" channelId="14" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",2x2 (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_2X2_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="2na2-pl7" group-title="Региональные плюс" channelId="14" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",2x2 (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="2na2-pl7" channelId="14" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",2x2 (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_2X2_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="domashny-pl2" group-title="Региональные плюс" shift="+2" channelId="943171334606" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Домашний (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="domashny-pl2" shift="+2" channelId="943171334606" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Домашний (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNY_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="domashny-pl4" group-title="Региональные плюс" shift="+4" channelId="943171334606" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Домашний (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="domashny-pl4" shift="+4" channelId="943171334606" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Домашний (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNIY_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="domashny-pl7" group-title="Региональные плюс" shift="+7" channelId="943171334606" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Домашний (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="domashny-pl7" shift="+7" channelId="943171334606" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Домашний (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNY_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="zvezda-pl2" group-title="Региональные плюс" channelId="17" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Звезда (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="zvezda-pl2" channelId="17" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Звезда (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_ZVEZDA_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="zvezda-pl4" group-title="Региональные плюс" channelId="17" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Звезда (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="zvezda-pl4" channelId="17" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Звезда (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_ZVEZDA_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="zvezda-pl7" group-title="Региональные плюс" channelId="17" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Звезда (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="zvezda-pl7" channelId="17" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Звезда (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_ZVEZDA_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel" group-title="Региональные плюс" channelId="20" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel" channelId="20" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R01_KARUSEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel-pl2" group-title="Региональные плюс" channelId="20" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel-pl2" channelId="20" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_KARUSEL_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel-pl3" group-title="Региональные плюс" channelId="20" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+3)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel-pl3" channelId="20" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R01_KARUSEL_OMSKOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel-pl4" group-title="Региональные плюс" channelId="20" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel-pl4" channelId="20" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_KARUSEL_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel-pl4" group-title="Региональные плюс" channelId="20" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+5)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel-pl4" channelId="20" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R01_KARUSEL_IRKUTSK/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel-pl7" group-title="Региональные плюс" channelId="20" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+6)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel-pl7" channelId="20" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-chita-htlive.cdn.ngenix.net/hls/CH_R01_KARUSEL_CHITA/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel-pl7" group-title="Региональные плюс" channelId="20" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel-pl7" channelId="20" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_KARUSEL_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel-pl8" group-title="Региональные плюс" channelId="20" shift="+8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+8)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel-pl8" channelId="20" shift="+8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (+8)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s20441.cdn.ngenix.net/hls/CH_R01_OTT_DV_MGDN_KARUSEL_MGDN/variant.m3u8
 
-#EXTINF:-1 tvg-id="karusel" group-title="Региональные плюс" channelId="20" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (-1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="karusel" channelId="20" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель (-1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R01_KARUSEL/variant.m3u8
 
-#EXTINF:-1 tvg-id="mir-pl2" group-title="Региональные плюс" channelId="138" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мир (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="mir-pl2" channelId="138" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мир (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MIR_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="mir-pl4" group-title="Региональные плюс" channelId="138" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мир (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="mir-pl4" channelId="138" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мир (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MIR_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="mir-pl7" group-title="Региональные плюс" channelId="138" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мир (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="mir-pl7" channelId="138" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мир (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MIR_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="muztv-pl2" group-title="Региональные плюс" channelId="136" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муз ТВ (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="muztv-pl2" channelId="136" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муз ТВ (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MUZTV_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="muztv-pl4" group-title="Региональные плюс" channelId="136" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муз ТВ (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="muztv-pl4" channelId="136" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муз ТВ (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MUZTV_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="muztv-pl7" group-title="Региональные плюс" channelId="136" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муз ТВ (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="muztv-pl7" channelId="136" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муз ТВ (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MUZTV_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv-pl1" group-title="Региональные плюс" channelId="6" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="ntv-pl1" channelId="6" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R03_NTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv-pl2" group-title="Региональные плюс" channelId="6" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="ntv-pl2" channelId="6" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_NTV_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv-pl4" group-title="Региональные плюс" channelId="6" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+3)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="ntv-pl4" channelId="6" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R03_NTV_OMSKOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv-pl4" group-title="Региональные плюс" channelId="6" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="ntv-pl4" channelId="6" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_NTV_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv-pl4" group-title="Региональные плюс" channelId="6" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+5)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="ntv-pl4" channelId="6" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R03_NTV_IRKUTSK/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv-pl7" group-title="Региональные плюс" channelId="6" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+6)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="ntv-pl7" channelId="6" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-chita-htlive.cdn.ngenix.net/hls/CH_R03_NTV_CHITA/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv-pl7" group-title="Региональные плюс" channelId="6" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="ntv-pl7" channelId="6" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_NTV_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="ntv" group-title="Региональные плюс" channelId="6" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (-1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="ntv" channelId="6" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",НТВ (-1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R03_NTV/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr" group-title="Региональные плюс" channelId="784" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr" channelId="784" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R01_OTR/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl2" group-title="Региональные плюс" channelId="784" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr-pl2" channelId="784" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R01_OTT_OTR_EKT/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl2" group-title="Региональные плюс" channelId="784" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+3)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr-pl2" channelId="784" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R01_OTR_OMSKOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl4" group-title="Региональные плюс" channelId="784" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr-pl4" channelId="784" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-krsk-htlive.cdn.ngenix.net/hls/CH_R01_OTR_KRASN_KRAI/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl4" group-title="Региональные плюс" channelId="784" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+5)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr-pl4" channelId="784" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R03_OTR/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl6" group-title="Региональные плюс" channelId="784" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+6)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr-pl6" channelId="784" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-chita-htlive.cdn.ngenix.net/hls/CH_R01_OTR_CHTA/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl6" group-title="Региональные плюс" channelId="784" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr-pl6" channelId="784" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s97982.cdn.ngenix.net/hls/CH_R01_OTR_HBRKRAY_MP4/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl8" group-title="Региональные плюс" channelId="784" shift="+8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+8)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr-pl8" channelId="784" shift="+8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+8)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s20441.cdn.ngenix.net/hls/CH_R01_OTR_MGDNOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr-pl8" group-title="Региональные плюс" channelId="784" shift="+9" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+9)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr-pl8" channelId="784" shift="+9" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (+9)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s14131.cdn.ngenix.net/hls/CH_R01_OTR_KAM/variant.m3u8
 
-#EXTINF:-1 tvg-id="otr" group-title="Региональные плюс" channelId="784" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (-1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="otr" channelId="784" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ОТР (-1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R01_OTR_KLNG_FILIAL/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl1" group-title="Региональные плюс" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R03_1TV/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl2" group-title="Региональные плюс" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl2" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_1TVSD_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl2" group-title="Региональные плюс" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl2" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/CH_R03_OTT_1TV_EKT/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl3" group-title="Региональные плюс" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+3)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl3" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_1TVSD_3/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl4" group-title="Региональные плюс" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl4" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_1TVSD_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl5" group-title="Региональные плюс" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+5)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl5" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_1TVSD_5/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl6" group-title="Региональные плюс" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+6)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl6" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_1TVSD_6/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl7" group-title="Региональные плюс" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl7" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s97982.cdn.ngenix.net/hls/CH_R01_1TV_HBR_MP4/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl8" group-title="Региональные плюс" shift="+8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+8)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl8" shift="+8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+8)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_1TVSD_8/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-pl9" group-title="Региональные плюс" shift="+9" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+9)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-pl9" shift="+9" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (+9)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s14131.cdn.ngenix.net/hls/CH_R03_1TV_KAM/variant.m3u8
 
-#EXTINF:-1 tvg-id="pervy-mn1" group-title="Региональные плюс" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (-1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="pervy-mn1" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Первый канал (-1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R03_1TV_KLNG/variant.m3u8
 
-#EXTINF:-1 tvg-id="piatnica-pl2" group-title="Региональные плюс" channelId="26" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятница (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="piatnica-pl2" channelId="26" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятница (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_FRIDAY_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="piatnica-pl4" group-title="Региональные плюс" channelId="26" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятница (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="piatnica-pl4" channelId="26" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятница (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_PYATNIZZA_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="piatnica-pl7" group-title="Региональные плюс" channelId="26" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятница (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="piatnica-pl7" channelId="26" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятница (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_FRIDAY_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="5kanal-ru" group-title="Региональные плюс" channelId="7" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="5kanal-ru" channelId="7" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R02_5TV/variant.m3u8
 
-#EXTINF:-1 tvg-id="5kanal-ru-pl2" group-title="Региональные плюс" channelId="7" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="5kanal-ru-pl2" channelId="7" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_5TV_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="5kanal-ru-pl4" group-title="Региональные плюс" channelId="7" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+3)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="5kanal-ru-pl4" channelId="7" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R02_5TV_OMSKOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="5kanal-ru-pl4" group-title="Региональные плюс" channelId="7" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="5kanal-ru-pl4" channelId="7" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_5TV_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="5kanal-ru-pl4" group-title="Региональные плюс" channelId="7" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+5)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="5kanal-ru-pl4" channelId="7" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R02_5TV_IRKUTSK/variant.m3u8
 
-#EXTINF:-1 tvg-id="5kanal-ru-pl7" group-title="Региональные плюс" channelId="7" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+6)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="5kanal-ru-pl7" channelId="7" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-chita-htlive.cdn.ngenix.net/hls/CH_R02_5TV_CHITA/variant.m3u8
 
-#EXTINF:-1 tvg-id="5kanal-ru-pl7" group-title="Региональные плюс" channelId="7" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="5kanal-ru-pl7" channelId="7" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_5TV_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="5kanal-ru" group-title="Региональные плюс" channelId="7" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (-1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="5kanal-ru" channelId="7" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Пятый канал (-1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R02_5TV/variant.m3u8
 
-#EXTINF:-1 tvg-id="rentv-pl2" group-title="Региональные плюс" channelId="11" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РЕН ТВ (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rentv-pl2" channelId="11" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РЕН ТВ (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RENTV_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="rentv-pl4" group-title="Региональные плюс" channelId="11" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РЕН ТВ (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rentv-pl4" channelId="11" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РЕН ТВ (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RENTV_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="rentv-pl7" group-title="Региональные плюс" channelId="11" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РЕН ТВ (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rentv-pl7" channelId="11" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РЕН ТВ (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RENTV_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl1" group-title="Региональные плюс" channelId="2" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl1" channelId="2" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R04_ROSSIA1/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl2" group-title="Региональные плюс" channelId="2" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl2" channelId="2" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIA1_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl3" group-title="Региональные плюс" channelId="2" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+3)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl3" channelId="2" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R04_ROSSIA1_OMSKOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl4" group-title="Региональные плюс" channelId="2" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl4" channelId="2" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIA1_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl5" group-title="Региональные плюс" channelId="2" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+5)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl5" channelId="2" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R04_ROSSIA1_IRKUTSK/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl6" group-title="Региональные плюс" channelId="2" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+6)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl6" channelId="2" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIA1_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl7" group-title="Региональные плюс" channelId="2" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl7" channelId="2" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s97982.cdn.ngenix.net/hls/CH_R01_ROSSIA1_BIR_MP4/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl8" group-title="Региональные плюс" channelId="2" shift="+8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+8)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl8" channelId="2" shift="+8" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+8)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s20441.cdn.ngenix.net/hls/CH_R04_ROSSIA1_MGDNOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-pl9" group-title="Региональные плюс" channelId="2" shift="+9" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+9)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-pl9" channelId="2" shift="+9" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (+9)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s91030.cdn.ngenix.net/hls/CH_R04_RUS8_OTT/variant.m3u8
 
-#EXTINF:-1 tvg-id="rossia1-m1" group-title="Региональные плюс" channelId="2" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (-1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="rossia1-m1" channelId="2" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия 1 (-1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R04_ROSSIA1/variant.m3u8
 
-#EXTINF:-1 tvg-id="kultura" group-title="Региональные плюс" channelId="5" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="kultura" channelId="5" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R02_ROSSIAK/variant.m3u8
 
-#EXTINF:-1 tvg-id="kultura-pl2" group-title="Региональные плюс" channelId="5" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="kultura-pl2" channelId="5" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIAK_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="kultura-pl2" group-title="Региональные плюс" channelId="5" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+3)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="kultura-pl2" channelId="5" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R02_ROSSIAK_OMSKOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="kultura-pl4" group-title="Региональные плюс" channelId="5" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="kultura-pl4" channelId="5" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIAK_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="kultura-pl4" group-title="Региональные плюс" channelId="5" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+5)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="kultura-pl4" channelId="5" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R02_ROSSIAK_IRKUTSK/variant.m3u8
 
-#EXTINF:-1 tvg-id="kultura-pl7" group-title="Региональные плюс" channelId="5" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+6)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="kultura-pl7" channelId="5" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-chita-htlive.cdn.ngenix.net/hls/CH_R02_ROSSIAK_CHITA/variant.m3u8
 
-#EXTINF:-1 tvg-id="kultura-pl7" group-title="Региональные плюс" channelId="5" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="kultura-pl7" channelId="5" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIAK_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="kultura" group-title="Региональные плюс" channelId="5" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (-1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="kultura" channelId="5" tvg-shift="+1" shift="-1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Россия К (-1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R02_ROSSIAK/variant.m3u8
 
-#EXTINF:-1 tvg-id="solnce-pl2" group-title="Региональные плюс" channelId="958" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Солнце (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="solnce-pl2" channelId="958" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Солнце (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DISNEY_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="solnce-pl4" group-title="Региональные плюс" channelId="958" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Солнце (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="solnce-pl4" channelId="958" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Солнце (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DISNEY_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="solnce-pl7" group-title="Региональные плюс" channelId="958" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Солнце (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="solnce-pl7" channelId="958" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Солнце (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_DISNEY_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="sts-pl2" group-title="Региональные плюс" channelId="12" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="sts-pl2" channelId="12" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_STS_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="sts-pl4" group-title="Региональные плюс" channelId="12" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="sts-pl4" channelId="12" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_STS_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="sts-pl7" group-title="Региональные плюс" channelId="12" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="sts-pl7" channelId="12" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_STS_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="sts-love-pl2" group-title="Региональные плюс" channelId="1571" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС Love (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="sts-love-pl2" channelId="1571" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС Love (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_STSLOVE_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="sts-love-pl4" group-title="Региональные плюс" channelId="1571" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС Love (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="sts-love-pl4" channelId="1571" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",СТС Love (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_STSLOVE_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="super-pl2" group-title="Региональные плюс" channelId="3876" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Суббота (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="super-pl2" channelId="3876" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Суббота (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_SUPER_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="super-pl4" group-title="Региональные плюс" channelId="3876" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Суббота (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="super-pl4" channelId="3876" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Суббота (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_SUPER_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="super-pl7" group-title="Региональные плюс" channelId="3876" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Суббота (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="super-pl7" channelId="3876" shift="3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Суббота (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_SUPER_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr" group-title="Региональные плюс" channelId="13" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tvcentr" channelId="13" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/CH_R04_TVC/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr-pl2" group-title="Региональные плюс" channelId="13" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tvcentr-pl2" channelId="13" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TVC_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr-pl4" group-title="Региональные плюс" channelId="13" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+3)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tvcentr-pl4" channelId="13" shift="+3" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+3)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R04_TVC_OMSKOBL/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr-pl4" group-title="Региональные плюс" channelId="13" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tvcentr-pl4" channelId="13" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TVC_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr-pl4" group-title="Региональные плюс" channelId="13" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+5)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tvcentr-pl4" channelId="13" shift="+5" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+5)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-irk-htlive.cdn.ngenix.net/hls/CH_R04_TVC_IRKUTSK/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr-pl7" group-title="Региональные плюс" channelId="13" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+6)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tvcentr-pl7" channelId="13" shift="+6" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+6)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sib-chita-htlive.cdn.ngenix.net/hls/CH_R04_TVC_CHITA/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr-pl7" group-title="Региональные плюс" channelId="13" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tvcentr-pl7" channelId="13" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TVC_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="tvcentr" group-title="Региональные плюс" channelId="13" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+1)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tvcentr" channelId="13" tvg-shift="-1" shift="+1" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ Центр (+1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R04_TVC/variant.m3u8
 
-#EXTINF:-1 tvg-id="tv3-ru-pl2" group-title="Региональные плюс" channelId="8" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ3 (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tv3-ru-pl2" channelId="8" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ3 (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TV3_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="tv3-ru-pl4" group-title="Региональные плюс" channelId="8" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ3 (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tv3-ru-pl4" channelId="8" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ3 (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TV3_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="tv3-ru-pl7" group-title="Региональные плюс" channelId="8" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ3 (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tv3-ru-pl7" channelId="8" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ3 (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TV3_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="tnt-pl2" group-title="Региональные плюс" channelId="16" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tnt-pl2" channelId="16" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TNT_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="tnt-pl4" group-title="Региональные плюс" channelId="16" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tnt-pl4" channelId="16" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TNT_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="tnt-pl7" group-title="Региональные плюс" channelId="16" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tnt-pl7" channelId="16" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TNT_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="tnt4-pl2" group-title="Региональные плюс" channelId="77" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ4 (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tnt4-pl2" channelId="77" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ4 (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TNT4_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="tnt4-pl4" group-title="Региональные плюс" channelId="77" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ4 (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tnt4-pl4" channelId="77" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ4 (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TNT4_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="tnt4-pl7" group-title="Региональные плюс" channelId="77" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ4 (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="tnt4-pl7" channelId="77" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТНТ4 (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TNT4_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="che-pl2" group-title="Региональные плюс" channelId="22" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Че (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="che-pl2" channelId="22" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Че (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_CHE_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="che-pl4" group-title="Региональные плюс" channelId="22" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Че (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="che-pl4" channelId="22" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Че (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_CHE_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="che-pl7" group-title="Региональные плюс" channelId="22" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Че (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="che-pl7" channelId="22" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Че (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_PERETZ_7/variant.m3u8
 
-#EXTINF:-1 tvg-id="yu-pl2" group-title="Региональные плюс" channelId="23" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ю (+2)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="yu-pl2" channelId="23" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ю (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_U_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="yu-pl4" group-title="Региональные плюс" channelId="23" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ю (+4)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="yu-pl4" channelId="23" shift="+4" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ю (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_U_4/variant.m3u8
 
-#EXTINF:-1 tvg-id="yu-pl7" group-title="Региональные плюс" channelId="23" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ю (+7)
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="yu-pl7" channelId="23" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Ю (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_U_7/variant.m3u8
 
@@ -2626,7 +2626,7 @@ http://31.148.5.241/Viasat_Sport/index.m3u8
 
 
 
-#EXTINF:-1 tvg-id="karusel" group-title="Детские" channelId="20" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель
+#EXTINF:-1 group-title="Детские" tvg-id="karusel" channelId="20" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_KARUSEL/variant.m3u8
 
@@ -2809,7 +2809,7 @@ http://live-3.otcnet.ru/Mezzo/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://live-maidantv.cdnvideo.ru/maidantv/maidantv.smil/playlist.m3u8
 
-#EXTINF:-1 tvg-id="matur-tv" group-title="Музыка" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Матур ТВ
+#EXTINF:-1 group-title="Музыка" tvg-id="matur-tv" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Матур ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://s45177.cdn.ngenix.net/hls/CH_R02_MATURTV/variant.m3u8
 
@@ -3480,11 +3480,11 @@ https://bl.rutube.ru/livestream/cf958b6c9ae4504be5fc2c1de358a017/index.m3u8?s=XA
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_SPAS/variant.m3u8
 
-#EXTINF:-1 tvg-id="spas-pl2" group-title="Религия" channelId="244" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Спас (+2)
+#EXTINF:-1 group-title="Религия" tvg-id="spas-pl2" channelId="244" shift="+2" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Спас (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_SPAS_2/variant.m3u8
 
-#EXTINF:-1 tvg-id="spas-pl7" group-title="Религия" channelId="244" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Спас (+7)
+#EXTINF:-1 group-title="Религия" tvg-id="spas-pl7" channelId="244" shift="+7" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Спас (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_SPAS_7/variant.m3u8
 
@@ -3504,7 +3504,7 @@ http://live-tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/80b308e455f2aceb498e5dccd58ca050/index.m3u8?s=DsI_BNr8VdQ_MW_YnZhNtg&e=2096188893&scheme=https
 
-#EXTINF:-1 group-title="Религия" tvg-id="no_epg",ТБВ
+#EXTINF:-1 group-title="Религия" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2025-03-11/52/03/520345dda423bb762bcab7a9bad78572.jpg?width=300",ТБВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://bv.mediacdn.ru/cdn/blagvest/playlist.m3u8
 
