@@ -3336,18 +3336,6 @@ https://bl.rutube.ru/livestream/99d4597cea881a27cf7dd6e65a74dade/index.m3u8?s=5v
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/ee431650738a594119c3516ceda72775/index.m3u8?s=0fmpnBiZ4VcnKtQoAWuLnw&e=2096217693&scheme=https
 
-#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-04-29/e1/a0/e1a030ca047e1e5df368a40950c5eea1.jpg?width=300",Калининградский зоопарк. Насыщенная жизнь трубкозуба Теренса
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/99e5a191615a398b5fd3c1d6020c07f1/index.m3u8?s=m1gkfh3HiJmpQz-DxZGHlw&e=2096219874&scheme=https
-
-#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-10-08/ac/b2/acb28e70a2aedf063e092542befbd3d3.jpg?width=300",Калининградский зоопарк. Наблюдаем за выдрами
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/e00423314d16d4696640a39963cc8be3/index.m3u8?s=lV3vkmFAHwoX2CaFyw0nHg&e=2096219892&scheme=https
-
-#EXTINF:-1 group-title="Познавательные" tvg-id="no_epg" tvg-logo="https://pic.rtbcdn.ru/video/2026-04-29/e3/fe/e3fedd84213540ef2e185727f2ff0e7e.jpg?width=300",Калининградский зоопарк. Как живут Тигран и Лея
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/d5ce56186f86c6349c0b10f11b4eaa40/index.m3u8?s=vWYL9W5YQNz-90m47NRRJg&e=2096816138&scheme=https
-
 #EXTINF:-1 group-title="Познавательные" tvg-id="centralnoye-tv",Центральное телевидение
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/d751dcb6c61658ec76461bc166d6e529/index.m3u8?s=BLkhMigwyk-2b1445X0e3g&e=2096203690&scheme=https
