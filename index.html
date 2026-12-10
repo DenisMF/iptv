@@ -131,7 +131,6 @@
 
 <header>
   <h1>📺 IPTV Плеер</h1>
-  <input type="text" id="piconBaseInput" placeholder="Шаблон иконок по tvg-id" title="Используйте {id} или базовый путь, например: https://abc.doas.top/picons/{id}.png" style="width: 230px;">
   <button id="openDirectBtn" disabled title="Открыть поток напрямую во вкладке браузера">↗️ Поток</button>
   <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
   <select id="groupFilter"><option value="">Все категории</option></select>
@@ -148,9 +147,8 @@
 
 <script>
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
-  const DEFAULT_PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
+  const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
 
-  let rawPlaylistText = '';
   let channels = [];
   let hls = null;
   let tsPlayer = null;
@@ -164,15 +162,6 @@
   const statusBar = document.getElementById('statusBar');
   const copyBtn = document.getElementById('copyBtn');
   const openDirectBtn = document.getElementById('openDirectBtn');
-  const piconBaseInput = document.getElementById('piconBaseInput');
-
-  piconBaseInput.value = localStorage.getItem('iptv_picon_template') || DEFAULT_PICON_TEMPLATE;
-  piconBaseInput.addEventListener('change', () => {
-    const val = piconBaseInput.value.trim() || DEFAULT_PICON_TEMPLATE;
-    piconBaseInput.value = val;
-    localStorage.setItem('iptv_picon_template', val);
-    if (rawPlaylistText) parseM3U(rawPlaylistText, true);
-  });
 
   function toHttps(url) {
     if (!url) return '';
@@ -182,28 +171,22 @@
   function buildPiconUrl(tvgId, explicitLogo) {
     if (explicitLogo) return toHttps(explicitLogo);
     if (!tvgId) return '';
-
     const cleanId = encodeURIComponent(tvgId.trim());
-    const tmpl = (piconBaseInput.value.trim() || DEFAULT_PICON_TEMPLATE);
-    const fullUrl = tmpl.includes('{id}')
-      ? tmpl.replace(/\{id\}/g, cleanId)
-      : tmpl.replace(/\/+$/, '') + '/' + cleanId + '.png';
-
-    return toHttps(fullUrl);
+    return toHttps(PICON_TEMPLATE.replace(/\{id\}/g, cleanId));
   }
 
   async function loadPlaylist() {
     try {
       const response = await fetch(`${PLAYLIST_URL}?t=${Date.now()}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      rawPlaylistText = await response.text();
-      parseM3U(rawPlaylistText, false);
+      const text = await response.text();
+      parseM3U(text);
     } catch (err) {
       statusBar.textContent = 'Ошибка загрузки плейлиста: ' + err.message;
     }
   }
 
-  function parseM3U(data, keepGroups = false) {
+  function parseM3U(data) {
     const lines = data.split(/\r?\n/);
     const parsed = [];
     const groups = new Set();
@@ -237,7 +220,7 @@
     }
 
     channels = parsed;
-    if (!keepGroups) populateGroups(Array.from(groups).sort());
+    populateGroups(Array.from(groups).sort());
     renderChannels();
     statusBar.textContent = `Загружено каналов: ${channels.length}. Выберите канал.`;
   }
