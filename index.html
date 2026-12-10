@@ -6,6 +6,7 @@
   <title>IPTV Плейлист</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/shaka-player@4/dist/shaka-player.compiled.js"></script>
   <style>
     :root {
       --bg: #0f172a;
@@ -26,21 +27,21 @@
     }
     header {
       background: var(--surface);
-      padding: 12px 20px;
+      padding: 10px 16px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       border-bottom: 1px solid #334155;
       flex-wrap: wrap;
     }
-    header h1 { font-size: 1.2rem; margin-right: auto; }
+    header h1 { font-size: 1.15rem; margin-right: auto; }
     input, select, button {
       background: var(--bg);
       color: var(--text);
       border: 1px solid #475569;
-      padding: 8px 12px;
+      padding: 7px 10px;
       border-radius: 6px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
     button {
       cursor: pointer;
@@ -110,13 +111,14 @@
       top: 12px;
       left: 12px;
       right: 12px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       padding: 8px 14px;
       border-radius: 6px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       pointer-events: none;
       width: fit-content;
       max-width: calc(100% - 24px);
+      line-height: 1.4;
     }
     @media (max-width: 768px) {
       .main { flex-direction: column; }
@@ -129,7 +131,7 @@
 
 <header>
   <h1>📺 IPTV Плеер</h1>
-  <button id="copyBtn" disabled title="Скопировать HTTPS-ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
+  <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
   <select id="groupFilter"><option value="">Все категории</option></select>
   <input type="text" id="searchInput" placeholder="Поиск канала...">
 </header>
@@ -147,6 +149,7 @@
   let channels = [];
   let hls = null;
   let tsPlayer = null;
+  let shakaPlayer = null;
   let currentChannel = null;
 
   const video = document.getElementById('video');
@@ -195,7 +198,6 @@
         };
         groups.add(current.group);
       } else if (!line.startsWith('#')) {
-        current.rawUrl = line;
         current.url = toHttps(line);
         parsed.push(current);
         current = {};
@@ -244,7 +246,7 @@
     });
   }
 
-  function destroyPlayers() {
+  async function destroyPlayers() {
     if (hls) {
       hls.destroy();
       hls = null;
@@ -256,31 +258,38 @@
       tsPlayer.destroy();
       tsPlayer = null;
     }
+    if (shakaPlayer) {
+      await shakaPlayer.destroy();
+      shakaPlayer = null;
+    }
     video.removeAttribute('src');
     video.load();
   }
 
-  function playNative(channel, streamUrl) {
-    video.src = streamUrl;
-    video.play().catch(() => {
-      statusBar.textContent = `Не удалось воспроизвести в браузере: ${channel.name} (CORS, кодек или нет HTTPS)`;
+  async function playWithShaka(channel, streamUrl) {
+    if (!window.shaka || !shaka.Player.isBrowserSupported()) return false;
+    shakaPlayer = new shaka.Player();
+    await shakaPlayer.attach(video);
+    shakaPlayer.addEventListener('error', () => {
+      statusBar.textContent = `Поток заблокирован сервером (CORS/Referer) или недоступен: ${channel.name} — нажмите «📋 Ссылка» для VLC`;
     });
+    try {
+      await shakaPlayer.load(streamUrl);
+      await video.play().catch(() => {});
+      return true;
+    } catch {
+      return false;
+    }
   }
 
-  function playWithMpegTs(channel, streamUrl, fallbackToNative = true) {
+  function playWithMpegTs(channel, streamUrl) {
     if (!window.mpegts || !mpegts.isSupported()) {
-      playNative(channel, streamUrl);
+      video.src = streamUrl;
+      video.play().catch(() => {
+        statusBar.textContent = `Не удалось запустить в браузере: ${channel.name} — нажмите «📋 Ссылка» для VLC`;
+      });
       return;
     }
-
-    if (tsPlayer) {
-      tsPlayer.pause();
-      tsPlayer.unload();
-      tsPlayer.detachMediaElement();
-      tsPlayer.destroy();
-      tsPlayer = null;
-    }
-
     tsPlayer = mpegts.createPlayer({
       type: 'mse',
       isLive: true,
@@ -289,49 +298,16 @@
       enableWorker: true,
       liveBufferLatencyChasing: true
     });
-
     tsPlayer.attachMediaElement(video);
     tsPlayer.load();
     tsPlayer.play().catch(() => {});
 
-    tsPlayer.on(mpegts.Events.ERROR, (errType, errDetail) => {
-      if (fallbackToNative) {
-        if (tsPlayer) {
-          tsPlayer.destroy();
-          tsPlayer = null;
-        }
-        playNative(channel, streamUrl);
-      } else {
-        statusBar.textContent = `Ошибка потока (${errDetail}): ${channel.name} — скопируйте ссылку для VLC`;
-      }
+    tsPlayer.on(mpegts.Events.ERROR, () => {
+      statusBar.textContent = `Ошибка MPEG-TS / CORS: ${channel.name} — нажмите «📋 Ссылка» для VLC`;
     });
   }
 
-  function playWithHls(channel, streamUrl) {
-    if (Hls.isSupported()) {
-      hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: true
-      });
-      hls.loadSource(streamUrl);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-      hls.on(Hls.Events.ERROR, (e, data) => {
-        if (data.fatal) {
-          hls.destroy();
-          hls = null;
-          // Пробуем открыть как MPEG-TS / прямой поток
-          playWithMpegTs(channel, streamUrl, true);
-        }
-      });
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      playNative(channel, streamUrl);
-    } else {
-      playWithMpegTs(channel, streamUrl, true);
-    }
-  }
-
-  function playChannel(channel, element) {
+  async function playChannel(channel, element) {
     document.querySelectorAll('.channel-item').forEach(i => i.classList.remove('active'));
     element.classList.add('active');
     currentChannel = channel;
@@ -340,14 +316,49 @@
     const streamUrl = toHttps(channel.url);
     channel.url = streamUrl;
 
-    destroyPlayers();
+    await destroyPlayers();
     statusBar.textContent = `▶ ${channel.name}`;
 
     const lowerUrl = streamUrl.toLowerCase();
+
+    if (lowerUrl.includes('.mpd')) {
+      const ok = await playWithShaka(channel, streamUrl);
+      if (!ok) {
+        statusBar.textContent = `DASH-поток не открылся в браузере (CORS/сеть): ${channel.name} — нажмите «📋 Ссылка» для VLC`;
+      }
+      return;
+    }
+
     if (lowerUrl.includes('.ts') && !lowerUrl.includes('.m3u8')) {
-      playWithMpegTs(channel, streamUrl, true);
+      playWithMpegTs(channel, streamUrl);
+      return;
+    }
+
+    if (Hls.isSupported()) {
+      hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: true
+      });
+      hls.loadSource(streamUrl);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+      hls.on(Hls.Events.ERROR, async (e, data) => {
+        if (data.fatal) {
+          hls.destroy();
+          hls = null;
+          const ok = await playWithShaka(channel, streamUrl);
+          if (!ok) {
+            statusBar.textContent = `Поток не открылся в браузере (CORS/Referer/токен): ${channel.name} — нажмите «📋 Ссылка» для VLC`;
+          }
+        }
+      });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = streamUrl;
+      video.play().catch(() => {
+        statusBar.textContent = `Не удалось запустить: ${channel.name}`;
+      });
     } else {
-      playWithHls(channel, streamUrl);
+      playWithMpegTs(channel, streamUrl);
     }
   }
 
