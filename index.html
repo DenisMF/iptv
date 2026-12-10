@@ -241,7 +241,6 @@
       font-size: 0.86rem;
     }
 
-    /* Мобильная адаптация */
     @media (max-width: 768px) {
       header {
         padding: 6px 8px;
@@ -330,9 +329,9 @@
   </div>
   <div class="header-actions">
     <button id="refreshBtn" class="icon-btn" title="Обновить плейлист" aria-label="Обновить плейлист">🔄</button>
-    <button id="vlcBtn" disabled title="Открыть в VLC (на Android) или скопировать ссылку">▶ VLC</button>
+    <button id="externalPlayerBtn" disabled title="Выбрать внешний плеер на Android или скопировать ссылку">▶ Внешний</button>
     <button id="openDirectBtn" disabled title="Открыть поток напрямую во вкладке браузера">↗️ Поток</button>
-    <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
+    <button id="copyBtn" disabled title="Скопировать ссылку потока (для Just Player / TiviMate)">📋 Ссылка</button>
   </div>
   <div class="header-filters">
     <select id="groupFilter"><option value="">Все категории</option></select>
@@ -385,7 +384,7 @@
   const searchInput = document.getElementById('searchInput');
   const statusBar = document.getElementById('statusBar');
   const refreshBtn = document.getElementById('refreshBtn');
-  const vlcBtn = document.getElementById('vlcBtn');
+  const externalPlayerBtn = document.getElementById('externalPlayerBtn');
   const copyBtn = document.getElementById('copyBtn');
   const openDirectBtn = document.getElementById('openDirectBtn');
   const legalBtn = document.getElementById('legalBtn');
@@ -565,7 +564,7 @@
   function playNative(channel, streamUrl) {
     return new Promise((resolve) => {
       video.onerror = () => {
-        statusBar.textContent = `Не открылся: ${channel.name} — «▶ VLC» или «↗️ Поток»`;
+        statusBar.textContent = `Не открылся: ${channel.name} — «▶ Внешний» или «↗️ Поток»`;
         resolve(false);
       };
       video.src = streamUrl;
@@ -575,7 +574,7 @@
           resolve(true);
         })
         .catch(() => {
-          statusBar.textContent = `▶ ${channel.name} (нажмите Play или «▶ VLC»)`;
+          statusBar.textContent = `▶ ${channel.name} (нажмите Play или «▶ Внешний»)`;
           resolve(false);
         });
     });
@@ -626,7 +625,7 @@
 
   async function playChannel(channel, element = null) {
     currentChannel = channel;
-    vlcBtn.disabled = false;
+    externalPlayerBtn.disabled = false;
     copyBtn.disabled = false;
     openDirectBtn.disabled = false;
 
@@ -697,16 +696,16 @@
 
   refreshBtn.addEventListener('click', () => loadPlaylist(true));
 
-  vlcBtn.addEventListener('click', () => {
+  externalPlayerBtn.addEventListener('click', () => {
     if (!currentChannel) return;
     const isAndroid = /Android/i.test(navigator.userAgent);
     if (isAndroid) {
       const noScheme = currentChannel.url.replace(/^https?:\/\//i, '');
-      window.location.href = `intent://${noScheme}#Intent;scheme=https;package=org.videolan.vlc;end`;
+      window.location.href = `intent://${noScheme}#Intent;scheme=https;type=video/*;end`;
     } else {
       navigator.clipboard.writeText(currentChannel.url).then(() => {
         const prev = statusBar.textContent;
-        statusBar.textContent = `📋 Ссылка скопирована для VLC`;
+        statusBar.textContent = `📋 Ссылка скопирована для внешнего плеера`;
         setTimeout(() => { statusBar.textContent = prev; }, 2500);
       });
     }
