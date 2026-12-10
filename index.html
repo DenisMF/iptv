@@ -2,154 +2,221 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPTV Плейлист</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IPTV Плеер • DenisMF</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/shaka-player@4/dist/shaka-player.compiled.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #334155;
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e2d47;
+      --surface-hover: #293b5c;
       --accent: #3b82f6;
+      --gold: #f59e0b;
       --text: #f8fafc;
       --text-muted: #94a3b8;
+      --border: #2c3e5e;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
       background: var(--bg);
       color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
       display: flex;
       flex-direction: column;
-      height: 100vh;
     }
     header {
       background: var(--surface);
-      padding: 10px 16px;
+      padding: 8px 12px;
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
       flex-wrap: wrap;
     }
-    header h1 { font-size: 1.15rem; margin-right: auto; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-right: auto;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .header-filters {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
     input, select, button {
       background: var(--bg);
       color: var(--text);
-      border: 1px solid #475569;
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      outline: none;
+      min-height: 34px;
     }
+    input:focus, select:focus { border-color: var(--accent); }
     button {
       cursor: pointer;
-      background: var(--surface-hover);
-      transition: background 0.15s;
-    }
-    button:hover { background: var(--accent); border-color: var(--accent); }
-    button:disabled { opacity: 0.4; cursor: default; background: var(--bg); border-color: #475569; }
-    .info-btn {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      font-weight: 700;
+      background: var(--surface-2);
+      transition: background 0.14s, border-color 0.14s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
+    button:disabled { opacity: 0.38; cursor: default; background: var(--bg); border-color: var(--border); }
+    .icon-btn {
+      width: 34px;
+      padding: 0;
+      font-weight: 700;
       flex-shrink: 0;
     }
     .main {
       display: flex;
       flex: 1;
+      min-height: 0;
       overflow: hidden;
     }
     .sidebar {
-      width: 340px;
+      width: 350px;
       background: var(--surface);
-      border-right: 1px solid #334155;
+      border-right: 1px solid var(--border);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
+      flex-shrink: 0;
     }
     .channel-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 16px;
+      gap: 10px;
+      padding: 9px 12px;
       cursor: pointer;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      transition: background 0.15s;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
     }
     .channel-item:hover { background: var(--surface-hover); }
-    .channel-item.active { background: var(--accent); }
+    .channel-item.active {
+      background: linear-gradient(90deg, rgba(59,130,246,0.32), rgba(59,130,246,0.14));
+      border-left: 3px solid var(--accent);
+      padding-left: 9px;
+    }
     .channel-logo {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       object-fit: contain;
-      background: #0f172a;
-      border-radius: 4px;
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 2px;
       flex-shrink: 0;
     }
-    .channel-info { overflow: hidden; }
+    .channel-info { overflow: hidden; flex: 1; min-width: 0; }
     .channel-name {
       font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-size: 0.9rem;
     }
     .channel-group {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
     }
-    .channel-item.active .channel-group { color: #e2e8f0; }
+    .fav-btn {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 1.05rem;
+      padding: 4px;
+      min-height: 28px;
+      flex-shrink: 0;
+    }
+    .fav-btn.active { color: var(--gold); }
     .player-area {
       flex: 1;
       display: flex;
       flex-direction: column;
       background: #000;
       position: relative;
+      min-width: 0;
+      min-height: 0;
     }
     video {
       width: 100%;
       height: 100%;
-      max-height: 100%;
+      object-fit: contain;
+      background: #000;
     }
     .status-bar {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      background: rgba(15, 23, 42, 0.88);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.88rem;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
       pointer-events: none;
-      width: fit-content;
-      max-width: calc(100% - 24px);
-      line-height: 1.4;
+      line-height: 1.35;
+      z-index: 3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.75);
+      background: rgba(2, 6, 23, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 1000;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       background: var(--surface);
       border: 1px solid #475569;
-      border-radius: 10px;
+      border-radius: 12px;
       max-width: 520px;
       width: 100%;
-      padding: 18px 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-      font-size: 0.9rem;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 16px 18px;
+      font-size: 0.88rem;
       line-height: 1.5;
       color: #e2e8f0;
     }
@@ -159,49 +226,123 @@
       justify-content: space-between;
       margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid var(--border);
     }
-    .modal-header h2 {
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-    .modal-close {
-      padding: 2px 8px;
-      font-size: 1rem;
-      line-height: 1.2;
-    }
+    .modal-header h2 { font-size: 1rem; color: var(--text); }
+    .modal-close { padding: 2px 8px; min-height: 28px; }
     .modal-card p { margin-bottom: 10px; }
-    .modal-card ul {
-      padding-left: 18px;
-      margin-bottom: 12px;
-      color: var(--text-muted);
-    }
+    .modal-card ul { padding-left: 18px; margin-bottom: 12px; color: var(--text-muted); }
     .modal-card li { margin-bottom: 6px; }
-    .modal-card a {
-      color: #60a5fa;
-      text-decoration: none;
+    .modal-card a { color: #60a5fa; text-decoration: none; }
+    .empty-list {
+      padding: 20px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
     }
-    .modal-card a:hover { text-decoration: underline; }
+
+    /* Мобильная адаптация */
     @media (max-width: 768px) {
-      .main { flex-direction: column; }
-      .player-area { height: 35vh; flex: none; }
-      .sidebar { width: 100%; flex: 1; }
+      header {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .brand {
+        width: 100%;
+        margin-right: 0;
+        justify-content: space-between;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .header-actions button {
+        flex: 1;
+        padding: 5px 6px;
+        font-size: 0.78rem;
+        min-height: 30px;
+      }
+      .header-actions .icon-btn {
+        flex: 0 0 32px;
+        width: 32px;
+        min-height: 30px;
+      }
+      .header-filters {
+        width: 100%;
+      }
+      .header-filters select {
+        flex: 1;
+        min-width: 0;
+        font-size: 0.8rem;
+        padding: 5px 7px;
+        min-height: 30px;
+      }
+      .header-filters input {
+        flex: 1.2;
+        min-width: 0;
+        font-size: 0.8rem;
+        padding: 5px 8px;
+        min-height: 30px;
+      }
+      .header-filters .icon-btn {
+        width: 30px;
+        min-height: 30px;
+      }
+      .main {
+        flex-direction: column;
+      }
+      .player-area {
+        width: 100%;
+        height: 32vh;
+        min-height: 185px;
+        max-height: 260px;
+        flex: none;
+      }
+      .status-bar {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+        top: 6px;
+        left: 6px;
+        right: 6px;
+      }
+      .sidebar {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        border-right: none;
+      }
+      .channel-item {
+        padding: 8px 10px;
+      }
+      .channel-logo {
+        width: 30px;
+        height: 30px;
+      }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>📺 IPTV Плеер</h1>
-  <button id="openDirectBtn" disabled title="Открыть поток напрямую во вкладке браузера">↗️ Поток</button>
-  <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
-  <select id="groupFilter"><option value="">Все категории</option></select>
-  <input type="text" id="searchInput" placeholder="Поиск канала...">
-  <button id="legalBtn" class="info-btn" title="Правовая информация" aria-label="Правовая информация">?</button>
+  <div class="brand">
+    <h1>📺 IPTV Плеер</h1>
+    <span class="brand-badge">DenisMF</span>
+  </div>
+  <div class="header-actions">
+    <button id="refreshBtn" class="icon-btn" title="Обновить плейлист" aria-label="Обновить плейлист">🔄</button>
+    <button id="vlcBtn" disabled title="Открыть в VLC (на Android) или скопировать ссылку">▶ VLC</button>
+    <button id="openDirectBtn" disabled title="Открыть поток напрямую во вкладке браузера">↗️ Поток</button>
+    <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
+  </div>
+  <div class="header-filters">
+    <select id="groupFilter"><option value="">Все категории</option></select>
+    <input type="text" id="searchInput" placeholder="Поиск... ( / )">
+    <button id="legalBtn" class="icon-btn" title="Правовая информация" aria-label="Правовая информация">?</button>
+  </div>
 </header>
 
 <div class="main">
-  <div class="player-area">
+  <div class="player-area" id="playerArea">
     <div class="status-bar" id="statusBar">Загрузка плейлиста...</div>
     <video id="video" controls autoplay playsinline referrerpolicy="no-referrer"></video>
   </div>
@@ -227,18 +368,24 @@
 <script>
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
   const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
+  const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
 
   let channels = [];
+  let visibleChannels = [];
+  let favorites = new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]'));
   let hls = null;
   let tsPlayer = null;
   let shakaPlayer = null;
   let currentChannel = null;
 
   const video = document.getElementById('video');
+  const playerArea = document.getElementById('playerArea');
   const channelList = document.getElementById('channelList');
   const groupFilter = document.getElementById('groupFilter');
   const searchInput = document.getElementById('searchInput');
   const statusBar = document.getElementById('statusBar');
+  const refreshBtn = document.getElementById('refreshBtn');
+  const vlcBtn = document.getElementById('vlcBtn');
   const copyBtn = document.getElementById('copyBtn');
   const openDirectBtn = document.getElementById('openDirectBtn');
   const legalBtn = document.getElementById('legalBtn');
@@ -250,9 +397,21 @@
   legalModal.addEventListener('click', (e) => {
     if (e.target === legalModal) legalModal.classList.remove('open');
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') legalModal.classList.remove('open');
-  });
+
+  function saveFavorites() {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(Array.from(favorites)));
+  }
+
+  function toggleFavorite(url, event) {
+    event.stopPropagation();
+    if (favorites.has(url)) {
+      favorites.delete(url);
+    } else {
+      favorites.add(url);
+    }
+    saveFavorites();
+    renderChannels();
+  }
 
   function toHttps(url) {
     if (!url) return '';
@@ -266,12 +425,15 @@
     return toHttps(PICON_TEMPLATE.replace(/\{id\}/g, cleanId));
   }
 
-  async function loadPlaylist() {
+  async function loadPlaylist(isManual = false) {
+    statusBar.textContent = isManual ? 'Обновление плейлиста...' : 'Загрузка плейлиста...';
     try {
       const response = await fetch(`${PLAYLIST_URL}?t=${Date.now()}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const text = await response.text();
       parseM3U(text);
+      const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      statusBar.textContent = `Каналов: ${channels.length} • ${timeStr}`;
     } catch (err) {
       statusBar.textContent = 'Ошибка загрузки плейлиста: ' + err.message;
     }
@@ -313,42 +475,68 @@
     channels = parsed;
     populateGroups(Array.from(groups).sort());
     renderChannels();
-    statusBar.textContent = `Загружено каналов: ${channels.length}. Выберите канал.`;
   }
 
   function populateGroups(groups) {
+    const prevVal = groupFilter.value;
     groupFilter.innerHTML = '<option value="">Все категории</option>';
+    if (favorites.size > 0) {
+      const favOpt = document.createElement('option');
+      favOpt.value = '__FAV__';
+      favOpt.textContent = `★ Избранное (${favorites.size})`;
+      groupFilter.appendChild(favOpt);
+    }
     groups.forEach(g => {
       const opt = document.createElement('option');
       opt.value = g;
       opt.textContent = g;
       groupFilter.appendChild(opt);
     });
+    if ([...groupFilter.options].some(o => o.value === prevVal)) {
+      groupFilter.value = prevVal;
+    }
   }
 
   function renderChannels() {
-    const query = searchInput.value.toLowerCase();
+    const query = searchInput.value.toLowerCase().trim();
     const selectedGroup = groupFilter.value;
     channelList.innerHTML = '';
 
-    const filtered = channels.filter(ch => {
-      const matchesName = ch.name.toLowerCase().includes(query);
-      const matchesGroup = !selectedGroup || ch.group === selectedGroup;
+    visibleChannels = channels.filter(ch => {
+      const matchesName = !query || ch.name.toLowerCase().includes(query);
+      const matchesGroup =
+        !selectedGroup ||
+        (selectedGroup === '__FAV__' ? favorites.has(ch.url) : ch.group === selectedGroup);
       return matchesName && matchesGroup;
     });
 
-    filtered.forEach(ch => {
+    if (!visibleChannels.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-list';
+      empty.textContent = selectedGroup === '__FAV__'
+        ? 'В избранном пока пусто. Нажмите ★ у любого канала.'
+        : 'Каналы не найдены.';
+      channelList.appendChild(empty);
+      return;
+    }
+
+    visibleChannels.forEach(ch => {
+      const isFav = favorites.has(ch.url);
       const el = document.createElement('div');
       el.className = 'channel-item';
       if (currentChannel && currentChannel.url === ch.url) el.classList.add('active');
+
       el.innerHTML = `
         ${ch.logo ? `<img class="channel-logo" src="${ch.logo}" loading="lazy" onerror="this.style.display='none'">` : ''}
         <div class="channel-info">
           <div class="channel-name">${ch.name}</div>
           <div class="channel-group">${ch.group}</div>
         </div>
+        <button type="button" class="fav-btn ${isFav ? 'active' : ''}" title="${isFav ? 'Убрать из избранного' : 'В избранное'}" aria-label="Избранное">${isFav ? '★' : '☆'}</button>
       `;
-      el.onclick = () => playChannel(ch, el);
+
+      el.querySelector('.fav-btn').addEventListener('click', (e) => toggleFavorite(ch.url, e));
+      el.addEventListener('click', () => playChannel(ch, el));
       channelList.appendChild(el);
     });
   }
@@ -377,17 +565,17 @@
   function playNative(channel, streamUrl) {
     return new Promise((resolve) => {
       video.onerror = () => {
-        statusBar.textContent = `Не открылся в плеере: ${channel.name} — нажмите «↗️ Поток» или «📋 Ссылка»`;
+        statusBar.textContent = `Не открылся: ${channel.name} — «▶ VLC» или «↗️ Поток»`;
         resolve(false);
       };
       video.src = streamUrl;
       video.play()
         .then(() => {
-          statusBar.textContent = `▶ ${channel.name}`;
+          statusBar.textContent = `▶ ${channel.name} • Нативный`;
           resolve(true);
         })
         .catch(() => {
-          statusBar.textContent = `▶ ${channel.name} (нажмите Play на экране или «↗️ Поток»)`;
+          statusBar.textContent = `▶ ${channel.name} (нажмите Play или «▶ VLC»)`;
           resolve(false);
         });
     });
@@ -400,6 +588,7 @@
     try {
       await shakaPlayer.load(streamUrl);
       await video.play().catch(() => {});
+      statusBar.textContent = `▶ ${channel.name} • DASH`;
       return true;
     } catch {
       await shakaPlayer.destroy();
@@ -424,6 +613,7 @@
     tsPlayer.attachMediaElement(video);
     tsPlayer.load();
     tsPlayer.play().catch(() => {});
+    statusBar.textContent = `▶ ${channel.name} • MPEG-TS`;
 
     tsPlayer.on(mpegts.Events.ERROR, () => {
       if (tsPlayer) {
@@ -434,12 +624,23 @@
     });
   }
 
-  async function playChannel(channel, element) {
-    document.querySelectorAll('.channel-item').forEach(i => i.classList.remove('active'));
-    element.classList.add('active');
+  async function playChannel(channel, element = null) {
     currentChannel = channel;
+    vlcBtn.disabled = false;
     copyBtn.disabled = false;
     openDirectBtn.disabled = false;
+
+    document.querySelectorAll('.channel-item').forEach(i => i.classList.remove('active'));
+    if (element) {
+      element.classList.add('active');
+    } else {
+      const items = [...channelList.querySelectorAll('.channel-item')];
+      const idx = visibleChannels.findIndex(c => c.url === channel.url);
+      if (idx >= 0 && items[idx]) {
+        items[idx].classList.add('active');
+        items[idx].scrollIntoView({ block: 'nearest' });
+      }
+    }
 
     const streamUrl = toHttps(channel.url);
     channel.url = streamUrl;
@@ -467,7 +668,10 @@
       });
       hls.loadSource(streamUrl);
       hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        statusBar.textContent = `▶ ${channel.name} • HLS`;
+        video.play().catch(() => {});
+      });
       hls.on(Hls.Events.ERROR, async (e, data) => {
         if (data.fatal) {
           hls.destroy();
@@ -480,6 +684,34 @@
     }
   }
 
+  function stepChannel(delta) {
+    if (!visibleChannels.length) return;
+    if (!currentChannel) {
+      playChannel(visibleChannels[0]);
+      return;
+    }
+    const idx = visibleChannels.findIndex(c => c.url === currentChannel.url);
+    const nextIdx = idx === -1 ? 0 : (idx + delta + visibleChannels.length) % visibleChannels.length;
+    playChannel(visibleChannels[nextIdx]);
+  }
+
+  refreshBtn.addEventListener('click', () => loadPlaylist(true));
+
+  vlcBtn.addEventListener('click', () => {
+    if (!currentChannel) return;
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    if (isAndroid) {
+      const noScheme = currentChannel.url.replace(/^https?:\/\//i, '');
+      window.location.href = `intent://${noScheme}#Intent;scheme=https;package=org.videolan.vlc;end`;
+    } else {
+      navigator.clipboard.writeText(currentChannel.url).then(() => {
+        const prev = statusBar.textContent;
+        statusBar.textContent = `📋 Ссылка скопирована для VLC`;
+        setTimeout(() => { statusBar.textContent = prev; }, 2500);
+      });
+    }
+  });
+
   openDirectBtn.addEventListener('click', () => {
     if (!currentChannel) return;
     window.open(currentChannel.url, '_blank', 'noopener,noreferrer');
@@ -489,13 +721,50 @@
     if (!currentChannel) return;
     navigator.clipboard.writeText(currentChannel.url).then(() => {
       const prev = statusBar.textContent;
-      statusBar.textContent = `✅ Ссылка на «${currentChannel.name}» скопирована`;
+      statusBar.textContent = `✅ Ссылка скопирована`;
       setTimeout(() => { statusBar.textContent = prev; }, 2500);
     });
   });
 
   searchInput.addEventListener('input', renderChannels);
-  groupFilter.addEventListener('change', renderChannels);
+  groupFilter.addEventListener('change', () => {
+    populateGroups([...new Set(channels.map(c => c.group))].sort());
+    renderChannels();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      legalModal.classList.remove('open');
+      return;
+    }
+    const tag = document.activeElement && document.activeElement.tagName;
+    const isTyping = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+
+    if (!isTyping && e.key === '/') {
+      e.preventDefault();
+      searchInput.focus();
+      return;
+    }
+    if (isTyping) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      stepChannel(1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      stepChannel(-1);
+    } else if (e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      if (!document.fullscreenElement) {
+        playerArea.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    } else if (e.key.toLowerCase() === 'm') {
+      e.preventDefault();
+      video.muted = !video.muted;
+    }
+  });
 
   loadPlaylist();
 </script>
