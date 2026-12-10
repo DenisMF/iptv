@@ -131,6 +131,7 @@
 
 <header>
   <h1>📺 IPTV Плеер</h1>
+  <input type="text" id="piconBaseInput" placeholder="Шаблон иконок по tvg-id" title="Используйте {id} или базовый путь, например: https://abc.doas.top/picons/{id}.png" style="width: 230px;">
   <button id="openDirectBtn" disabled title="Открыть поток напрямую во вкладке браузера">↗️ Поток</button>
   <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
   <select id="groupFilter"><option value="">Все категории</option></select>
@@ -147,6 +148,9 @@
 
 <script>
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
+  const DEFAULT_PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
+
+  let rawPlaylistText = '';
   let channels = [];
   let hls = null;
   let tsPlayer = null;
@@ -160,24 +164,46 @@
   const statusBar = document.getElementById('statusBar');
   const copyBtn = document.getElementById('copyBtn');
   const openDirectBtn = document.getElementById('openDirectBtn');
+  const piconBaseInput = document.getElementById('piconBaseInput');
+
+  piconBaseInput.value = localStorage.getItem('iptv_picon_template') || DEFAULT_PICON_TEMPLATE;
+  piconBaseInput.addEventListener('change', () => {
+    const val = piconBaseInput.value.trim() || DEFAULT_PICON_TEMPLATE;
+    piconBaseInput.value = val;
+    localStorage.setItem('iptv_picon_template', val);
+    if (rawPlaylistText) parseM3U(rawPlaylistText, true);
+  });
 
   function toHttps(url) {
     if (!url) return '';
     return url.trim().replace(/^http:\/\//i, 'https://');
   }
 
+  function buildPiconUrl(tvgId, explicitLogo) {
+    if (explicitLogo) return toHttps(explicitLogo);
+    if (!tvgId) return '';
+
+    const cleanId = encodeURIComponent(tvgId.trim());
+    const tmpl = (piconBaseInput.value.trim() || DEFAULT_PICON_TEMPLATE);
+    const fullUrl = tmpl.includes('{id}')
+      ? tmpl.replace(/\{id\}/g, cleanId)
+      : tmpl.replace(/\/+$/, '') + '/' + cleanId + '.png';
+
+    return toHttps(fullUrl);
+  }
+
   async function loadPlaylist() {
     try {
       const response = await fetch(`${PLAYLIST_URL}?t=${Date.now()}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const text = await response.text();
-      parseM3U(text);
+      rawPlaylistText = await response.text();
+      parseM3U(rawPlaylistText, false);
     } catch (err) {
       statusBar.textContent = 'Ошибка загрузки плейлиста: ' + err.message;
     }
   }
 
-  function parseM3U(data) {
+  function parseM3U(data, keepGroups = false) {
     const lines = data.split(/\r?\n/);
     const parsed = [];
     const groups = new Set();
@@ -188,14 +214,18 @@
       if (!line) continue;
 
       if (line.startsWith('#EXTINF:')) {
+        const idMatch = line.match(/tvg-id="([^"]*)"/i);
         const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
         const groupMatch = line.match(/group-title="([^"]*)"/i);
         const nameParts = line.split(',');
         const name = nameParts[nameParts.length - 1].trim();
+        const tvgId = idMatch ? idMatch[1].trim() : '';
+        const explicitLogo = logoMatch ? logoMatch[1].trim() : '';
 
         current = {
           name: name || 'Без названия',
-          logo: logoMatch ? toHttps(logoMatch[1]) : '',
+          tvgId,
+          logo: buildPiconUrl(tvgId, explicitLogo),
           group: groupMatch && groupMatch[1] ? groupMatch[1] : 'Общие'
         };
         groups.add(current.group);
@@ -207,12 +237,13 @@
     }
 
     channels = parsed;
-    populateGroups(Array.from(groups).sort());
+    if (!keepGroups) populateGroups(Array.from(groups).sort());
     renderChannels();
     statusBar.textContent = `Загружено каналов: ${channels.length}. Выберите канал.`;
   }
 
   function populateGroups(groups) {
+    groupFilter.innerHTML = '<option value="">Все категории</option>';
     groups.forEach(g => {
       const opt = document.createElement('option');
       opt.value = g;
@@ -237,7 +268,7 @@
       el.className = 'channel-item';
       if (currentChannel && currentChannel.url === ch.url) el.classList.add('active');
       el.innerHTML = `
-        ${ch.logo ? `<img class="channel-logo" src="${ch.logo}" onerror="this.style.display='none'">` : ''}
+        ${ch.logo ? `<img class="channel-logo" src="${ch.logo}" loading="lazy" onerror="this.style.display='none'">` : ''}
         <div class="channel-info">
           <div class="channel-name">${ch.name}</div>
           <div class="channel-group">${ch.group}</div>
@@ -269,7 +300,6 @@
     video.load();
   }
 
-  // Нативное воспроизведение через <video> без XHR/CORS (работает в Яндекс Браузере на Android, Safari и др.)
   function playNative(channel, streamUrl) {
     return new Promise((resolve) => {
       video.onerror = () => {
@@ -283,7 +313,6 @@
           resolve(true);
         })
         .catch(() => {
-          // Если браузер требует ручной клик по Play или не поддерживает формат
           statusBar.textContent = `▶ ${channel.name} (нажмите Play на экране или «↗️ Поток»)`;
           resolve(false);
         });
@@ -357,8 +386,6 @@
       return;
     }
 
-    // Если браузер нативно поддерживает HLS (Яндекс Браузер на Android, Safari) и поток с Rutube/NTV,
-    // сначала пробуем hls.js, а при любой ошибке CORS/сети мгновенно переключаем на нативный <video>
     if (Hls.isSupported()) {
       hls = new Hls({
         enableWorker: true,
@@ -371,7 +398,6 @@
         if (data.fatal) {
           hls.destroy();
           hls = null;
-          // Откат на нативный <video> без XHR/CORS
           await playNative(channel, streamUrl);
         }
       });
