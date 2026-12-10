@@ -131,6 +131,7 @@
 
 <header>
   <h1>📺 IPTV Плеер</h1>
+  <button id="openDirectBtn" disabled title="Открыть поток напрямую во вкладке браузера">↗️ Поток</button>
   <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
   <select id="groupFilter"><option value="">Все категории</option></select>
   <input type="text" id="searchInput" placeholder="Поиск канала...">
@@ -139,7 +140,7 @@
 <div class="main">
   <div class="player-area">
     <div class="status-bar" id="statusBar">Загрузка плейлиста...</div>
-    <video id="video" controls autoplay playsinline></video>
+    <video id="video" controls autoplay playsinline referrerpolicy="no-referrer"></video>
   </div>
   <div class="sidebar" id="channelList"></div>
 </div>
@@ -158,6 +159,7 @@
   const searchInput = document.getElementById('searchInput');
   const statusBar = document.getElementById('statusBar');
   const copyBtn = document.getElementById('copyBtn');
+  const openDirectBtn = document.getElementById('openDirectBtn');
 
   function toHttps(url) {
     if (!url) return '';
@@ -262,32 +264,50 @@
       await shakaPlayer.destroy();
       shakaPlayer = null;
     }
+    video.onerror = null;
     video.removeAttribute('src');
     video.load();
+  }
+
+  // Нативное воспроизведение через <video> без XHR/CORS (работает в Яндекс Браузере на Android, Safari и др.)
+  function playNative(channel, streamUrl) {
+    return new Promise((resolve) => {
+      video.onerror = () => {
+        statusBar.textContent = `Не открылся в плеере: ${channel.name} — нажмите «↗️ Поток» или «📋 Ссылка»`;
+        resolve(false);
+      };
+      video.src = streamUrl;
+      video.play()
+        .then(() => {
+          statusBar.textContent = `▶ ${channel.name}`;
+          resolve(true);
+        })
+        .catch(() => {
+          // Если браузер требует ручной клик по Play или не поддерживает формат
+          statusBar.textContent = `▶ ${channel.name} (нажмите Play на экране или «↗️ Поток»)`;
+          resolve(false);
+        });
+    });
   }
 
   async function playWithShaka(channel, streamUrl) {
     if (!window.shaka || !shaka.Player.isBrowserSupported()) return false;
     shakaPlayer = new shaka.Player();
     await shakaPlayer.attach(video);
-    shakaPlayer.addEventListener('error', () => {
-      statusBar.textContent = `Поток заблокирован сервером (CORS/Referer) или недоступен: ${channel.name} — нажмите «📋 Ссылка» для VLC`;
-    });
     try {
       await shakaPlayer.load(streamUrl);
       await video.play().catch(() => {});
       return true;
     } catch {
+      await shakaPlayer.destroy();
+      shakaPlayer = null;
       return false;
     }
   }
 
   function playWithMpegTs(channel, streamUrl) {
     if (!window.mpegts || !mpegts.isSupported()) {
-      video.src = streamUrl;
-      video.play().catch(() => {
-        statusBar.textContent = `Не удалось запустить в браузере: ${channel.name} — нажмите «📋 Ссылка» для VLC`;
-      });
+      playNative(channel, streamUrl);
       return;
     }
     tsPlayer = mpegts.createPlayer({
@@ -303,7 +323,11 @@
     tsPlayer.play().catch(() => {});
 
     tsPlayer.on(mpegts.Events.ERROR, () => {
-      statusBar.textContent = `Ошибка MPEG-TS / CORS: ${channel.name} — нажмите «📋 Ссылка» для VLC`;
+      if (tsPlayer) {
+        tsPlayer.destroy();
+        tsPlayer = null;
+      }
+      playNative(channel, streamUrl);
     });
   }
 
@@ -312,6 +336,7 @@
     element.classList.add('active');
     currentChannel = channel;
     copyBtn.disabled = false;
+    openDirectBtn.disabled = false;
 
     const streamUrl = toHttps(channel.url);
     channel.url = streamUrl;
@@ -323,9 +348,7 @@
 
     if (lowerUrl.includes('.mpd')) {
       const ok = await playWithShaka(channel, streamUrl);
-      if (!ok) {
-        statusBar.textContent = `DASH-поток не открылся в браузере (CORS/сеть): ${channel.name} — нажмите «📋 Ссылка» для VLC`;
-      }
+      if (!ok) await playNative(channel, streamUrl);
       return;
     }
 
@@ -334,6 +357,8 @@
       return;
     }
 
+    // Если браузер нативно поддерживает HLS (Яндекс Браузер на Android, Safari) и поток с Rutube/NTV,
+    // сначала пробуем hls.js, а при любой ошибке CORS/сети мгновенно переключаем на нативный <video>
     if (Hls.isSupported()) {
       hls = new Hls({
         enableWorker: true,
@@ -346,21 +371,19 @@
         if (data.fatal) {
           hls.destroy();
           hls = null;
-          const ok = await playWithShaka(channel, streamUrl);
-          if (!ok) {
-            statusBar.textContent = `Поток не открылся в браузере (CORS/Referer/токен): ${channel.name} — нажмите «📋 Ссылка» для VLC`;
-          }
+          // Откат на нативный <video> без XHR/CORS
+          await playNative(channel, streamUrl);
         }
       });
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = streamUrl;
-      video.play().catch(() => {
-        statusBar.textContent = `Не удалось запустить: ${channel.name}`;
-      });
     } else {
-      playWithMpegTs(channel, streamUrl);
+      await playNative(channel, streamUrl);
     }
   }
+
+  openDirectBtn.addEventListener('click', () => {
+    if (!currentChannel) return;
+    window.open(currentChannel.url, '_blank', 'noopener,noreferrer');
+  });
 
   copyBtn.addEventListener('click', () => {
     if (!currentChannel) return;
