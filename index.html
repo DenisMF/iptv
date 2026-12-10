@@ -129,7 +129,7 @@
 
 <header>
   <h1>📺 IPTV Плеер</h1>
-  <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
+  <button id="copyBtn" disabled title="Скопировать HTTPS-ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
   <select id="groupFilter"><option value="">Все категории</option></select>
   <input type="text" id="searchInput" placeholder="Поиск канала...">
 </header>
@@ -155,6 +155,11 @@
   const searchInput = document.getElementById('searchInput');
   const statusBar = document.getElementById('statusBar');
   const copyBtn = document.getElementById('copyBtn');
+
+  function toHttps(url) {
+    if (!url) return '';
+    return url.trim().replace(/^http:\/\//i, 'https://');
+  }
 
   async function loadPlaylist() {
     try {
@@ -185,12 +190,13 @@
 
         current = {
           name: name || 'Без названия',
-          logo: logoMatch ? logoMatch[1] : '',
+          logo: logoMatch ? toHttps(logoMatch[1]) : '',
           group: groupMatch && groupMatch[1] ? groupMatch[1] : 'Общие'
         };
         groups.add(current.group);
       } else if (!line.startsWith('#')) {
-        current.url = line;
+        current.rawUrl = line;
+        current.url = toHttps(line);
         parsed.push(current);
         current = {};
       }
@@ -254,33 +260,75 @@
     video.load();
   }
 
-  function playWithMpegTs(channel) {
+  function playNative(channel, streamUrl) {
+    video.src = streamUrl;
+    video.play().catch(() => {
+      statusBar.textContent = `Не удалось воспроизвести в браузере: ${channel.name} (CORS, кодек или нет HTTPS)`;
+    });
+  }
+
+  function playWithMpegTs(channel, streamUrl, fallbackToNative = true) {
     if (!window.mpegts || !mpegts.isSupported()) {
-      playNative(channel);
+      playNative(channel, streamUrl);
       return;
     }
+
+    if (tsPlayer) {
+      tsPlayer.pause();
+      tsPlayer.unload();
+      tsPlayer.detachMediaElement();
+      tsPlayer.destroy();
+      tsPlayer = null;
+    }
+
     tsPlayer = mpegts.createPlayer({
       type: 'mse',
       isLive: true,
-      url: channel.url
+      url: streamUrl
     }, {
       enableWorker: true,
       liveBufferLatencyChasing: true
     });
+
     tsPlayer.attachMediaElement(video);
     tsPlayer.load();
     tsPlayer.play().catch(() => {});
 
     tsPlayer.on(mpegts.Events.ERROR, (errType, errDetail) => {
-      statusBar.textContent = `Ошибка потока (${errDetail}): ${channel.name} — попробуйте открыть ссылку в VLC`;
+      if (fallbackToNative) {
+        if (tsPlayer) {
+          tsPlayer.destroy();
+          tsPlayer = null;
+        }
+        playNative(channel, streamUrl);
+      } else {
+        statusBar.textContent = `Ошибка потока (${errDetail}): ${channel.name} — скопируйте ссылку для VLC`;
+      }
     });
   }
 
-  function playNative(channel) {
-    video.src = channel.url;
-    video.play().catch(() => {
-      statusBar.textContent = `Не поддерживается браузером: ${channel.name} — скопируйте ссылку для VLC`;
-    });
+  function playWithHls(channel, streamUrl) {
+    if (Hls.isSupported()) {
+      hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: true
+      });
+      hls.loadSource(streamUrl);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+      hls.on(Hls.Events.ERROR, (e, data) => {
+        if (data.fatal) {
+          hls.destroy();
+          hls = null;
+          // Пробуем открыть как MPEG-TS / прямой поток
+          playWithMpegTs(channel, streamUrl, true);
+        }
+      });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      playNative(channel, streamUrl);
+    } else {
+      playWithMpegTs(channel, streamUrl, true);
+    }
   }
 
   function playChannel(channel, element) {
@@ -289,41 +337,17 @@
     currentChannel = channel;
     copyBtn.disabled = false;
 
+    const streamUrl = toHttps(channel.url);
+    channel.url = streamUrl;
+
     destroyPlayers();
+    statusBar.textContent = `▶ ${channel.name}`;
 
-    // Проверка на блокировку http:// на https:// странице
-    if (window.location.protocol === 'https:' && channel.url.startsWith('http://')) {
-      statusBar.textContent = `⚠ ${channel.name}: поток по HTTP заблокирован браузером (откройте в VLC или разрешите небезопасный контент)`;
-    } else {
-      statusBar.textContent = `▶ ${channel.name}`;
-    }
-
-    const lowerUrl = channel.url.toLowerCase();
-
+    const lowerUrl = streamUrl.toLowerCase();
     if (lowerUrl.includes('.ts') && !lowerUrl.includes('.m3u8')) {
-      playWithMpegTs(channel);
-    } else if (Hls.isSupported()) {
-      hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: true
-      });
-      hls.loadSource(channel.url);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-      hls.on(Hls.Events.ERROR, (e, data) => {
-        if (data.fatal) {
-          // Если это не HLS-манифест (например, прямая MPEG-TS ссылка без .ts в конце), пробуем mpegts.js
-          if (data.details === 'manifestParsingError' || data.details === 'manifestLoadError') {
-            hls.destroy();
-            hls = null;
-            playWithMpegTs(channel);
-          } else {
-            statusBar.textContent = `Ошибка потока (${data.details}): ${channel.name}`;
-          }
-        }
-      });
+      playWithMpegTs(channel, streamUrl, true);
     } else {
-      playNative(channel);
+      playWithHls(channel, streamUrl);
     }
   }
 
