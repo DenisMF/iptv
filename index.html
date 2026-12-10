@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IPTV Плейлист</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
   <style>
     :root {
       --bg: #0f172a;
@@ -33,7 +34,7 @@
       flex-wrap: wrap;
     }
     header h1 { font-size: 1.2rem; margin-right: auto; }
-    input, select {
+    input, select, button {
       background: var(--bg);
       color: var(--text);
       border: 1px solid #475569;
@@ -41,6 +42,13 @@
       border-radius: 6px;
       font-size: 0.95rem;
     }
+    button {
+      cursor: pointer;
+      background: var(--surface-hover);
+      transition: background 0.15s;
+    }
+    button:hover { background: var(--accent); border-color: var(--accent); }
+    button:disabled { opacity: 0.4; cursor: default; background: var(--bg); border-color: #475569; }
     .main {
       display: flex;
       flex: 1;
@@ -101,11 +109,14 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(15, 23, 42, 0.8);
-      padding: 6px 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 8px 14px;
       border-radius: 6px;
       font-size: 0.9rem;
       pointer-events: none;
+      width: fit-content;
+      max-width: calc(100% - 24px);
     }
     @media (max-width: 768px) {
       .main { flex-direction: column; }
@@ -118,6 +129,7 @@
 
 <header>
   <h1>📺 IPTV Плеер</h1>
+  <button id="copyBtn" disabled title="Скопировать ссылку потока для VLC / PotPlayer">📋 Ссылка</button>
   <select id="groupFilter"><option value="">Все категории</option></select>
   <input type="text" id="searchInput" placeholder="Поиск канала...">
 </header>
@@ -134,14 +146,16 @@
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
   let channels = [];
   let hls = null;
+  let tsPlayer = null;
+  let currentChannel = null;
 
   const video = document.getElementById('video');
   const channelList = document.getElementById('channelList');
   const groupFilter = document.getElementById('groupFilter');
   const searchInput = document.getElementById('searchInput');
   const statusBar = document.getElementById('statusBar');
+  const copyBtn = document.getElementById('copyBtn');
 
-  // Загрузка и парсинг M3U с защитой от кэширования (?t=...)
   async function loadPlaylist() {
     try {
       const response = await fetch(`${PLAYLIST_URL}?t=${Date.now()}`);
@@ -211,6 +225,7 @@
     filtered.forEach(ch => {
       const el = document.createElement('div');
       el.className = 'channel-item';
+      if (currentChannel && currentChannel.url === ch.url) el.classList.add('active');
       el.innerHTML = `
         ${ch.logo ? `<img class="channel-logo" src="${ch.logo}" onerror="this.style.display='none'">` : ''}
         <div class="channel-info">
@@ -223,31 +238,103 @@
     });
   }
 
-  function playChannel(channel, element) {
-    document.querySelectorAll('.channel-item').forEach(i => i.classList.remove('active'));
-    element.classList.add('active');
-    statusBar.textContent = `▶ ${channel.name}`;
-
+  function destroyPlayers() {
     if (hls) {
       hls.destroy();
       hls = null;
     }
+    if (tsPlayer) {
+      tsPlayer.pause();
+      tsPlayer.unload();
+      tsPlayer.detachMediaElement();
+      tsPlayer.destroy();
+      tsPlayer = null;
+    }
+    video.removeAttribute('src');
+    video.load();
+  }
 
-    if (Hls.isSupported() && channel.url.includes('.m3u8')) {
-      hls = new Hls();
+  function playWithMpegTs(channel) {
+    if (!window.mpegts || !mpegts.isSupported()) {
+      playNative(channel);
+      return;
+    }
+    tsPlayer = mpegts.createPlayer({
+      type: 'mse',
+      isLive: true,
+      url: channel.url
+    }, {
+      enableWorker: true,
+      liveBufferLatencyChasing: true
+    });
+    tsPlayer.attachMediaElement(video);
+    tsPlayer.load();
+    tsPlayer.play().catch(() => {});
+
+    tsPlayer.on(mpegts.Events.ERROR, (errType, errDetail) => {
+      statusBar.textContent = `Ошибка потока (${errDetail}): ${channel.name} — попробуйте открыть ссылку в VLC`;
+    });
+  }
+
+  function playNative(channel) {
+    video.src = channel.url;
+    video.play().catch(() => {
+      statusBar.textContent = `Не поддерживается браузером: ${channel.name} — скопируйте ссылку для VLC`;
+    });
+  }
+
+  function playChannel(channel, element) {
+    document.querySelectorAll('.channel-item').forEach(i => i.classList.remove('active'));
+    element.classList.add('active');
+    currentChannel = channel;
+    copyBtn.disabled = false;
+
+    destroyPlayers();
+
+    // Проверка на блокировку http:// на https:// странице
+    if (window.location.protocol === 'https:' && channel.url.startsWith('http://')) {
+      statusBar.textContent = `⚠ ${channel.name}: поток по HTTP заблокирован браузером (откройте в VLC или разрешите небезопасный контент)`;
+    } else {
+      statusBar.textContent = `▶ ${channel.name}`;
+    }
+
+    const lowerUrl = channel.url.toLowerCase();
+
+    if (lowerUrl.includes('.ts') && !lowerUrl.includes('.m3u8')) {
+      playWithMpegTs(channel);
+    } else if (Hls.isSupported()) {
+      hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: true
+      });
       hls.loadSource(channel.url);
       hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
       hls.on(Hls.Events.ERROR, (e, data) => {
-        if (data.fatal) statusBar.textContent = `Ошибка потока: ${channel.name}`;
+        if (data.fatal) {
+          // Если это не HLS-манифест (например, прямая MPEG-TS ссылка без .ts в конце), пробуем mpegts.js
+          if (data.details === 'manifestParsingError' || data.details === 'manifestLoadError') {
+            hls.destroy();
+            hls = null;
+            playWithMpegTs(channel);
+          } else {
+            statusBar.textContent = `Ошибка потока (${data.details}): ${channel.name}`;
+          }
+        }
       });
     } else {
-      video.src = channel.url;
-      video.play().catch(() => {
-        statusBar.textContent = `Нажмите Play или формат не поддерживается браузером`;
-      });
+      playNative(channel);
     }
   }
+
+  copyBtn.addEventListener('click', () => {
+    if (!currentChannel) return;
+    navigator.clipboard.writeText(currentChannel.url).then(() => {
+      const prev = statusBar.textContent;
+      statusBar.textContent = `✅ Ссылка на «${currentChannel.name}» скопирована`;
+      setTimeout(() => { statusBar.textContent = prev; }, 2500);
+    });
+  });
 
   searchInput.addEventListener('input', renderChannels);
   groupFilter.addEventListener('change', renderChannels);
