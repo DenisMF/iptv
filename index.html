@@ -448,6 +448,16 @@
     return toHttps(PICON_TEMPLATE.replace(/\{id\}/g, cleanId));
   }
 
+  function findDuplicateUrls(list) {
+    const map = new Map();
+    list.forEach((ch, i) => {
+      if (!ch.url) return;
+      if (!map.has(ch.url)) map.set(ch.url, []);
+      map.get(ch.url).push({ index: i + 1, name: ch.name, group: ch.group, url: ch.url });
+    });
+    return [...map.values()].filter(items => items.length > 1);
+  }
+
   async function loadPlaylist(isManual = false) {
     showStatus(isManual ? 'Обновление плейлиста...' : 'Загрузка плейлиста...', false);
     try {
@@ -455,8 +465,15 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       rawPlaylistText = await response.text();
       parseM3U(rawPlaylistText);
+
+      const dupes = findDuplicateUrls(channels);
       const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-      showStatus(`Каналов: ${channels.length} • ${timeStr}`);
+      if (dupes.length > 0) {
+        console.warn('Найдены дубликаты URL в плейлисте:', dupes);
+        showStatus(`Каналов: ${channels.length} • Дублей URL: ${dupes.length} (см. консоль) • ${timeStr}`);
+      } else {
+        showStatus(`Каналов: ${channels.length} • Дублей нет • ${timeStr}`);
+      }
 
       if (channels.length > 0 && !currentChannel) {
         const firstEl = channelList.querySelector('.channel-item');
