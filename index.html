@@ -195,6 +195,11 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+    .status-bar.hidden {
+      opacity: 0;
     }
     .modal-backdrop {
       position: fixed;
@@ -329,6 +334,7 @@
   </div>
   <div class="header-actions">
     <button id="refreshBtn" class="icon-btn" title="Обновить плейлист" aria-label="Обновить плейлист">🔄</button>
+    <button id="downloadBtn" class="icon-btn" title="Скачать плейлист (.m3u)" aria-label="Скачать плейлист">⬇</button>
     <button id="externalPlayerBtn" disabled title="Выбрать внешний плеер на Android или скопировать ссылку">▶ Внешний</button>
     <button id="openDirectBtn" disabled title="Открыть поток напрямую во вкладке браузера">↗️ Поток</button>
     <button id="copyBtn" disabled title="Скопировать ссылку потока (для Just Player / TiviMate)">📋 Ссылка</button>
@@ -368,7 +374,9 @@
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
   const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
   const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
+  const STATUS_AUTOHIDE_MS = 4000;
 
+  let rawPlaylistText = '';
   let channels = [];
   let visibleChannels = [];
   let favorites = new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]'));
@@ -376,6 +384,7 @@
   let tsPlayer = null;
   let shakaPlayer = null;
   let currentChannel = null;
+  let statusTimer = null;
 
   const video = document.getElementById('video');
   const playerArea = document.getElementById('playerArea');
@@ -384,12 +393,27 @@
   const searchInput = document.getElementById('searchInput');
   const statusBar = document.getElementById('statusBar');
   const refreshBtn = document.getElementById('refreshBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
   const externalPlayerBtn = document.getElementById('externalPlayerBtn');
   const copyBtn = document.getElementById('copyBtn');
   const openDirectBtn = document.getElementById('openDirectBtn');
   const legalBtn = document.getElementById('legalBtn');
   const legalModal = document.getElementById('legalModal');
   const closeLegalBtn = document.getElementById('closeLegalBtn');
+
+  function showStatus(text, autoHide = true) {
+    if (statusTimer) {
+      clearTimeout(statusTimer);
+      statusTimer = null;
+    }
+    statusBar.textContent = text;
+    statusBar.classList.remove('hidden');
+    if (autoHide) {
+      statusTimer = setTimeout(() => {
+        statusBar.classList.add('hidden');
+      }, STATUS_AUTOHIDE_MS);
+    }
+  }
 
   legalBtn.addEventListener('click', () => legalModal.classList.add('open'));
   closeLegalBtn.addEventListener('click', () => legalModal.classList.remove('open'));
@@ -425,23 +449,24 @@
   }
 
   async function loadPlaylist(isManual = false) {
-    statusBar.textContent = isManual ? 'Обновление плейлиста...' : 'Загрузка плейлиста...';
+    showStatus(isManual ? 'Обновление плейлиста...' : 'Загрузка плейлиста...', false);
     try {
       const response = await fetch(`${PLAYLIST_URL}?t=${Date.now()}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const text = await response.text();
-      parseM3U(text);
+      rawPlaylistText = await response.text();
+      parseM3U(rawPlaylistText);
       const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-      statusBar.textContent = `Каналов: ${channels.length} • ${timeStr}`;
+      showStatus(`Каналов: ${channels.length} • ${timeStr}`);
     } catch (err) {
-      statusBar.textContent = 'Ошибка загрузки плейлиста: ' + err.message;
+      showStatus('Ошибка загрузки плейлиста: ' + err.message, false);
     }
   }
 
   function parseM3U(data) {
     const lines = data.split(/\r?\n/);
     const parsed = [];
-    const groups = new Set();
+    const groups = [];
+    const seenGroups = new Set();
     let current = {};
 
     for (let line of lines) {
@@ -456,14 +481,18 @@
         const name = nameParts[nameParts.length - 1].trim();
         const tvgId = idMatch ? idMatch[1].trim() : '';
         const explicitLogo = logoMatch ? logoMatch[1].trim() : '';
+        const group = groupMatch && groupMatch[1] ? groupMatch[1].trim() : 'Общие';
 
         current = {
           name: name || 'Без названия',
           tvgId,
           logo: buildPiconUrl(tvgId, explicitLogo),
-          group: groupMatch && groupMatch[1] ? groupMatch[1] : 'Общие'
+          group
         };
-        groups.add(current.group);
+        if (!seenGroups.has(group)) {
+          seenGroups.add(group);
+          groups.push(group);
+        }
       } else if (!line.startsWith('#')) {
         current.url = toHttps(line);
         parsed.push(current);
@@ -472,7 +501,7 @@
     }
 
     channels = parsed;
-    populateGroups(Array.from(groups).sort());
+    populateGroups(groups);
     renderChannels();
   }
 
@@ -564,17 +593,17 @@
   function playNative(channel, streamUrl) {
     return new Promise((resolve) => {
       video.onerror = () => {
-        statusBar.textContent = `Не открылся: ${channel.name} — «▶ Внешний» или «↗️ Поток»`;
+        showStatus(`Не открылся: ${channel.name} — «▶ Внешний» или «↗️ Поток»`);
         resolve(false);
       };
       video.src = streamUrl;
       video.play()
         .then(() => {
-          statusBar.textContent = `▶ ${channel.name} • Нативный`;
+          showStatus(`▶ ${channel.name} • Нативный`);
           resolve(true);
         })
         .catch(() => {
-          statusBar.textContent = `▶ ${channel.name} (нажмите Play или «▶ Внешний»)`;
+          showStatus(`▶ ${channel.name} (нажмите Play или «▶ Внешний»)`);
           resolve(false);
         });
     });
@@ -587,7 +616,7 @@
     try {
       await shakaPlayer.load(streamUrl);
       await video.play().catch(() => {});
-      statusBar.textContent = `▶ ${channel.name} • DASH`;
+      showStatus(`▶ ${channel.name} • DASH`);
       return true;
     } catch {
       await shakaPlayer.destroy();
@@ -612,7 +641,7 @@
     tsPlayer.attachMediaElement(video);
     tsPlayer.load();
     tsPlayer.play().catch(() => {});
-    statusBar.textContent = `▶ ${channel.name} • MPEG-TS`;
+    showStatus(`▶ ${channel.name} • MPEG-TS`);
 
     tsPlayer.on(mpegts.Events.ERROR, () => {
       if (tsPlayer) {
@@ -645,7 +674,7 @@
     channel.url = streamUrl;
 
     await destroyPlayers();
-    statusBar.textContent = `▶ ${channel.name}`;
+    showStatus(`▶ ${channel.name}`);
 
     const lowerUrl = streamUrl.toLowerCase();
 
@@ -668,7 +697,7 @@
       hls.loadSource(streamUrl);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        statusBar.textContent = `▶ ${channel.name} • HLS`;
+        showStatus(`▶ ${channel.name} • HLS`);
         video.play().catch(() => {});
       });
       hls.on(Hls.Events.ERROR, async (e, data) => {
@@ -696,6 +725,29 @@
 
   refreshBtn.addEventListener('click', () => loadPlaylist(true));
 
+  downloadBtn.addEventListener('click', async () => {
+    try {
+      let content = rawPlaylistText;
+      if (!content) {
+        const res = await fetch(`${PLAYLIST_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        content = await res.text();
+      }
+      const blob = new Blob([content], { type: 'audio/x-mpegurl;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'iptvrch.m3u';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showStatus('⬇ Плейлист iptvrch.m3u скачан');
+    } catch (err) {
+      showStatus('Ошибка скачивания: ' + err.message);
+    }
+  });
+
   externalPlayerBtn.addEventListener('click', () => {
     if (!currentChannel) return;
     const isAndroid = /Android/i.test(navigator.userAgent);
@@ -704,9 +756,7 @@
       window.location.href = `intent://${noScheme}#Intent;scheme=https;type=video/*;end`;
     } else {
       navigator.clipboard.writeText(currentChannel.url).then(() => {
-        const prev = statusBar.textContent;
-        statusBar.textContent = `📋 Ссылка скопирована для внешнего плеера`;
-        setTimeout(() => { statusBar.textContent = prev; }, 2500);
+        showStatus('📋 Ссылка скопирована для внешнего плеера');
       });
     }
   });
@@ -719,17 +769,12 @@
   copyBtn.addEventListener('click', () => {
     if (!currentChannel) return;
     navigator.clipboard.writeText(currentChannel.url).then(() => {
-      const prev = statusBar.textContent;
-      statusBar.textContent = `✅ Ссылка скопирована`;
-      setTimeout(() => { statusBar.textContent = prev; }, 2500);
+      showStatus('✅ Ссылка скопирована');
     });
   });
 
   searchInput.addEventListener('input', renderChannels);
-  groupFilter.addEventListener('change', () => {
-    populateGroups([...new Set(channels.map(c => c.group))].sort());
-    renderChannels();
-  });
+  groupFilter.addEventListener('change', renderChannels);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
