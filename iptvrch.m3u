@@ -1,6 +1,6 @@
 #EXTM3U deinterlace=1 m3uautoload=1 url-tvg="https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz,https://iptvx.one/EPG"
 
-#EXTINF:-1 group-title="Эфирные" tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",denismf.github.io/iptv
+#EXTINF:-1 group-title="Эфирные" tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",https://denismf.github.io/iptv/
 https://denismf.github.io/iptv/logo.mp4
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="pervy" tvg-logo="https://pic.rtbcdn.ru/video/2025-09-21/24/95/2495f5c3038d85c003c2c5a69f874407.jpg?width=200",Первый канал
@@ -107,7 +107,7 @@ https://bl.rutube.ru/livestream/d0c0d69362edfbe706cb82d973439bb5/index.m3u8?s=1_
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=b3s_17FkGRK8z6vg8UyU9A&e=2096190137&scheme=https
 
-#EXTINF:-1 group-title="Эфирные" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Чаваш ЕН
+#EXTINF:-1 group-title="Эфирные" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dgsbmhk079s3jp860.png",Чаваш ЕН
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-chr-htlive.cdn.ngenix.net/hls/CH_R01_NATIONALTV/variant.m3u8?version=2
 
@@ -161,11 +161,11 @@ https://bl.rutube.ru/livestream/5835cd10c04311e400f2ed19b1b2fe8b/index.m3u8?s=bA
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/07beff61e617797db550cc3a5f6ad92b/index.m3u8?s=6q1jOdRBwH-a09uRtPPxbQ&e=2096159017&scheme=https
 
-#EXTINF:-1 group-title="Региональные" tvg-id="rbk" channelId="9" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",РБК Краснодар
+#EXTINF:-1 group-title="Региональные" tvg-id="rbk" channelId="9" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/chiuidbir4ssk120gl8g.png",РБК Краснодар
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-krdar-htlive.cdn.ngenix.net/hls/CH_R06_OTT_STH_KRDAR_RBC-KRD/variant.m3u8
 
-#EXTINF:-1 group-title="Региональные" tvg-id="rbk",РБК Санкт-Петербург
+#EXTINF:-1 group-title="Региональные" tvg-id="rbk" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/chiuidbir4ssk120gl8g.png",РБК Санкт-Петербург
 http://online-video.rbc.ru/spb/rbctv_spb.m3u8
 
 #EXTINF:-1 group-title="Региональные" tvg-id="rbk" tvg-logo="https://pic.rtbcdn.ru/video/48/6d/486da0ef2962ab74546deabc7eb545b4.jpg?width=200",РБК-Уфа
@@ -1088,7 +1088,7 @@ http://s45177.cdn.ngenix.net/hls/CH_R02_UCHALYTV/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-sth-elista-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_ELISTA_HAMDAN/variant.m3u8
 
-#EXTINF:-1 group-title="Региональные" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Чаваш ЕН
+#EXTINF:-1 group-title="Региональные" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dgsbmhk079s3jp860.png",Чаваш ЕН
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-vlg-chr-htlive.cdn.ngenix.net/hls/CH_R01_NATIONALTV/variant.m3u8
 
@@ -1628,7 +1628,7 @@ http://zabava-htlive.cdn.ngenix.net/hls/CH_RENTV/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_ZVEZDA/variant.m3u8
 
-#EXTINF:-1 group-title="Новости" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Чаваш ЕН
+#EXTINF:-1 group-title="Новости" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dgsbmhk079s3jp860.png",Чаваш ЕН
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://rt-vlg-chr-htlive.cdn.ngenix.net/hls/CH_R01_NATIONALTV/variant.m3u8?version=2
 
@@ -1642,7 +1642,7 @@ https://bl.rutube.ru/livestream/bbf23277dbd0dd0e6a623526d4c3f8c9/index.m3u8?s=-T
 
 #EXTINF:-1 group-title="Новости" tvg-id="nn-24" tvg-logo="https://pic.rtbcdn.ru/video/5c/5c/5c5c0d536ee0e70ba886d03519933468.jpg?width=200",Нижний Новгород 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/3c86a67da5919dde328f95c7da0f6a31/index.m3u8?s=0apb3ol1FXyzAw5iygTfvQ&e=2096190554&scheme=https
+https://bl.rutube.ru/livestream/3c86a67da5919dde328f95c7da0f6a31/index.m3u8?s=0xP760ltyS8Y3_lYMQ6s2g&e=2096985059&scheme=https
 
 #EXTINF:-1 group-title="Новости" tvg-id="nntv" tvg-logo="https://pic.rtbcdn.ru/video/8d/b1/8db15fbd503301efecc1e7a89e3cde0e.jpg?width=200",ННТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
@@ -1864,11 +1864,11 @@ https://stream.smotrim.ru/hls/solovievlive/playlist.m3u8?entity=channel&id=292&s
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://dumatv.iptv2022.com/playlist.m3u8
 
-#EXTINF:-1 group-title="Новости" tvg-id="rbk",РБК
+#EXTINF:-1 group-title="Новости" tvg-id="rbk" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/chiuidbir4ssk120gl8g.png",РБК
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://online-video.rbc.ru/online/rbctv.m3u8
 
-#EXTINF:-1 group-title="Новости" tvg-id="rbk",РБК HD
+#EXTINF:-1 group-title="Новости" tvg-id="rbk" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/chiuidbir4ssk120gl8g.png",РБК HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://online-video.rbc.ru/online/rbctvhd.m3u8
 
@@ -1880,7 +1880,7 @@ https://tass-hls.servicecdn.ru/httpstreamer/tass-loop-main.stream/playlist.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-01.smil/playlist.m3u8
 
-#EXTINF:-1 group-title="Новости" tvg-id="rt-news",Russia Today
+#EXTINF:-1 group-title="Новости" tvg-id="rt-news" tvg-logo="https://pic.rtbcdn.ru/video/ed/ee/edee05190a88355968968bb62a6e2c04.jpg?width=200",Russia Today
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-glb.rttv.com/dvr/rtnews/playlist.m3u8
 
@@ -3083,10 +3083,6 @@ https://bl.rutube.ru/livestream/e04c56c1e77111c6b0033b125ee90789/index.m3u8?s=U0
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/22fe5d5cc634b2f112b7982c8a85b47f/index.m3u8?s=U2V0o-wfjMExicvqP8BV5w&e=2096202262&scheme=https
 
-#EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/900/708/7.png",Смотрим. Песни от всей души
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://hls-01-povd.hostingradio.ru/povd/playlist.m3u8
-
 #EXTINF:-1 group-title="Радио" tvg-id="no_epg_radio" tvg-logo="https://avatars.mds.yandex.net/get-music-misc/49997/img.6a05a8df9dbba16c16219885/m200x200",Радио РБК. Москва 92.8 FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://hls-01-rbc.hostingradio.ru/rbc/playlist.m3u8?radiostatistica=storyRadioRBCnewrbc
@@ -3618,7 +3614,7 @@ https://rt-vlg-chr-htlive.cdn.ngenix.net/hls/CH_R01_TNT/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://rt-vlg-chr-htlive.cdn.ngenix.net/hls/CH_R06_MUZTV/variant.m3u8
 
-#EXTINF:-1 group-title="Чувашия" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Чаваш Ен
+#EXTINF:-1 group-title="Чувашия" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dgsbmhk079s3jp860.png",Чаваш Ен
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://rt-vlg-chr-htlive.cdn.ngenix.net/hls/CH_R01_NATIONALTV/variant.m3u8
 
