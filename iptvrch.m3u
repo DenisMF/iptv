@@ -1,9 +1,9 @@
 #EXTM3U deinterlace=1 m3uautoload=1 url-tvg="https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz,https://iptvx.one/EPG"
 
-#EXTINF:-1 group-title="Эфирные" tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",Оригинал -> https://denismf.github.io/iptv/
+#EXTINF:-1 group-title="Эфирные" tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",https://denismf.github.io/iptv/
 https://denismf.github.io/iptv/logo.mp4
 
-#EXTINF:-1 group-title="Эфирные" tvg-id="pervy"  tvg-logo="https://pic.rtbcdn.ru/video/2025-09-21/24/95/2495f5c3038d85c003c2c5a69f874407.jpg?width=200",Первый канал
+#EXTINF:-1 group-title="Эфирные" tvg-id="pervy" tvg-logo="https://pic.rtbcdn.ru/video/2025-09-21/24/95/2495f5c3038d85c003c2c5a69f874407.jpg?width=200",Первый канал
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/c58f502c7bb34a8fcdd976b221fca292/index.m3u8?s=cUPJU--RkkEXwOrGIqbrOA&e=2096158984&scheme=https
 
@@ -2166,7 +2166,7 @@ http://fashionlive.mediacdn.ru/cdn/fashiontv/playlist.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://rt-mos-htlive.cdn.ngenix.net/hls/CH_R04_DOVERIE/variant.m3u8
 
-#EXTINF:-1 group-title="Развлекательные" tvg-id="ntv-svoja-igra"  tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/svoya_igra_llive.jpg",НТВ Своя игра
+#EXTINF:-1 group-title="Развлекательные" tvg-id="ntv-svoja-igra" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/svoya_igra_llive.jpg",НТВ Своя игра
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 https://cdn-dvr.ntv.ru/svoya_igra/rewind-3600.m3u8
 
