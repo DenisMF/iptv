@@ -451,9 +451,9 @@
   function findDuplicateUrls(list) {
     const map = new Map();
     list.forEach((ch, i) => {
-      if (!ch.url) return;
-      if (!map.has(ch.url)) map.set(ch.url, []);
-      map.get(ch.url).push({ index: i + 1, name: ch.name, group: ch.group, url: ch.url });
+      if (!ch.rawUrl) return;
+      if (!map.has(ch.rawUrl)) map.set(ch.rawUrl, []);
+      map.get(ch.rawUrl).push({ index: i + 1, name: ch.name, group: ch.group, url: ch.rawUrl });
     });
     return [...map.values()].filter(items => items.length > 1);
   }
@@ -469,10 +469,10 @@
       const dupes = findDuplicateUrls(channels);
       const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       if (dupes.length > 0) {
-        console.warn('Найдены дубликаты URL в плейлисте:', dupes);
-        showStatus(`Каналов: ${channels.length} • Дублей URL: ${dupes.length} (см. консоль) • ${timeStr}`);
+        console.warn('Найдены точные дубликаты URL в плейлисте:', dupes);
+        showStatus(`Каналов: ${channels.length} • Точных дублей: ${dupes.length} (см. консоль) • ${timeStr}`);
       } else {
-        showStatus(`Каналов: ${channels.length} • Дублей нет • ${timeStr}`);
+        showStatus(`Каналов: ${channels.length} • Точных дублей нет • ${timeStr}`);
       }
 
       if (channels.length > 0 && !currentChannel) {
@@ -516,6 +516,7 @@
           groups.push(group);
         }
       } else if (!line.startsWith('#')) {
+        current.rawUrl = line;
         current.url = toHttps(line);
         parsed.push(current);
         current = {};
