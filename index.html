@@ -457,6 +457,11 @@
       parseM3U(rawPlaylistText);
       const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       showStatus(`Каналов: ${channels.length} • ${timeStr}`);
+
+      if (channels.length > 0 && !currentChannel) {
+        const firstEl = channelList.querySelector('.channel-item');
+        await playChannel(channels[0], firstEl || null);
+      }
     } catch (err) {
       showStatus('Ошибка загрузки плейлиста: ' + err.message, false);
     }
