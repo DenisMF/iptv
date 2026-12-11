@@ -460,7 +460,7 @@
 
       if (channels.length > 0 && !currentChannel) {
         const firstEl = channelList.querySelector('.channel-item');
-        await playChannel(channels[0], firstEl || null);
+        await playChannel(channels[0], firstEl || null, { autoStartMuted: true });
       }
     } catch (err) {
       showStatus('Ошибка загрузки плейлиста: ' + err.message, false);
@@ -595,69 +595,8 @@
     video.load();
   }
 
-  function playNative(channel, streamUrl) {
-    return new Promise((resolve) => {
-      video.onerror = () => {
-        showStatus(`Не открылся: ${channel.name} — «▶ Внешний» или «↗️ Поток»`);
-        resolve(false);
-      };
-      video.src = streamUrl;
-      video.play()
-        .then(() => {
-          showStatus(`▶ ${channel.name} • Нативный`);
-          resolve(true);
-        })
-        .catch(() => {
-          showStatus(`▶ ${channel.name} (нажмите Play или «▶ Внешний»)`);
-          resolve(false);
-        });
-    });
-  }
-
-  async function playWithShaka(channel, streamUrl) {
-    if (!window.shaka || !shaka.Player.isBrowserSupported()) return false;
-    shakaPlayer = new shaka.Player();
-    await shakaPlayer.attach(video);
-    try {
-      await shakaPlayer.load(streamUrl);
-      await video.play().catch(() => {});
-      showStatus(`▶ ${channel.name} • DASH`);
-      return true;
-    } catch {
-      await shakaPlayer.destroy();
-      shakaPlayer = null;
-      return false;
-    }
-  }
-
-  function playWithMpegTs(channel, streamUrl) {
-    if (!window.mpegts || !mpegts.isSupported()) {
-      playNative(channel, streamUrl);
-      return;
-    }
-    tsPlayer = mpegts.createPlayer({
-      type: 'mse',
-      isLive: true,
-      url: streamUrl
-    }, {
-      enableWorker: true,
-      liveBufferLatencyChasing: true
-    });
-    tsPlayer.attachMediaElement(video);
-    tsPlayer.load();
-    tsPlayer.play().catch(() => {});
-    showStatus(`▶ ${channel.name} • MPEG-TS`);
-
-    tsPlayer.on(mpegts.Events.ERROR, () => {
-      if (tsPlayer) {
-        tsPlayer.destroy();
-        tsPlayer = null;
-      }
-      playNative(channel, streamUrl);
-    });
-  }
-
-  async function playChannel(channel, element = null) {
+  async function playChannel(channel, element = null, options = {}) {
+    const { autoStartMuted = false } = options;
     currentChannel = channel;
     externalPlayerBtn.disabled = false;
     copyBtn.disabled = false;
@@ -679,18 +618,76 @@
     channel.url = streamUrl;
 
     await destroyPlayers();
+    video.muted = Boolean(autoStartMuted);
     showStatus(`▶ ${channel.name}`);
+
+    const tryPlayWithFallback = async (label) => {
+      try {
+        await video.play();
+        showStatus(
+          video.muted
+            ? `▶ ${channel.name} • ${label} (звук выключен до клика)`
+            : `▶ ${channel.name} • ${label}`
+        );
+      } catch {
+        if (!video.muted) {
+          video.muted = true;
+          try {
+            await video.play();
+            showStatus(`▶ ${channel.name} • ${label} (без звука из-за правил браузера)`);
+            return;
+          } catch {}
+        }
+        showStatus(`▶ ${channel.name} — нажмите Play для запуска`);
+      }
+    };
 
     const lowerUrl = streamUrl.toLowerCase();
 
     if (lowerUrl.includes('.mpd')) {
-      const ok = await playWithShaka(channel, streamUrl);
-      if (!ok) await playNative(channel, streamUrl);
+      if (window.shaka && shaka.Player.isBrowserSupported()) {
+        shakaPlayer = new shaka.Player();
+        await shakaPlayer.attach(video);
+        try {
+          await shakaPlayer.load(streamUrl);
+          await tryPlayWithFallback('DASH');
+          return;
+        } catch {
+          await shakaPlayer.destroy();
+          shakaPlayer = null;
+        }
+      }
+      video.src = streamUrl;
+      await tryPlayWithFallback('Нативный');
       return;
     }
 
     if (lowerUrl.includes('.ts') && !lowerUrl.includes('.m3u8')) {
-      playWithMpegTs(channel, streamUrl);
+      if (window.mpegts && mpegts.isSupported()) {
+        tsPlayer = mpegts.createPlayer({
+          type: 'mse',
+          isLive: true,
+          url: streamUrl
+        }, {
+          enableWorker: true,
+          liveBufferLatencyChasing: true
+        });
+        tsPlayer.attachMediaElement(video);
+        tsPlayer.load();
+        await tryPlayWithFallback('MPEG-TS');
+
+        tsPlayer.on(mpegts.Events.ERROR, async () => {
+          if (tsPlayer) {
+            tsPlayer.destroy();
+            tsPlayer = null;
+          }
+          video.src = streamUrl;
+          await tryPlayWithFallback('Нативный');
+        });
+        return;
+      }
+      video.src = streamUrl;
+      await tryPlayWithFallback('Нативный');
       return;
     }
 
@@ -701,19 +698,20 @@
       });
       hls.loadSource(streamUrl);
       hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        showStatus(`▶ ${channel.name} • HLS`);
-        video.play().catch(() => {});
+      hls.on(Hls.Events.MANIFEST_PARSED, async () => {
+        await tryPlayWithFallback('HLS');
       });
       hls.on(Hls.Events.ERROR, async (e, data) => {
         if (data.fatal) {
           hls.destroy();
           hls = null;
-          await playNative(channel, streamUrl);
+          video.src = streamUrl;
+          await tryPlayWithFallback('Нативный');
         }
       });
     } else {
-      await playNative(channel, streamUrl);
+      video.src = streamUrl;
+      await tryPlayWithFallback('Нативный');
     }
   }
 
