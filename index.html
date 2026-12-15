@@ -451,7 +451,7 @@
   <header>
     <div class="brand">
       <h1>📺 IPTV Плеер</h1>
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261215-2043</span>
+      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261215-2109</span>
       <span class="brand-badge">DenisMF</span>
     </div>
     <div class="header-actions">
@@ -472,7 +472,7 @@
           <div class="custom-info" id="customPlaylistInfo">Свой плейлист: не задан</div>
           <div class="custom-url-box">
             <input type="url" id="customPlaylistInput" placeholder="https://.../playlist.m3u">
-            <button type="button" id="applyCustomPlaylistBtn">OK</button>
+            <button type="button" id="customActionBtn">OK</button>
           </div>
         </div>
         <div class="extra-toggle-row">
@@ -510,7 +510,7 @@
     </div>
   </div>
   <script>
-    const BUILD_VERSION = '20261215-2043';
+    const BUILD_VERSION = '20261215-2109';
     const PLAYLIST_PRESETS = {
       denismf: {
         label: 'DenisMF - https://denismf.github.io/iptv/',
@@ -594,7 +594,7 @@
     const playlistMenu = document.getElementById('playlistMenu');
     const customPlaylistInfo = document.getElementById('customPlaylistInfo');
     const customPlaylistInput = document.getElementById('customPlaylistInput');
-    const applyCustomPlaylistBtn = document.getElementById('applyCustomPlaylistBtn');
+    const customActionBtn = document.getElementById('customActionBtn');
     const extraToggleBtn = document.getElementById('extraToggleBtn');
     const extraPlaylists = document.getElementById('extraPlaylists');
     const statusBar = document.getElementById('statusBar');
@@ -622,8 +622,16 @@
       return (PLAYLIST_PRESETS[playlistSource.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).url;
     }
 
+    function shouldShowClearCustomButton() {
+      return Boolean(
+        playlistSource.mode === 'custom' &&
+        playlistSource.customUrl &&
+        customPlaylistInput.value.trim() === playlistSource.customUrl
+      );
+    }
+
     function syncPlaylistMenuUI() {
-      const isCustomActive = playlistSource.mode === 'custom';
+      const isCustomActive = playlistSource.mode === 'custom' && Boolean(playlistSource.customUrl);
       playlistMenu.querySelectorAll('.playlist-option').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.preset === playlistSource.mode);
       });
@@ -633,6 +641,15 @@
           : `Сохранён адрес: ${playlistSource.customUrl}`;
       } else {
         customPlaylistInfo.textContent = 'Свой плейлист: не задан';
+      }
+      if (shouldShowClearCustomButton()) {
+        customActionBtn.textContent = '✕';
+        customActionBtn.title = 'Очистить свой плейлист';
+        customActionBtn.setAttribute('aria-label', 'Очистить свой плейлист');
+      } else {
+        customActionBtn.textContent = 'OK';
+        customActionBtn.title = 'Применить свой плейлист';
+        customActionBtn.setAttribute('aria-label', 'Применить свой плейлист');
       }
       extraPlaylists.classList.toggle('open', extraOpen);
       extraToggleBtn.textContent = extraOpen ? '▴' : '▾';
@@ -676,6 +693,17 @@
       });
     });
 
+    function clearCustomPlaylist() {
+      playlistSource.customUrl = '';
+      playlistSource.mode = DEFAULT_PRESET;
+      customPlaylistInput.value = '';
+      savePlaylistSource();
+      syncPlaylistMenuUI();
+      closePlaylistMenu();
+      currentChannel = null;
+      loadPlaylist(true);
+    }
+
     function applyCustomPlaylist() {
       const entered = customPlaylistInput.value.trim();
       if (!entered || !/^https?:\/\/\S+$/i.test(entered)) {
@@ -692,7 +720,14 @@
       loadPlaylist(true);
     }
 
-    applyCustomPlaylistBtn.addEventListener('click', applyCustomPlaylist);
+    customActionBtn.addEventListener('click', () => {
+      if (shouldShowClearCustomButton()) {
+        clearCustomPlaylist();
+      } else {
+        applyCustomPlaylist();
+      }
+    });
+    customPlaylistInput.addEventListener('input', syncPlaylistMenuUI);
     customPlaylistInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
