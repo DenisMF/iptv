@@ -389,7 +389,7 @@
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
   const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
   const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
-  const STATUS_AUTOHIDE_MS = 4000;
+  const STATUS_AUTOHIDE_MS = 3000;
 
   let rawPlaylistText = '';
   let channels = [];
@@ -428,11 +428,9 @@
     }
     statusBar.textContent = text;
     statusBar.classList.remove('hidden');
-    if (autoHide) {
-      statusTimer = setTimeout(() => {
-        statusBar.classList.add('hidden');
-      }, STATUS_AUTOHIDE_MS);
-    }
+    statusTimer = setTimeout(() => {
+      statusBar.classList.add('hidden');
+    }, STATUS_AUTOHIDE_MS);
   }
 
   legalBtn.addEventListener('click', () => legalModal.classList.add('open'));
