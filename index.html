@@ -47,8 +47,19 @@
       align-items: center;
       gap: 7px;
       margin-right: auto;
+      flex-wrap: wrap;
     }
     .brand h1 { font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+    .build-ver {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
     .brand-badge {
       font-size: 0.7rem;
       font-weight: 600;
@@ -57,6 +68,7 @@
       border: 1px solid rgba(59, 130, 246, 0.35);
       padding: 1px 6px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .header-actions {
       display: flex;
@@ -254,7 +266,7 @@
       .brand {
         width: 100%;
         margin-right: 0;
-        justify-content: space-between;
+        justify-content: flex-start;
       }
       .header-actions {
         width: 100%;
@@ -330,6 +342,7 @@
 <header>
   <div class="brand">
     <h1>📺 IPTV Плеер</h1>
+    <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261215-1542</span>
     <span class="brand-badge">DenisMF</span>
   </div>
   <div class="header-actions">
@@ -371,6 +384,7 @@
 </div>
 
 <script>
+  const BUILD_VERSION = '20261215-1542';
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
   const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
   const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
@@ -390,6 +404,11 @@
   let shakaPlayer = null;
   let currentChannel = null;
   let statusTimer = null;
+
+  const buildVersionEl = document.getElementById('buildVersion');
+  if (buildVersionEl) {
+    buildVersionEl.textContent = BUILD_VERSION;
+  }
 
   const video = document.getElementById('video');
   const playerArea = document.getElementById('playerArea');
