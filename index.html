@@ -376,6 +376,11 @@
   const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
   const STATUS_AUTOHIDE_MS = 4000;
 
+  const CATEGORY_RENAMES = {
+    'Все прямые эфиры': 'Прямые эфиры',
+    'Новости и СМИ': 'Новости'
+  };
+
   let rawPlaylistText = '';
   let channels = [];
   let visibleChannels = [];
@@ -441,6 +446,21 @@
     return url.trim().replace(/^http:\/\//i, 'https://');
   }
 
+  function cleanTitle(rawTitle) {
+    const title = String(rawTitle || '').trim();
+    const match = title.match(/^Прямой эфир[\s:;,\-–—]*/i);
+    if (match) {
+      const rest = title.slice(match[0].length).trim();
+      if (rest) return rest;
+    }
+    return title;
+  }
+
+  function cleanCategory(rawGroup) {
+    const name = String(rawGroup || '').trim() || 'Общие';
+    return CATEGORY_RENAMES[name] || name;
+  }
+
   function buildPiconUrl(tvgId, explicitLogo) {
     if (explicitLogo) return toHttps(explicitLogo);
     if (!tvgId) return '';
@@ -456,6 +476,50 @@
       map.get(ch.rawUrl).push({ index: i + 1, name: ch.name, group: ch.group, url: ch.rawUrl });
     });
     return [...map.values()].filter(items => items.length > 1);
+  }
+
+  async function resolveBestVariantUrl(m3u8Url) {
+    try {
+      const res = await fetch(m3u8Url);
+      if (!res.ok) return m3u8Url;
+      const text = await res.text();
+      const lines = text.split(/\r?\n/);
+      const variants = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line.startsWith('#EXT-X-STREAM-INF:')) continue;
+
+        let nextUrl = '';
+        for (let j = i + 1; j < lines.length; j++) {
+          const candidate = lines[j].trim();
+          if (!candidate || candidate.startsWith('#')) continue;
+          nextUrl = candidate;
+          break;
+        }
+        if (!nextUrl) continue;
+
+        const absUrl = toHttps(new URL(nextUrl, m3u8Url).href);
+        const resMatch = line.match(/RESOLUTION=(\d+)x(\d+)/i);
+        const bwMatch = line.match(/BANDWIDTH=(\d+)/i);
+        const pixels = resMatch ? Number(resMatch[1]) * Number(resMatch[2]) : 0;
+        const bandwidth = bwMatch ? Number(bwMatch[1]) : 0;
+
+        variants.push({ url: absUrl, pixels, bandwidth });
+      }
+
+      if (!variants.length) return m3u8Url;
+
+      const maxPixels = Math.max(...variants.map(v => v.pixels));
+      let top = maxPixels > 0
+        ? variants.filter(v => v.pixels === maxPixels)
+        : variants.filter(v => v.bandwidth === Math.max(...variants.map(x => x.bandwidth)));
+
+      const preferred = top.find(v => v.url.includes('rtbcdn.ru'));
+      return preferred ? preferred.url : top[0].url;
+    } catch {
+      return m3u8Url;
+    }
   }
 
   async function loadPlaylist(isManual = false) {
@@ -500,10 +564,11 @@
         const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
         const groupMatch = line.match(/group-title="([^"]*)"/i);
         const nameParts = line.split(',');
-        const name = nameParts[nameParts.length - 1].trim();
+        const rawName = nameParts[nameParts.length - 1].trim();
+        const name = cleanTitle(rawName);
         const tvgId = idMatch ? idMatch[1].trim() : '';
         const explicitLogo = logoMatch ? logoMatch[1].trim() : '';
-        const group = groupMatch && groupMatch[1] ? groupMatch[1].trim() : 'Общие';
+        const group = cleanCategory(groupMatch && groupMatch[1] ? groupMatch[1] : '');
 
         current = {
           name: name || 'Без названия',
@@ -656,7 +721,7 @@
             return;
           } catch {}
         }
-        showStatus(`▶ ${channel.name} — нажмите Play для запуска`);
+        showStatus(`▶ ${channel.name} — нажмите Play, «▶ Внешний» или «↗️ Поток»`);
       }
     };
 
@@ -709,12 +774,16 @@
       return;
     }
 
+    const targetUrl = lowerUrl.includes('.m3u8')
+      ? await resolveBestVariantUrl(streamUrl)
+      : streamUrl;
+
     if (Hls.isSupported()) {
       hls = new Hls({
         enableWorker: true,
         lowLatencyMode: true
       });
-      hls.loadSource(streamUrl);
+      hls.loadSource(targetUrl);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, async () => {
         await tryPlayWithFallback('HLS');
@@ -723,12 +792,12 @@
         if (data.fatal) {
           hls.destroy();
           hls = null;
-          video.src = streamUrl;
+          video.src = targetUrl;
           await tryPlayWithFallback('Нативный');
         }
       });
     } else {
-      video.src = streamUrl;
+      video.src = targetUrl;
       await tryPlayWithFallback('Нативный');
     }
   }
