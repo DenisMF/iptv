@@ -478,50 +478,6 @@
     return [...map.values()].filter(items => items.length > 1);
   }
 
-  async function resolveBestVariantUrl(m3u8Url) {
-    try {
-      const res = await fetch(m3u8Url);
-      if (!res.ok) return m3u8Url;
-      const text = await res.text();
-      const lines = text.split(/\r?\n/);
-      const variants = [];
-
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line.startsWith('#EXT-X-STREAM-INF:')) continue;
-
-        let nextUrl = '';
-        for (let j = i + 1; j < lines.length; j++) {
-          const candidate = lines[j].trim();
-          if (!candidate || candidate.startsWith('#')) continue;
-          nextUrl = candidate;
-          break;
-        }
-        if (!nextUrl) continue;
-
-        const absUrl = toHttps(new URL(nextUrl, m3u8Url).href);
-        const resMatch = line.match(/RESOLUTION=(\d+)x(\d+)/i);
-        const bwMatch = line.match(/BANDWIDTH=(\d+)/i);
-        const pixels = resMatch ? Number(resMatch[1]) * Number(resMatch[2]) : 0;
-        const bandwidth = bwMatch ? Number(bwMatch[1]) : 0;
-
-        variants.push({ url: absUrl, pixels, bandwidth });
-      }
-
-      if (!variants.length) return m3u8Url;
-
-      const maxPixels = Math.max(...variants.map(v => v.pixels));
-      let top = maxPixels > 0
-        ? variants.filter(v => v.pixels === maxPixels)
-        : variants.filter(v => v.bandwidth === Math.max(...variants.map(x => x.bandwidth)));
-
-      const preferred = top.find(v => v.url.includes('rtbcdn.ru'));
-      return preferred ? preferred.url : top[0].url;
-    } catch {
-      return m3u8Url;
-    }
-  }
-
   async function loadPlaylist(isManual = false) {
     showStatus(isManual ? 'Обновление плейлиста...' : 'Загрузка плейлиста...', false);
     try {
@@ -774,16 +730,12 @@
       return;
     }
 
-    const targetUrl = lowerUrl.includes('.m3u8')
-      ? await resolveBestVariantUrl(streamUrl)
-      : streamUrl;
-
     if (Hls.isSupported()) {
       hls = new Hls({
         enableWorker: true,
         lowLatencyMode: true
       });
-      hls.loadSource(targetUrl);
+      hls.loadSource(streamUrl);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, async () => {
         await tryPlayWithFallback('HLS');
@@ -792,12 +744,12 @@
         if (data.fatal) {
           hls.destroy();
           hls = null;
-          video.src = targetUrl;
+          video.src = streamUrl;
           await tryPlayWithFallback('Нативный');
         }
       });
     } else {
-      video.src = targetUrl;
+      video.src = streamUrl;
       await tryPlayWithFallback('Нативный');
     }
   }
