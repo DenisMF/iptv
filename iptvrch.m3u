@@ -1,6 +1,6 @@
 #EXTM3U deinterlace=1 m3uautoload=1 url-tvg="https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz,https://iptvx.one/EPG"
 
-#EXTINF:-1 group-title="Эфирные" tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",denismf.github.io/iptv/
+#EXTINF:-1 group-title="Эфирные" tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",https://denismf.github.io/iptv/
 https://denismf.github.io/iptv/logo.mp4
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="pervy" tvg-logo="https://pic.rtbcdn.ru/video/2025-09-21/24/95/2495f5c3038d85c003c2c5a69f874407.jpg?width=200",Первый канал
@@ -105,7 +105,7 @@ https://bl.rutube.ru/livestream/d0c0d69362edfbe706cb82d973439bb5/index.m3u8?s=1_
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="solovjinypomiot" tvg-logo="https://pic.rtbcdn.ru/video/30/13/3013f4e56c3e91c55be5de3927d25e3f.jpg?width=200",Соловьёв LIVE
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=b3s_17FkGRK8z6vg8UyU9A&e=2096190137&scheme=https
+https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=6UQoPJKrNbmFSS_Y2rrbHw&e=2097318281&scheme=https
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="7" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dgsbmhk079s3jp860.png",Чаваш ЕН
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
