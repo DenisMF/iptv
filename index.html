@@ -342,7 +342,7 @@
 <header>
   <div class="brand">
     <h1>📺 IPTV Плеер</h1>
-    <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261215-1603</span>
+    <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261215-1619</span>
     <span class="brand-badge">DenisMF</span>
   </div>
   <div class="header-actions">
@@ -384,16 +384,11 @@
 </div>
 
 <script>
-  const BUILD_VERSION = '20261215-1603';
+  const BUILD_VERSION = '20261215-1619';
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
   const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
   const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
   const STATUS_AUTOHIDE_MS = 4000;
-
-  const CATEGORY_RENAMES = {
-    'Все прямые эфиры': 'Прямые эфиры',
-    'Новости и СМИ': 'Новости'
-  };
 
   let rawPlaylistText = '';
   let channels = [];
@@ -465,31 +460,6 @@
     return url.trim().replace(/^http:\/\//i, 'https://');
   }
 
-  function isMatchTvStream(url) {
-    if (!url) return false;
-    try {
-      const host = new URL(url).hostname.toLowerCase();
-      return host === 'matchtv.ru' || host.endsWith('.matchtv.ru');
-    } catch {
-      return /(?:^|\.|\/)matchtv\.ru(?:\/|:|$)/i.test(url);
-    }
-  }
-
-  function cleanTitle(rawTitle) {
-    const title = String(rawTitle || '').trim();
-    const match = title.match(/^Прямой эфир[\s:;,\-–—]*/i);
-    if (match) {
-      const rest = title.slice(match[0].length).trim();
-      if (rest) return rest;
-    }
-    return title;
-  }
-
-  function cleanCategory(rawGroup) {
-    const name = String(rawGroup || '').trim() || 'Общие';
-    return CATEGORY_RENAMES[name] || name;
-  }
-
   function buildPiconUrl(tvgId, explicitLogo) {
     if (explicitLogo) return toHttps(explicitLogo);
     if (!tvgId) return '';
@@ -549,11 +519,10 @@
         const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
         const groupMatch = line.match(/group-title="([^"]*)"/i);
         const nameParts = line.split(',');
-        const rawName = nameParts[nameParts.length - 1].trim();
-        const name = cleanTitle(rawName);
+        const name = nameParts[nameParts.length - 1].trim();
         const tvgId = idMatch ? idMatch[1].trim() : '';
         const explicitLogo = logoMatch ? logoMatch[1].trim() : '';
-        const group = cleanCategory(groupMatch && groupMatch[1] ? groupMatch[1] : '');
+        const group = (groupMatch && groupMatch[1]) ? groupMatch[1].trim() : 'Общие';
 
         current = {
           name: name || 'Без названия',
@@ -689,7 +658,7 @@
     video.muted = Boolean(autoStartMuted);
     showStatus(`▶ ${channel.name}`);
 
-    const tryPlayWithFallback = async (label, hintOnFail = '') => {
+    const tryPlayWithFallback = async (label) => {
       try {
         await video.play();
         showStatus(
@@ -706,24 +675,11 @@
             return;
           } catch {}
         }
-        showStatus(
-          hintOnFail
-            ? `▶ ${channel.name} — ${hintOnFail}`
-            : `▶ ${channel.name} — нажмите Play, «▶ Внешний» или «↗️ Поток»`
-        );
+        showStatus(`▶ ${channel.name} — нажмите Play, «▶ Внешний» или «↗️ Поток»`);
       }
     };
 
     const lowerUrl = streamUrl.toLowerCase();
-
-    if (isMatchTvStream(streamUrl)) {
-      video.referrerPolicy = 'no-referrer';
-      video.src = streamUrl;
-      await tryPlayWithFallback('Прямое видео (MatchTV)', 'нажмите Play, «▶ Внешний» или «↗️ Поток»');
-      return;
-    }
-
-    video.removeAttribute('referrerpolicy');
 
     if (lowerUrl.includes('.mpd')) {
       if (window.shaka && shaka.Player.isBrowserSupported()) {
@@ -775,8 +731,7 @@
     if (Hls.isSupported()) {
       hls = new Hls({
         enableWorker: true,
-        lowLatencyMode: true,
-        keyLoadMaxRetry: 1
+        lowLatencyMode: true
       });
       hls.loadSource(streamUrl);
       hls.attachMedia(video);
@@ -784,26 +739,13 @@
         await tryPlayWithFallback('HLS');
       });
       hls.on(Hls.Events.ERROR, async (e, data) => {
-        const isKeyForbidden =
-          data?.details === Hls.ErrorDetails.KEY_LOAD_ERROR &&
-          data?.response?.code === 403;
-
-        if (isKeyForbidden) {
-          if (hls) {
-            hls.destroy();
-            hls = null;
-          }
-          showStatus(`🔒 Ключ потока отклонил запрос (403) — используйте «↗️ Поток» или «▶ Внешний»`, false);
-          return;
-        }
-
         if (data.fatal) {
           if (hls) {
             hls.destroy();
             hls = null;
           }
           video.src = streamUrl;
-          await tryPlayWithFallback('Нативный', 'откройте через «↗️ Поток» или «▶ Внешний»');
+          await tryPlayWithFallback('Нативный');
         }
       });
     } else {
