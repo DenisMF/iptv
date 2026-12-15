@@ -342,7 +342,7 @@
 <header>
   <div class="brand">
     <h1>📺 IPTV Плеер</h1>
-    <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261215-1619</span>
+    <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261215-1649</span>
     <span class="brand-badge">DenisMF</span>
   </div>
   <div class="header-actions">
@@ -384,7 +384,7 @@
 </div>
 
 <script>
-  const BUILD_VERSION = '20261215-1619';
+  const BUILD_VERSION = '20261215-1649';
   const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
   const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
   const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
@@ -656,6 +656,7 @@
 
     await destroyPlayers();
     video.muted = Boolean(autoStartMuted);
+    video.onerror = null;
     showStatus(`▶ ${channel.name}`);
 
     const tryPlayWithFallback = async (label) => {
@@ -666,7 +667,8 @@
             ? `▶ ${channel.name} • ${label} (звук выключен до клика)`
             : `▶ ${channel.name} • ${label}`
         );
-      } catch {
+      } catch (err) {
+        console.warn(`[IPTV] Не удалось запустить ${label}:`, err);
         if (!video.muted) {
           video.muted = true;
           try {
@@ -680,26 +682,129 @@
     };
 
     const lowerUrl = streamUrl.toLowerCase();
+    const isDash = /\.mpd(?:$|[?#])/i.test(streamUrl);
+    const isHls = /\.m3u8(?:$|[?#])/i.test(streamUrl);
 
-    if (lowerUrl.includes('.mpd')) {
+    // Нативный медиастек браузера выполняет запросы сам и не требует,
+    // чтобы JavaScript (hls.js) мог читать ответы CDN через CORS.
+    // Для MatchTV/Webcaster это важно: их CDN может отдавать 403 на .key
+    // при запросах из hls.js, хотя прямое воспроизведение URL работает.
+    const host = (() => {
+      try { return new URL(streamUrl).hostname.toLowerCase(); }
+      catch { return ''; }
+    })();
+    const preferNativeHls =
+      isHls && (/(^|\.)matchtv\.ru$/.test(host) || /(^|\.)webcaster\.pro$/.test(host));
+
+    if (isDash) {
       if (window.shaka && shaka.Player.isBrowserSupported()) {
-        shakaPlayer = new shaka.Player();
-        await shakaPlayer.attach(video);
         try {
+          shakaPlayer = new shaka.Player();
+          await shakaPlayer.attach(video);
+
+          // Повторные попытки полезны при временных сетевых сбоях,
+          // но не обходят CORS: это ограничение браузера/CDN.
+          shakaPlayer.configure({
+            streaming: {
+              retryParameters: {
+                maxAttempts: 3,
+                baseDelay: 500,
+                backoffFactor: 2,
+                fuzzFactor: 0.5,
+                timeout: 30000
+              }
+            }
+          });
+
+          shakaPlayer.addEventListener('error', (event) => {
+            const err = event.detail;
+            console.error('[IPTV][Shaka] Ошибка DASH:', err);
+            const code = err && err.code ? `Код ${err.code}` : 'неизвестный код';
+            const detail = err && err.message ? `: ${err.message}` : '';
+            showStatus(`Ошибка DASH (${code})${detail}. Проверьте CORS CDN или откройте поток напрямую.`, false);
+          });
+
           await shakaPlayer.load(streamUrl);
-          await tryPlayWithFallback('DASH');
+          await tryPlayWithFallback('DASH / Shaka');
           return;
-        } catch {
-          await shakaPlayer.destroy();
+        } catch (err) {
+          console.error('[IPTV][Shaka] Не удалось загрузить MPD:', err);
+          const code = err && err.code ? `код ${err.code}` : 'ошибка загрузки';
+          const message = err && err.message ? ` — ${err.message}` : '';
+          await shakaPlayer?.destroy().catch(() => {});
           shakaPlayer = null;
+
+          // Нативный DASH поддерживается далеко не всеми браузерами.
+          // Пробуем его только как дополнительный вариант, затем показываем
+          // понятную диагностику вместо бесшумного fallback.
+          video.onerror = () => {
+            const mediaError = video.error;
+            const mediaCode = mediaError ? mediaError.code : 'неизвестно';
+            showStatus(`DASH не запустился (Shaka: ${code}${message}; native media: ${mediaCode}). Вероятна CORS-блокировка CDN.`, false);
+          };
+          video.src = streamUrl;
+          video.load();
+          await tryPlayWithFallback('DASH / нативный');
+          setTimeout(() => {
+            if (video.error) {
+              showStatus(`MPD недоступен для встроенного плеера: ${code}. Если URL открывается отдельно, это не устраняет CORS для Shaka.`, false);
+            }
+          }, 2500);
+          return;
         }
       }
-      video.src = streamUrl;
-      await tryPlayWithFallback('Нативный');
+
+      showStatus('DASH: браузер не поддерживает Shaka. Попробуйте «↗️ Поток» или внешний плеер.', false);
       return;
     }
 
-    if (lowerUrl.includes('.ts') && !lowerUrl.includes('.m3u8')) {
+    if (preferNativeHls) {
+      showStatus(`▶ ${channel.name} • пробуем нативный HLS`);
+      let nativeFailed = false;
+
+      video.onerror = async () => {
+        if (nativeFailed) return;
+        nativeFailed = true;
+        const mediaError = video.error;
+        const mediaCode = mediaError ? mediaError.code : 'неизвестно';
+        console.warn(`[IPTV] Нативный HLS не запустился (${mediaCode}), пробуем hls.js как резервный вариант.`);
+
+        if (window.Hls && Hls.isSupported()) {
+          video.onerror = null;
+          hls = new Hls({
+            enableWorker: true,
+            lowLatencyMode: false,
+            backBufferLength: 30,
+            maxBufferLength: 30,
+            maxMaxBufferLength: 60,
+            manifestLoadingMaxRetry: 2,
+            levelLoadingMaxRetry: 2,
+            fragLoadingMaxRetry: 2
+          });
+          hls.loadSource(streamUrl);
+          hls.attachMedia(video);
+          hls.on(Hls.Events.MANIFEST_PARSED, async () => {
+            await tryPlayWithFallback('HLS.js (резерв)');
+          });
+          hls.on(Hls.Events.ERROR, (event, data) => {
+            console.error('[IPTV][HLS.js] Ошибка:', data);
+            if (data.fatal) {
+              const reason = data.response?.code ? `HTTP ${data.response.code}` : (data.details || data.type || 'ошибка потока');
+              showStatus(`HLS недоступен: ${reason}. CDN может блокировать запросы из JavaScript (CORS/403).`, false);
+            }
+          });
+        } else {
+          showStatus(`Нативный HLS не поддерживается или отклонён браузером (ошибка ${mediaCode}). Попробуйте «↗️ Поток» или внешний плеер.`, false);
+        }
+      };
+
+      video.src = streamUrl;
+      video.load();
+      await tryPlayWithFallback('Нативный HLS');
+      return;
+    }
+
+    if (lowerUrl.includes('.ts') && !isHls) {
       if (window.mpegts && mpegts.isSupported()) {
         tsPlayer = mpegts.createPlayer({
           type: 'mse',
@@ -713,7 +818,8 @@
         tsPlayer.load();
         await tryPlayWithFallback('MPEG-TS');
 
-        tsPlayer.on(mpegts.Events.ERROR, async () => {
+        tsPlayer.on(mpegts.Events.ERROR, async (type, detail, info) => {
+          console.error('[IPTV][MPEG-TS] Ошибка:', type, detail, info);
           if (tsPlayer) {
             tsPlayer.destroy();
             tsPlayer = null;
@@ -728,24 +834,30 @@
       return;
     }
 
-    if (Hls.isSupported()) {
+    if (window.Hls && Hls.isSupported()) {
       hls = new Hls({
         enableWorker: true,
-        lowLatencyMode: true
+        lowLatencyMode: true,
+        manifestLoadingMaxRetry: 3,
+        levelLoadingMaxRetry: 3,
+        fragLoadingMaxRetry: 3
       });
       hls.loadSource(streamUrl);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, async () => {
         await tryPlayWithFallback('HLS');
       });
-      hls.on(Hls.Events.ERROR, async (e, data) => {
+      hls.on(Hls.Events.ERROR, async (event, data) => {
+        console.error('[IPTV][HLS] Ошибка:', data);
         if (data.fatal) {
+          const reason = data.response?.code ? `HTTP ${data.response.code}` : (data.details || data.type || 'ошибка потока');
           if (hls) {
             hls.destroy();
             hls = null;
           }
           video.src = streamUrl;
-          await tryPlayWithFallback('Нативный');
+          await tryPlayWithFallback('Нативный fallback');
+          showStatus(`Ошибка HLS: ${reason}. Выполнена попытка нативного воспроизведения.`, false);
         }
       });
     } else {
