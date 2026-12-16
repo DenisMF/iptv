@@ -105,7 +105,7 @@ https://bl.rutube.ru/livestream/d0c0d69362edfbe706cb82d973439bb5/index.m3u8?s=1_
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="solovjinypomiot" tvg-logo="https://pic.rtbcdn.ru/video/30/13/3013f4e56c3e91c55be5de3927d25e3f.jpg?width=200",Соловьёв LIVE
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=6UQoPJKrNbmFSS_Y2rrbHw&e=2097318281&scheme=https
+https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=V6Dq5CeUoiHlNsbHYl6sXg&e=2097426299&scheme=https
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dgsbmhk079s3jp860.png",Чаваш ЕН
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
@@ -139,7 +139,7 @@ https://bl.rutube.ru/livestream/333f94ef9af118c0ac51006243053e07/index.m3u8?s=GK
 
 #EXTINF:-1 group-title="Региональные" tvg-id="bst" channelId="396" tvg-logo="https://pic.rtbcdn.ru/video/f2/d4/f2d4b54f58417b239943db42690cbb99.jpg?width=200",БСТ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/92aa15b4975d9f63c4e0b82e3b7af463/index.m3u8?s=Sc1C3KNv-tzIzAW_poqpLw&e=2097318488&scheme=https
+https://bl.rutube.ru/livestream/92aa15b4975d9f63c4e0b82e3b7af463/index.m3u8?s=GUvnh9wPyZGP6bicqhe93A&e=2097426402&scheme=https
 
 #EXTINF:-1 group-title="Региональные" tvg-id="abakan24" tvg-logo="https://pic.rtbcdn.ru/video/1c/c0/1cc0df33e760df00b4882ba8e749ec75.jpg?width=200",Абакан 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
