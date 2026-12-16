@@ -319,7 +319,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       opacity: 1;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.2s ease;
     }
     .status-bar.hidden {
       opacity: 0;
@@ -457,7 +457,7 @@
   <header>
     <div class="brand">
       <h1>📺 IPTV Плеер</h1>
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261215-2338</span>
+      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261216-0652</span>
       <span class="brand-badge">DenisMF</span>
     </div>
     <div class="header-actions">
@@ -515,7 +515,7 @@
     </div>
   </div>
   <script>
-    const BUILD_VERSION = '20261215-2338';
+    const BUILD_VERSION = '20261216-0652';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'DenisMF', label: 'DenisMF - https://denismf.github.io/iptv/', url: 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u' },
       loganet: { shortLabel: 'LoganetTV', label: 'LoganetTV', url: 'https://loganettv.github.io/playlists/all.m3u' },
@@ -607,7 +607,6 @@
     let shakaPlayer = null;
     let currentChannel = null;
     let statusTimer = null;
-    let deferredChannelStatus = '';
     let playSessionId = 0;
 
     const $ = (id) => document.getElementById(id);
@@ -647,35 +646,18 @@
     );
 
     function showStatus(text, options = {}) {
-      const { holdBannerMs = 0, fromChannel = false } = options;
-      if (fromChannel && statusTimer && holdBannerMs === 0) {
-        deferredChannelStatus = text;
-        return;
-      }
-      deferredChannelStatus = '';
+      const { holdBannerMs = 0 } = options;
       if (statusTimer) {
         clearTimeout(statusTimer);
         statusTimer = null;
       }
       statusBar.textContent = text;
       statusBar.classList.remove('hidden');
-      if (holdBannerMs > 0) {
-        statusTimer = setTimeout(() => {
-          statusTimer = null;
-          if (deferredChannelStatus) {
-            const nextText = deferredChannelStatus;
-            deferredChannelStatus = '';
-            showStatus(nextText);
-          } else {
-            statusBar.classList.add('hidden');
-          }
-        }, holdBannerMs);
-        return;
-      }
+      const duration = holdBannerMs > 0 ? holdBannerMs : STATUS_AUTOHIDE_MS;
       statusTimer = setTimeout(() => {
         statusTimer = null;
         statusBar.classList.add('hidden');
-      }, STATUS_AUTOHIDE_MS);
+      }, duration);
     }
 
     function copyTextSafe(text, okMsg) {
@@ -825,10 +807,21 @@
         const playlistMsg = dupes.length > 0
           ? `📂 ${sourceLabel} • Каналов: ${channels.length} • Дублей: ${dupes.length} • ${timeStr}`
           : `📂 ${sourceLabel} • Каналов: ${channels.length} • ${timeStr}`;
-        showStatus(playlistMsg, { holdBannerMs: showPlaylistBanner ? PLAYLIST_BANNER_MS : 0 });
 
         if (channels.length > 0 && !currentChannel) {
-          playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true });
+          showStatus(playlistMsg, { holdBannerMs: showPlaylistBanner ? PLAYLIST_BANNER_MS : 0 });
+          const startFirst = () => {
+            if (!currentChannel && channels.length > 0) {
+              playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: showPlaylistBanner });
+            }
+          };
+          if (showPlaylistBanner) {
+            startFirst();
+          } else {
+            startFirst();
+          }
+        } else {
+          showStatus(playlistMsg);
         }
       } catch (err) {
         console.warn('[IPTV] Плейлист не обновлён:', err.message);
@@ -1009,7 +1002,7 @@
     }
 
     async function playChannel(channel, element = null, options = {}) {
-      const { allowAutoplayMuteFallback = false } = options;
+      const { allowAutoplayMuteFallback = false, preserveStatus = false } = options;
       const sessionId = ++playSessionId;
       const isActive = () => sessionId === playSessionId;
 
@@ -1032,12 +1025,24 @@
 
       const candidates = getStreamCandidates(channel.url);
       if (!candidates.length) {
-        showStatus(`▶ ${channel.name} • Некорректная ссылка потока`, { fromChannel: true });
+        if (!preserveStatus) showStatus(`▶ ${channel.name} • Некорректная ссылка потока`);
         return;
       }
 
       video.muted = false;
-      showStatus(`▶ ${channel.name}`, { fromChannel: true });
+      if (!preserveStatus) showStatus(`▶ ${channel.name} • запуск...`);
+
+      const setChannelEngineStatus = (text) => {
+        if (!isActive()) return;
+        if (preserveStatus && statusTimer) {
+          statusTimer = setTimeout(() => {
+            statusTimer = null;
+            if (isActive()) showStatus(text);
+          }, PLAYLIST_BANNER_MS);
+          return;
+        }
+        showStatus(text);
+      };
 
       const trySingleUrl = async (streamUrl, isSchemeRetry) => {
         if (!isActive()) return false;
@@ -1046,9 +1051,8 @@
 
         const tryPlay = async (engine, label, isFallback = false) => {
           if (!isActive()) return { ok: false, unsupported: false };
-          const formatStatus = () => showStatus(
-            video.muted ? `▶ ${channel.name} • ${label} (звук выключен до клика)` : `▶ ${channel.name} • ${label}`,
-            { fromChannel: true }
+          const formatStatus = () => setChannelEngineStatus(
+            video.muted ? `▶ ${channel.name} • ${label} (звук выключен до клика)` : `▶ ${channel.name} • ${label}`
           );
           try {
             await video.play();
@@ -1281,7 +1285,7 @@
       }
 
       if (isActive()) {
-        showStatus(`▶ ${channel.name} • Поток недоступен — нажмите Play, «↗️ Поток» или «▶ Внешний»`, { fromChannel: true });
+        setChannelEngineStatus(`▶ ${channel.name} • Поток недоступен — нажмите Play, «↗️ Поток» или «▶ Внешний»`);
       }
     }
 
