@@ -457,7 +457,7 @@
   <header>
     <div class="brand">
       <h1>📺 IPTV Плеер</h1>
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261216-0837</span>
+      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261216-0930</span>
       <span class="brand-badge">DenisMF</span>
     </div>
     <div class="header-actions">
@@ -485,8 +485,9 @@
           <button type="button" class="extra-toggle-btn" id="extraToggleBtn" aria-expanded="false">▾</button>
         </div>
         <div class="extra-playlists" id="extraPlaylists">
-          <button type="button" class="playlist-option" data-preset="loganet">LoganetTV</button>
           <button type="button" class="playlist-option" data-preset="avb2055">AVB2055 IPTV</button>
+          <button type="button" class="playlist-option" data-preset="dimonovich">Dimonovich</button>
+          <button type="button" class="playlist-option" data-preset="loganet">LoganetTV</button>
           <button type="button" class="playlist-option" data-preset="ngrch">Ngrch IPTV</button>
         </div>
       </div>
@@ -515,11 +516,12 @@
     </div>
   </div>
   <script>
-    const BUILD_VERSION = '20261216-0837';
+    const BUILD_VERSION = '20261216-0930';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'DenisMF', label: 'DenisMF - https://denismf.github.io/iptv/', url: 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u' },
-      loganet: { shortLabel: 'LoganetTV', label: 'LoganetTV', url: 'https://loganettv.github.io/playlists/all.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/iptvfilter/main/AVBtv.m3u' },
+      dimonovich: { shortLabel: 'Dimonovich', label: 'Dimonovich', url: 'https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/TV' },
+      loganet: { shortLabel: 'LoganetTV', label: 'LoganetTV', url: 'https://loganettv.github.io/playlists/all.m3u' },
       ngrch: { shortLabel: 'Ngrch IPTV', label: 'Ngrch IPTV', url: 'https://ngrch.github.io/iptv/ru.m3u' }
     };
     const DEFAULT_PRESET = 'denismf';
