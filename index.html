@@ -457,7 +457,7 @@
   <header>
     <div class="brand">
       <h1>📺 IPTV Плеер</h1>
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261216-0652</span>
+      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261216-0837</span>
       <span class="brand-badge">DenisMF</span>
     </div>
     <div class="header-actions">
@@ -515,7 +515,7 @@
     </div>
   </div>
   <script>
-    const BUILD_VERSION = '20261216-0652';
+    const BUILD_VERSION = '20261216-0837';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'DenisMF', label: 'DenisMF - https://denismf.github.io/iptv/', url: 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u' },
       loganet: { shortLabel: 'LoganetTV', label: 'LoganetTV', url: 'https://loganettv.github.io/playlists/all.m3u' },
@@ -529,6 +529,7 @@
     const STATUS_AUTOHIDE_MS = 3000;
     const PLAYLIST_BANNER_MS = 2000;
     const DIAG_THROTTLE_MS = 2500;
+    const NATIVE_TIMEOUT_MS = 6000;
 
     const readJson = (key, fallback) => {
       try {
@@ -564,12 +565,12 @@
       const original = cleanUrl(url);
       if (!original) return [];
       if (!/^http:\/\//i.test(original)) return [original];
-      if (isIpv4Literal(original)) return [original];
       const httpsUrl = upgradeToHttps(original);
+      if (httpsUrl === original) return [original];
       if (isHttpsPage()) {
-        return httpsUrl !== original ? [httpsUrl, original] : [original];
+        return isIpv4Literal(original) ? [original, httpsUrl] : [httpsUrl, original];
       }
-      return httpsUrl !== original ? [original, httpsUrl] : [original];
+      return [original, httpsUrl];
     };
     const maskSecretParams = (url) => (typeof url === 'string' ? url.replace(/([?&](token|key|auth|sig|sign|token_id)=)[^&]+/gi, '$1***') : url);
     const buildPiconUrl = (tvgId, explicitLogo) => {
@@ -810,16 +811,7 @@
 
         if (channels.length > 0 && !currentChannel) {
           showStatus(playlistMsg, { holdBannerMs: showPlaylistBanner ? PLAYLIST_BANNER_MS : 0 });
-          const startFirst = () => {
-            if (!currentChannel && channels.length > 0) {
-              playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: showPlaylistBanner });
-            }
-          };
-          if (showPlaylistBanner) {
-            startFirst();
-          } else {
-            startFirst();
-          }
+          playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: showPlaylistBanner });
         } else {
           showStatus(playlistMsg);
         }
@@ -1048,6 +1040,7 @@
         if (!isActive()) return false;
         destroyPlayers();
         const { isDash, isTs, streamType, preferNativeHls } = detectStreamInfo(streamUrl);
+        const schemeTag = isSchemeRetry ? ' (резерв)' : '';
 
         const tryPlay = async (engine, label, isFallback = false) => {
           if (!isActive()) return { ok: false, unsupported: false };
@@ -1093,7 +1086,7 @@
               player.destroy().catch(() => {});
               return false;
             }
-            player.configure({ streaming: { retryParameters: { maxAttempts: 2, baseDelay: 250, backoffFactor: 1.5, fuzzFactor: 0.25, timeout: 6000 } } });
+            player.configure({ streaming: { retryParameters: { maxAttempts: 2, baseDelay: 250, backoffFactor: 1.5, fuzzFactor: 0.25, timeout: NATIVE_TIMEOUT_MS } } });
             let fatalShaka = false;
             player.addEventListener('error', (ev) => {
               if (!isActive()) return;
@@ -1102,7 +1095,7 @@
             });
             await player.load(streamUrl);
             if (!isActive() || fatalShaka) return false;
-            const res = await tryPlay('Shaka Player', isSchemeRetry ? 'DASH / HTTPS резерв' : 'DASH / Shaka');
+            const res = await tryPlay('Shaka Player', `DASH / Shaka${schemeTag}`);
             return res.ok;
           } catch (err) {
             if (!isActive()) return false;
@@ -1112,6 +1105,38 @@
             return false;
           }
         }
+
+        const runNativeAttempt = (label, fromEngine = null) => {
+          if (fromEngine) {
+            logDiag(channel.name, { event: 'engine-error-fallback', streamType, fromEngine, toEngine: 'Native <video>', url: streamUrl });
+          }
+          return new Promise((resolve) => {
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (settled) return;
+              settled = true;
+              video.onerror = null;
+              resolve(false);
+            }, NATIVE_TIMEOUT_MS);
+            const done = (ok) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              video.onerror = null;
+              resolve(ok);
+            };
+            video.onerror = () => {
+              if (!isActive()) return done(false);
+              logDiag(channel.name, { event: 'fallback-failed', streamType, engine: 'Native <video>', url: streamUrl, mediaErrorCode: video.error?.code });
+              done(false);
+            };
+            video.src = streamUrl;
+            tryPlay('Native <video>', label, Boolean(fromEngine)).then(({ ok, unsupported }) => {
+              if (ok) done(true);
+              else if (unsupported) done(false);
+            });
+          });
+        };
 
         const startHlsSession = (isFallback, onDone) => {
           if (!(window.Hls && Hls.isSupported())) return false;
@@ -1135,7 +1160,7 @@
           hls.attachMedia(video);
           hls.on(Hls.Events.MANIFEST_PARSED, () => {
             if (!isActive()) return done(false);
-            tryPlay('HLS.js', isFallback ? 'HLS.js (резерв)' : (isSchemeRetry ? 'HLS (резерв)' : 'HLS'), isFallback).then(({ ok }) => {
+            tryPlay('HLS.js', `HLS${schemeTag}${isFallback ? ' (резерв)' : ''}`, isFallback).then(({ ok }) => {
               if (!ok && hls) {
                 try { hls.destroy(); } catch {}
                 hls = null;
@@ -1163,79 +1188,56 @@
             }
             try { hls.destroy(); } catch {}
             hls = null;
-            runNativeAttempt('Нативный', 'HLS.js').then(done);
+            runNativeAttempt(`Нативный${schemeTag}`, 'HLS.js').then(done);
           });
           return true;
         };
 
-        const runNativeAttempt = (label, fromEngine = null) => {
-          if (fromEngine) {
-            logDiag(channel.name, { event: 'engine-error-fallback', streamType, fromEngine, toEngine: 'Native <video>', url: streamUrl });
+        const runHlsWithNativeFallback = () => {
+          if (preferNativeHls) {
+            logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'Native HLS', url: streamUrl });
+            return new Promise((resolve) => {
+              let settled = false;
+              const switchToHls = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                video.onerror = null;
+                if (window.Hls && Hls.isSupported()) {
+                  if (!startHlsSession(true, resolve)) resolve(false);
+                } else {
+                  logDiag(channel.name, { event: 'fallback-failed', streamType, engine: 'HLS.js', url: streamUrl });
+                  resolve(false);
+                }
+              };
+              const timer = setTimeout(switchToHls, NATIVE_TIMEOUT_MS);
+              const finish = (ok) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                video.onerror = null;
+                resolve(ok);
+              };
+              video.onerror = () => {
+                if (!isActive()) return finish(false);
+                switchToHls();
+              };
+              video.src = streamUrl;
+              tryPlay('Native HLS', `Нативный HLS${schemeTag}`).then(({ ok, unsupported }) => {
+                if (ok) finish(true);
+                else if (unsupported) switchToHls();
+              });
+            });
           }
-          return new Promise((resolve) => {
-            let settled = false;
-            const timer = setTimeout(() => {
-              if (settled) return;
-              settled = true;
-              video.onerror = null;
-              resolve(false);
-            }, 6000);
-            const done = (ok) => {
-              if (settled) return;
-              settled = true;
-              clearTimeout(timer);
-              video.onerror = null;
-              resolve(ok);
-            };
-            video.onerror = () => {
-              if (!isActive()) return done(false);
-              logDiag(channel.name, { event: 'fallback-failed', streamType, engine: 'Native <video>', url: streamUrl, mediaErrorCode: video.error?.code });
-              done(false);
-            };
-            video.src = streamUrl;
-            tryPlay('Native <video>', label, Boolean(fromEngine)).then(({ ok, unsupported }) => {
-              if (ok) done(true);
-              else if (unsupported) done(false);
+          if (window.Hls && Hls.isSupported()) {
+            logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'HLS.js', url: streamUrl });
+            return new Promise((resolve) => {
+              if (!startHlsSession(false, resolve)) resolve(false);
             });
-          });
+          }
+          logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'Native <video>', url: streamUrl });
+          return runNativeAttempt(`Нативный${schemeTag}`);
         };
-
-        if (preferNativeHls) {
-          logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'Native HLS', url: streamUrl });
-          return await new Promise((resolve) => {
-            let settled = false;
-            const switchToHls = () => {
-              if (settled) return;
-              settled = true;
-              clearTimeout(timer);
-              video.onerror = null;
-              if (window.Hls && Hls.isSupported()) {
-                const subOk = startHlsSession(true, resolve);
-                if (!subOk) resolve(false);
-              } else {
-                logDiag(channel.name, { event: 'fallback-failed', streamType, engine: 'HLS.js', url: streamUrl });
-                resolve(false);
-              }
-            };
-            const timer = setTimeout(switchToHls, 6000);
-            const finish = (ok) => {
-              if (settled) return;
-              settled = true;
-              clearTimeout(timer);
-              video.onerror = null;
-              resolve(ok);
-            };
-            video.onerror = () => {
-              if (!isActive()) return finish(false);
-              switchToHls();
-            };
-            video.src = streamUrl;
-            tryPlay('Native HLS', isSchemeRetry ? 'Нативный HLS (резерв)' : 'Нативный HLS').then(({ ok, unsupported }) => {
-              if (ok) finish(true);
-              else if (unsupported) switchToHls();
-            });
-          });
-        }
 
         if (isTs) {
           if (window.mpegts && mpegts.isSupported()) {
@@ -1250,7 +1252,7 @@
               tsPlayer = mpegts.createPlayer({ type: 'mse', isLive: true, url: streamUrl }, { enableWorker: true, liveBufferLatencyChasing: true });
               tsPlayer.attachMediaElement(video);
               tsPlayer.load();
-              tryPlay('mpegts.js', isSchemeRetry ? 'MPEG-TS (резерв)' : 'MPEG-TS').then(({ ok }) => {
+              tryPlay('mpegts.js', `MPEG-TS${schemeTag}`).then(({ ok }) => {
                 if (ok) done(true);
               });
               tsPlayer.on(mpegts.Events.ERROR, (type, detail, info) => {
@@ -1258,23 +1260,15 @@
                 logDiag(channel.name, { event: 'engine-error-fallback', streamType, fromEngine: 'mpegts.js', toEngine: 'Native <video>', url: streamUrl, type, detail, info });
                 try { tsPlayer.destroy(); } catch {}
                 tsPlayer = null;
-                runNativeAttempt('Нативный', 'mpegts.js').then(done);
+                runNativeAttempt(`Нативный${schemeTag}`, 'mpegts.js').then(done);
               });
             });
           }
           logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'Native <video>', url: streamUrl });
-          return await runNativeAttempt(isSchemeRetry ? 'Нативный (резерв)' : 'Нативный');
+          return await runNativeAttempt(`Нативный${schemeTag}`);
         }
 
-        if (window.Hls && Hls.isSupported()) {
-          logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'HLS.js', url: streamUrl });
-          return await new Promise((resolve) => {
-            const started = startHlsSession(false, resolve);
-            if (!started) resolve(false);
-          });
-        }
-        logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'Native <video>', url: streamUrl });
-        return await runNativeAttempt(isSchemeRetry ? 'Нативный (резерв)' : 'Нативный');
+        return await runHlsWithNativeFallback();
       };
 
       for (let i = 0; i < candidates.length; i++) {
@@ -1285,7 +1279,12 @@
       }
 
       if (isActive()) {
-        setChannelEngineStatus(`▶ ${channel.name} • Поток недоступен — нажмите Play, «↗️ Поток» или «▶ Внешний»`);
+        const hasHttpCandidate = candidates.some((u) => /^http:\/\//i.test(u));
+        const blockedByMixedContent = isHttpsPage() && hasHttpCandidate;
+        const failMsg = blockedByMixedContent
+          ? `▶ ${channel.name} • Блок HTTP на HTTPS: разрешите «Небезопасный контент» в настройках сайта или жмите «↗️ Поток» / «▶ Внешний»`
+          : `▶ ${channel.name} • Поток недоступен — нажмите Play, «↗️ Поток» или «▶ Внешний»`;
+        setChannelEngineStatus(failMsg);
       }
     }
 
