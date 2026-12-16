@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/shaka-player@4/dist/shaka-player.compiled.js"></script>
   <style>
+    /* Блок оформления: темы, базовый сброс и раскладка */
     :root {
       --bg: #0b1120;
       --surface: #162033;
@@ -33,6 +34,8 @@
       display: flex;
       flex-direction: column;
     }
+
+    /* Блок оформления: шапка, кнопки, фильтры и выпадающее меню плейлистов */
     header {
       background: var(--surface);
       padding: 8px 12px;
@@ -106,9 +109,18 @@
       gap: 4px;
       white-space: nowrap;
     }
+    button.sort-active {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: var(--accent);
+      color: #bfdbfe;
+    }
     button:focus:not(:focus-visible) {
       background: var(--surface-2);
       border-color: var(--border);
+    }
+    button.sort-active:focus:not(:focus-visible) {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: var(--accent);
     }
     button:disabled { opacity: 0.38; cursor: default; background: var(--bg); border-color: var(--border); }
     @media (hover: hover) {
@@ -223,6 +235,8 @@
     .extra-playlists.open {
       display: flex;
     }
+
+    /* Блок оформления: список каналов и область плеера */
     .main {
       display: flex;
       flex: 1;
@@ -324,6 +338,8 @@
     .status-bar.hidden {
       opacity: 0;
     }
+
+    /* Блок оформления: модальное окно правовой информации */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -368,6 +384,8 @@
       color: var(--text-muted);
       font-size: 0.86rem;
     }
+
+    /* Блок оформления: адаптив под мобильные экраны */
     @media (max-width: 768px) {
       header {
         padding: 6px 8px;
@@ -454,10 +472,11 @@
   </style>
 </head>
 <body>
+  <!-- Блок разметки: верхняя панель с действиями, фильтрами и меню плейлистов -->
   <header>
     <div class="brand">
       <h1>📺 IPTV Плеер</h1>
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261216-0930</span>
+      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261216-1613</span>
       <span class="brand-badge">DenisMF</span>
     </div>
     <div class="header-actions">
@@ -470,6 +489,7 @@
     <div class="header-filters">
       <select id="groupFilter"><option value="">Все категории</option></select>
       <input type="text" id="searchInput" placeholder="Поиск... ( / )">
+      <button id="sortBtn" class="icon-btn" title="Сортировка по алфавиту / как в плейлисте" aria-label="Сортировка каналов" aria-pressed="false">⇅</button>
       <button id="playlistBtn" class="icon-btn" title="Выбор плейлиста" aria-label="Выбор плейлиста" aria-expanded="false">☰</button>
       <button id="legalBtn" class="icon-btn" title="Правовая информация" aria-label="Правовая информация">?</button>
       <div class="playlist-menu" id="playlistMenu" role="menu">
@@ -493,6 +513,8 @@
       </div>
     </div>
   </header>
+
+  <!-- Блок разметки: видеоплеер, строка статуса и боковой список каналов -->
   <div class="main">
     <div class="player-area" id="playerArea">
       <div class="status-bar" id="statusBar">Загрузка плейлиста...</div>
@@ -500,6 +522,8 @@
     </div>
     <div class="sidebar" id="channelList"></div>
   </div>
+
+  <!-- Блок разметки: модальное окно правовой информации -->
   <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -515,8 +539,10 @@
       <p style="margin-bottom: 0;">Для обращений правообладателей по удалению ссылок: <a href="https://github.com/DenisMF/iptv/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> (укажите канал и причину).</p>
     </div>
   </div>
+
   <script>
-    const BUILD_VERSION = '20261216-0930';
+    // Блок констант и настроек
+    const BUILD_VERSION = '20261216-1613';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'DenisMF', label: 'DenisMF - https://denismf.github.io/iptv/', url: 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/iptvfilter/main/AVBtv.m3u' },
@@ -533,6 +559,7 @@
     const DIAG_THROTTLE_MS = 2500;
     const NATIVE_TIMEOUT_MS = 6000;
 
+    // Блок работы с localStorage и нормализации URL
     const readJson = (key, fallback) => {
       try {
         const raw = localStorage.getItem(key);
@@ -581,6 +608,7 @@
       return isHttpsPage() ? upgradeToHttps(chosen) : chosen;
     };
 
+    // Блок диагностики и логирования в консоль
     const diagSeenAt = new Map();
     const logDiag = (name, payload) => {
       const now = Date.now();
@@ -597,9 +625,11 @@
       console.log(`[IPTV][Diag][${name}]`, safePayload);
     };
 
+    // Блок состояния приложения и ссылок на DOM-элементы
     let playlistSource = loadPlaylistSource();
     let activeSource = { ...playlistSource };
     let extraOpen = false;
+    let sortAlphabetical = false;
     let rawPlaylistText = '';
     let channels = [];
     let visibleChannels = [];
@@ -619,6 +649,7 @@
     const channelList = $('channelList');
     const groupFilter = $('groupFilter');
     const searchInput = $('searchInput');
+    const sortBtn = $('sortBtn');
     const playlistBtn = $('playlistBtn');
     const playlistMenu = $('playlistMenu');
     const customPlaylistInfo = $('customPlaylistInfo');
@@ -639,6 +670,7 @@
     if (buildVersionEl) buildVersionEl.textContent = BUILD_VERSION;
     customPlaylistInput.value = playlistSource.customUrl;
 
+    // Блок статусных уведомлений и буфера обмена
     const getSourceShortLabel = (src) => (src.mode === 'custom' ? 'Свой плейлист' : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).shortLabel);
     const getSourceUrl = (src) => (src.mode === 'custom' ? src.customUrl : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).url);
     const getActivePlaylistUrl = () => getSourceUrl(activeSource);
@@ -671,6 +703,7 @@
       navigator.clipboard.writeText(text).then(() => showStatus(okMsg)).catch(() => showStatus('Не удалось скопировать ссылку'));
     }
 
+    // Блок вызова плейлиста: меню выбора, пресеты и свой URL
     function syncPlaylistMenuUI() {
       const isCustomActive = activeSource.mode === 'custom' && Boolean(playlistSource.customUrl);
       playlistMenu.querySelectorAll('.playlist-option').forEach(btn => {
@@ -748,12 +781,14 @@
     });
     syncPlaylistMenuUI();
 
+    // Блок модального окна правовой информации
     legalBtn.addEventListener('click', () => legalModal.classList.add('open'));
     closeLegalBtn.addEventListener('click', () => legalModal.classList.remove('open'));
     legalModal.addEventListener('click', (e) => {
       if (e.target === legalModal) legalModal.classList.remove('open');
     });
 
+    // Блок обработки запроса: загрузка и парсинг M3U-плейлиста
     function toggleFavorite(url, event) {
       event.stopPropagation();
       if (favorites.has(url)) favorites.delete(url);
@@ -874,6 +909,7 @@
       return parsed.length ? { valid: true, channels: parsed, groups } : { valid: false, reason: 'В плейлисте нет валидных каналов' };
     }
 
+    // Блок отрисовки списка каналов, фильтрации и сортировки
     function populateGroups(groups) {
       const prevVal = groupFilter.value;
       groupFilter.innerHTML = '';
@@ -950,6 +986,10 @@
         return matchesName && matchesGroup;
       });
 
+      if (sortAlphabetical) {
+        visibleChannels = [...visibleChannels].sort((a, b) => a.name.localeCompare(b.name, 'ru', { sensitivity: 'base' }));
+      }
+
       if (!visibleChannels.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-list';
@@ -960,6 +1000,7 @@
       visibleChannels.forEach(ch => channelList.appendChild(createChannelElement(ch)));
     }
 
+    // Блок воспроизведения потоков: очистка движков и выбор HLS / MPEG-TS / DASH / Native
     function destroyPlayers() {
       if (hls) {
         try { hls.destroy(); } catch {}
@@ -1290,6 +1331,7 @@
       }
     }
 
+    // Блок обработчиков кнопок, сортировки и горячих клавиш
     function stepChannel(delta) {
       if (!visibleChannels.length) return;
       if (!currentChannel) {
@@ -1300,6 +1342,14 @@
       const nextIdx = idx === -1 ? 0 : (idx + delta + visibleChannels.length) % visibleChannels.length;
       playChannel(visibleChannels[nextIdx]);
     }
+
+    sortBtn.addEventListener('click', () => {
+      sortAlphabetical = !sortAlphabetical;
+      sortBtn.classList.toggle('sort-active', sortAlphabetical);
+      sortBtn.setAttribute('aria-pressed', String(sortAlphabetical));
+      renderChannels();
+      showStatus(sortAlphabetical ? '⇅ Сортировка: по алфавиту' : '⇅ Сортировка: как в плейлисте');
+    });
 
     refreshBtn.addEventListener('click', () => loadPlaylist({ isManual: true }));
 
@@ -1382,6 +1432,7 @@
       }
     });
 
+    // Блок запуска: первичная загрузка плейлиста
     loadPlaylist();
   </script>
 </body>
