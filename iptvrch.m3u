@@ -2779,10 +2779,26 @@ https://bl.video.matchtv.ru/media/playlist/free_04fc20484b40a76bf33b537081ec7bf3
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-premier" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-17/d4/c6/d4c68a59dd2f846d9bbe48b69a4218c4.jpg?width=200",Матч! Премьер
 http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8
+#EXTINF:-1 group-title="Спорт" tvg-id="match-premier" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-17/d4/c6/d4c68a59dd2f846d9bbe48b69a4218c4.jpg?width=200",Матч! Премьер HD
+http://tv.ttk.mx:10000
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-nash-sport" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/24/75/24751760478a5a6b2272bcded955c251.jpg?width=200",Матч! Страна
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 https://bl.video.matchtv.ru/media/playlist/free_d10054e3245839377104585927f08479/17_72477605/1080/e59fd6ff6bcd963c255273eb25e5c38f/2208978000.m3u8
+
+#EXTINF:-1 group-title="Спорт" tvg-id="match-football1" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/60/82/6082749262968071c61e6498a21be743.jpg?width=200",Матч! Футбол 1
+http://tv.ttk.mx:9114
+
+#EXTINF:-1 group-title="Спорт" tvg-id="match-football2" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-31/f1/d5/f1d52f00c1085bf040eba407bcade21e.jpg?width=200",Матч! Футбол 2
+http://tv.ttk.mx:9111
+
+#EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч! Футбол 3
+http://185.57.68.33/110/index.m3u8
+#EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч! Футбол 3 HD
+http://tv.ttk.mx:9116
+
+#EXTINF:-1 group-title="Спорт" tvg-id="start" tvg-logo="https://iptvx.one/picons/start.png",Старт
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+https://bl.webcaster.pro/media/playlist/api_free_fd14ed34164a52d1090e4cb9db93683f/4_79276517/480p/d33bbf3e6ac7c41524eae5d1c3d9258d/4873167902.m3u8?live=15&ref=https://tvstart.ru/channels/tv-start/
 
 #EXTINF:-1 group-title="Спорт" tvg-id="start-basket" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/d3iuv3omifeeujk3fk60.png",Старт Баскет
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
@@ -2791,6 +2807,9 @@ https://bl.webcaster.pro/media/playlist/free_621d169e5c631c638136df3cb136c5c9/33
 #EXTINF:-1 group-title="Спорт" tvg-id="start-triumf" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dmgbmhk079s3jq2e0.png",Старт Триумф
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 https://bl.webcaster.pro/media/playlist/free_fe8dc1b768a84b8b0333db826471f17e_hd/33_85479982/1080p/8666c3e935faf6ef47ffd601e8e48868/4821408969.m3u8
+#EXTINF:-1 group-title="Спорт" tvg-id="start-triumf" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dmgbmhk079s3jq2e0.png",Старт Триумф HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+https://bl.webcaster.pro/media/playlist/free_672d700f2f9510be660253786e4406fe_hd/33_85479982/1080p/4eaec8986e2012fb936478856fbf3b4b/4818731006.m3u8
 
 #EXTINF:-1 group-title="Спорт" tvg-id="sportivny",ТВ Спорт
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
