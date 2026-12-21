@@ -2783,6 +2783,7 @@ http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8
 http://tv.ttk.mx:10000
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-nash-sport" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/24/75/24751760478a5a6b2272bcded955c251.jpg?width=200",Матч! Страна
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 https://bl.video.matchtv.ru/media/playlist/free_d10054e3245839377104585927f08479/17_72477605/1080/e59fd6ff6bcd963c255273eb25e5c38f/2208978000.m3u8
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-football1" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/60/82/6082749262968071c61e6498a21be743.jpg?width=200",Матч! Футбол 1
