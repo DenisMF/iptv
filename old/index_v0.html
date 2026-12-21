@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPTV Плейлист</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --accent: #3b82f6;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      background: var(--surface);
+      padding: 12px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 1.2rem; margin-right: auto; }
+    input, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid #475569;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 340px;
+      background: var(--surface);
+      border-right: 1px solid #334155;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.15s;
+    }
+    .channel-item:hover { background: var(--surface-hover); }
+    .channel-item.active { background: var(--accent); }
+    .channel-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      background: #0f172a;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .channel-info { overflow: hidden; }
+    .channel-name {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .channel-group {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .channel-item.active .channel-group { color: #e2e8f0; }
+    .player-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #000;
+      position: relative;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+    .status-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+    @media (max-width: 768px) {
+      .main { flex-direction: column; }
+      .player-area { height: 35vh; flex: none; }
+      .sidebar { width: 100%; flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📺 IPTV Плеер</h1>
+  <select id="groupFilter"><option value="">Все категории</option></select>
+  <input type="text" id="searchInput" placeholder="Поиск канала...">
+</header>
+
+<div class="main">
+  <div class="player-area">
+    <div class="status-bar" id="statusBar">Загрузка плейлиста...</div>
+    <video id="video" controls autoplay playsinline></video>
+  </div>
+  <div class="sidebar" id="channelList"></div>
+</div>
+
+<script>
+  const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
+  let channels = [];
+  let hls = null;
+
+  const video = document.getElementById('video');
+  const channelList = document.getElementById('channelList');
+  const groupFilter = document.getElementById('groupFilter');
+  const searchInput = document.getElementById('searchInput');
+  const statusBar = document.getElementById('statusBar');
+
+  // Загрузка и парсинг M3U с защитой от кэширования (?t=...)
+  async function loadPlaylist() {
+    try {
+      const response = await fetch(`${PLAYLIST_URL}?t=${Date.now()}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const text = await response.text();
+      parseM3U(text);
+    } catch (err) {
+      statusBar.textContent = 'Ошибка загрузки плейлиста: ' + err.message;
+    }
+  }
+
+  function parseM3U(data) {
+    const lines = data.split(/\r?\n/);
+    const parsed = [];
+    const groups = new Set();
+    let current = {};
+
+    for (let line of lines) {
+      line = line.trim();
+      if (!line) continue;
+
+      if (line.startsWith('#EXTINF:')) {
+        const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+        const groupMatch = line.match(/group-title="([^"]*)"/i);
+        const nameParts = line.split(',');
+        const name = nameParts[nameParts.length - 1].trim();
+
+        current = {
+          name: name || 'Без названия',
+          logo: logoMatch ? logoMatch[1] : '',
+          group: groupMatch && groupMatch[1] ? groupMatch[1] : 'Общие'
+        };
+        groups.add(current.group);
+      } else if (!line.startsWith('#')) {
+        current.url = line;
+        parsed.push(current);
+        current = {};
+      }
+    }
+
+    channels = parsed;
+    populateGroups(Array.from(groups).sort());
+    renderChannels();
+    statusBar.textContent = `Загружено каналов: ${channels.length}. Выберите канал.`;
+  }
+
+  function populateGroups(groups) {
+    groups.forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g;
+      opt.textContent = g;
+      groupFilter.appendChild(opt);
+    });
+  }
+
+  function renderChannels() {
+    const query = searchInput.value.toLowerCase();
+    const selectedGroup = groupFilter.value;
+    channelList.innerHTML = '';
+
+    const filtered = channels.filter(ch => {
+      const matchesName = ch.name.toLowerCase().includes(query);
+      const matchesGroup = !selectedGroup || ch.group === selectedGroup;
+      return matchesName && matchesGroup;
+    });
+
+    filtered.forEach(ch => {
+      const el = document.createElement('div');
+      el.className = 'channel-item';
+      el.innerHTML = `
+        ${ch.logo ? `<img class="channel-logo" src="${ch.logo}" onerror="this.style.display='none'">` : ''}
+        <div class="channel-info">
+          <div class="channel-name">${ch.name}</div>
+          <div class="channel-group">${ch.group}</div>
+        </div>
+      `;
+      el.onclick = () => playChannel(ch, el);
+      channelList.appendChild(el);
+    });
+  }
+
+  function playChannel(channel, element) {
+    document.querySelectorAll('.channel-item').forEach(i => i.classList.remove('active'));
+    element.classList.add('active');
+    statusBar.textContent = `▶ ${channel.name}`;
+
+    if (hls) {
+      hls.destroy();
+      hls = null;
+    }
+
+    if (Hls.isSupported() && channel.url.includes('.m3u8')) {
+      hls = new Hls();
+      hls.loadSource(channel.url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+      hls.on(Hls.Events.ERROR, (e, data) => {
+        if (data.fatal) statusBar.textContent = `Ошибка потока: ${channel.name}`;
+      });
+    } else {
+      video.src = channel.url;
+      video.play().catch(() => {
+        statusBar.textContent = `Нажмите Play или формат не поддерживается браузером`;
+      });
+    }
+  }
+
+  searchInput.addEventListener('input', renderChannels);
+  groupFilter.addEventListener('change', renderChannels);
+
+  loadPlaylist();
+</script>
+</body>
+</html>
