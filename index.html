@@ -1,37 +1,38 @@
 <!--
   ============================================================================
-  IPTV Плеер • DenisMF (сборка 20261221-1015)
+  IPTV Плеер • DenisMF
   ============================================================================
   Однофайловый веб-плеер на HTML/CSS/JS с подключением HLS.js, mpegts.js и
   Shaka Player. Не требует бэкенда; данные хранятся в localStorage.
 
   КЛЮЧИ LOCALSTORAGE:
-  - denismf_iptv_favorites_v1 - массив URL избранных каналов.
+  - denismf_iptv_favorites_v1 - массив URL/ключей избранных каналов.
   - denismf_iptv_playlist_source_v1 - объект { mode, customUrl } с выбранным
     пресетом или сохранённым адресом своего плейлиста.
   - denismf_iptv_settings_v1 - настройки воспроизведения и интерфейса.
-  - denismf_iptv_last_channel_v1 - URL последнего открытого канала.
+  - denismf_iptv_last_channel_v1 - ключ последнего открытого канала.
 
   ОСНОВНЫЕ БЛОКИ И ФУНКЦИИ:
   - Константы и настройки: BUILD_VERSION, PLAYLIST_PRESETS, DEFAULT_PRESET,
     PICON_TEMPLATE, ключи хранилища и таймауты автоскрытия/диагностики/запуска.
   - Хранилище и URL: readJson, writeJson, loadFavorites, loadPlaylistSource,
     cleanUrl, upgradeToHttps, isHttpsPage, isIpv4Literal, getStreamCandidates,
-    maskSecretParams, buildPiconUrl.
+    maskSecretParams, buildPiconUrl, getChannelKey, isFavoriteChannel.
   - Диагностика: logDiag - дедуплицированный и троттлинговый вывод логов в
     консоль с маскированием секретных параметров ссылки.
   - Состояние и DOM: переменные состояния, ссылки на элементы, настройки и
     счётчик playSessionId (защищает от гонок при быстром переключении).
-  - Статус и буфер обмена: showStatus, copyTextSafe (с fallback для HTTP и
-    мобильных браузеров), getSourceShortLabel, getSourceUrl,
-    getActivePlaylistUrl, shouldShowClearCustomButton.
-  - Меню плейлистов: syncPlaylistMenuUI, closePlaylistMenu, selectSourceAndLoad,
-    clearCustomPlaylist, applyCustomPlaylist (доп. списки скрыты по умолчанию,
-    раскрываются кнопкой рядом с полем своего плейлиста).
+  - Статус и буфер обмена: scheduleStatusTimer, showStatus, copyTextSafe (с
+    fallback для HTTP и мобильных браузеров), getSourceShortLabel,
+    getSourceUrl, getActivePlaylistUrl, shouldShowClearCustomButton.
+  - Меню плейлистов: syncPlaylistMenuUI, positionPlaylistMenu, closePlaylistMenu,
+    selectSourceAndLoad, clearCustomPlaylist, applyCustomPlaylist (доп. списки
+    скрыты по умолчанию, раскрываются кнопкой рядом с полем своего плейлиста;
+    на десктопе меню выравнивается под кнопкой выбора плейлиста).
   - Настройки плеера: applySettings, saveSettings (включая «Действия с каналом»,
-    по умолчанию выключенные, и адаптивное скрытие версии на узких экранах).
+    по умолчанию включённые, и адаптивное скрытие версии на узких экранах).
   - Модальные окна: «О плеере» (по тапу на DenisMF: описание, как юзать,
-    чего нет, авторство и версия yyyymmdd-hhmm) и «Правовая информация».
+    чего нет, авторство и версия сборки) и «Правовая информация».
   - Загрузка и парсинг M3U: toggleFavorite, findDuplicateUrls, loadPlaylist,
     parseM3U (с разбором имени по первой запятой и точечной подсветкой при
     обновлении).
@@ -51,9 +52,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- Запрещаем отправку Referer на внешние потоки и логотипы (снижает риск блокировок по хосту). -->
   <meta name="referrer" content="no-referrer">
   <title>IPTV Плеер • DenisMF</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%233b82f6' stroke-opacity='0.65' stroke-width='2'/%3E%3Cpath d='M25 20.5 45.5 32 25 43.5z' fill='%23f8fafc'/%3E%3Cpath d='M48 15a22 22 0 0 1 0 34' fill='none' stroke='%2360a5fa' stroke-width='3.5' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E">
+  <!-- Подключение движков воспроизведения: HLS (.m3u8), MPEG-TS (.ts) и DASH (.mpd). -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/shaka-player@4/dist/shaka-player.compiled.js"></script>
@@ -158,6 +161,7 @@
       gap: 6px;
       align-items: center;
       flex-wrap: wrap;
+      position: relative;
     }
     .header-filters {
       display: flex;
@@ -192,6 +196,7 @@
       border-color: var(--accent);
       color: #bfdbfe;
     }
+    /* Гасим залипшую подсветку при клике мышью, но сохраняем видимый фокус для клавиатуры. */
     button:focus:not(:focus-visible) {
       background: var(--surface-2);
       border-color: var(--border);
@@ -221,12 +226,15 @@
       font-weight: 700;
       flex-shrink: 0;
     }
+    /* Меню позиционируется через fixed + positionPlaylistMenu(), чтобы не уезжать над сайдбаром. */
     .playlist-menu {
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      width: 332px;
+      position: fixed;
+      top: 54px;
+      left: 12px;
+      width: 368px;
       max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid #475569;
       border-radius: 10px;
@@ -256,14 +264,20 @@
       align-items: flex-start;
       gap: 2px;
     }
-    .playlist-option small { color: var(--text-muted); font-size: .7rem; font-weight: 400; }
+    .playlist-option small {
+      color: var(--text-muted);
+      font-size: .69rem;
+      font-weight: 400;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-all;
+    }
     .playlist-option.active {
       background: rgba(59, 130, 246, 0.22);
       border-color: rgba(59, 130, 246, 0.5);
       color: #bfdbfe;
       font-weight: 600;
     }
-    .playlist-option.active small { color: #bfdbfe; }
+    .playlist-option.active small { color: #93c5fd; }
     .menu-heading {
       color: var(--text-muted);
       font-size: .75rem;
@@ -537,7 +551,7 @@
       }
       .header-filters select, .header-filters input, .header-filters .icon-btn { min-height: 34px; width: 100%; font-size: .76rem; padding: 4px 6px; }
       .header-filters .icon-btn { flex: initial; }
-      .playlist-menu { left: 0; right: 0; width: 100%; max-width: none; max-height: min(70vh, 520px); overflow-y: auto; }
+      .playlist-menu { left: 8px; right: 8px; width: auto; max-width: none; max-height: min(70vh, 520px); overflow-y: auto; }
       .playlist-option { min-height: 38px; }
       .main { flex-direction: column; }
       .player-area { width: 100%; height: 29vh; min-height: 165px; max-height: 235px; flex: none; }
@@ -559,11 +573,12 @@
   <header>
     <div class="brand">
       <h1>📺 IPTV Плеер</h1>
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261221-1015</span>
+      <!-- Версия заполняется из BUILD_VERSION при старте скрипта, чтобы не дублировать вручную. -->
+      <span class="build-ver" id="buildVersion" title="Версия сборки кода"></span>
       <button type="button" class="brand-badge" id="aboutBtn" title="О плеере, авторство и версия" aria-label="О плеере">DenisMF</button>
     </div>
 
-    <!-- Группа компактных пиктограмм: действия с текущим каналом (по умолчанию скрыта) и справка -->
+    <!-- Группа компактных пиктограмм: действия с текущим каналом и справка -->
     <div class="top-utility-actions" aria-label="Действия с каналом и справка">
       <span class="stream-actions-group" id="streamActionsGroup">
         <button id="externalPlayerBtn" class="icon-btn" disabled title="Открыть во внешнем плеере" aria-label="Открыть во внешнем плеере">
@@ -588,19 +603,12 @@
       </button>
       <button id="downloadBtn" class="icon-btn" title="Скачать плейлист (.m3u)" aria-label="Скачать плейлист">⬇</button>
       <button id="settingsBtn" class="icon-btn" title="Настройки плеера" aria-label="Настройки">⚙</button>
-    </div>
-
-    <div class="header-filters">
-      <select id="groupFilter"><option value="">Все категории</option></select>
-      <input type="text" id="searchInput" placeholder="Поиск... ( / )">
-      <button id="prevChannelBtn" class="icon-btn channel-nav-btn" title="Предыдущий канал" aria-label="Предыдущий канал">‹</button>
-      <button id="nextChannelBtn" class="icon-btn channel-nav-btn" title="Следующий канал" aria-label="Следующий канал">›</button>
-      <button id="sortBtn" class="icon-btn" title="Сортировка по алфавиту / как в плейлисте" aria-label="Сортировка каналов" aria-pressed="false">⇅</button>
 
       <!-- Выпадающее меню выбора плейлиста: основной список, свой URL и раскрытие сторонних источников -->
       <div class="playlist-menu" id="playlistMenu" role="menu">
         <div class="menu-heading">Плейлист</div>
-        <button type="button" class="playlist-option active" data-preset="denismf">📺 Основной плейлист <small>Эфирные и тематические каналы</small></button>
+        <!-- Реальные URL подставляются из PLAYLIST_PRESETS в syncPlaylistMenuUI(). -->
+        <button type="button" class="playlist-option active" data-preset="denismf">📺 Основной плейлист <small data-preset-url="denismf"></small></button>
         <div class="custom-section">
           <div class="custom-info" id="customPlaylistInfo">Свой плейлист: не задан</div>
           <div class="custom-url-box">
@@ -611,12 +619,20 @@
         </div>
         <div class="extra-playlists" id="extraPlaylists" aria-hidden="true">
           <div class="menu-heading">Дополнительные источники</div>
-          <button type="button" class="playlist-option" data-preset="avb2055">📡 AVB2055 IPTV <small>Сторонний список</small></button>
-          <button type="button" class="playlist-option" data-preset="dimonovich">📡 Dimonovich <small>Сторонний список</small></button>
-          <button type="button" class="playlist-option" data-preset="loganet">📡 LoganetTV <small>Сторонний список</small></button>
-          <button type="button" class="playlist-option" data-preset="ngrch">📡 Ngrch IPTV <small>Сторонний список</small></button>
+          <button type="button" class="playlist-option" data-preset="avb2055">📡 AVB2055 IPTV <small data-preset-url="avb2055"></small></button>
+          <button type="button" class="playlist-option" data-preset="dimonovich">📡 Dimonovich <small data-preset-url="dimonovich"></small></button>
+          <button type="button" class="playlist-option" data-preset="loganet">📡 LoganetTV <small data-preset-url="loganet"></small></button>
+          <button type="button" class="playlist-option" data-preset="ngrch">📡 Ngrch IPTV <small data-preset-url="ngrch"></small></button>
         </div>
       </div>
+    </div>
+
+    <div class="header-filters">
+      <select id="groupFilter"><option value="">Все категории</option></select>
+      <input type="text" id="searchInput" placeholder="Поиск... ( / )">
+      <button id="prevChannelBtn" class="icon-btn channel-nav-btn" title="Предыдущий канал" aria-label="Предыдущий канал">‹</button>
+      <button id="nextChannelBtn" class="icon-btn channel-nav-btn" title="Следующий канал" aria-label="Следующий канал">›</button>
+      <button id="sortBtn" class="icon-btn" title="Сортировка по алфавиту / как в плейлисте" aria-label="Сортировка каналов" aria-pressed="false">⇅</button>
     </div>
   </header>
 
@@ -639,7 +655,7 @@
       </div>
       <div class="about-meta">
         <span>Автор: <b>DenisMF</b></span>
-        <span>Версия: <code id="aboutBuildVersion">20261221-1015</code></span>
+        <span>Версия: <code id="aboutBuildVersion"></code></span>
         <span>Хранение настроек: <code>localStorage</code></span>
       </div>
       <p>Компактный онлайн-плеер в одном HTML-файле: открывается прямо в браузере или WebView без регистрации и работает на ПК, телефоне и ТВ.</p>
@@ -703,12 +719,12 @@
   </div>
 
   <script>
-    // Блок констант и настроек: версия сборки (yyyymmdd-hhmm), пресеты плейлистов, шаблоны логотипов и таймауты
-    const BUILD_VERSION = '20261221-1015';
+    // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
+    const BUILD_VERSION = '20261221-1400';
     const PLAYLIST_PRESETS = {
-      denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u' },
-      avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/iptvfilter/main/AVBtv.m3u' },
-      dimonovich: { shortLabel: 'Dimonovich', label: 'Dimonovich', url: 'https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/TV' },
+      denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
+      avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
+      dimonovich: { shortLabel: 'Dimonovich', label: 'Dimonovich', url: 'https://dimonovich.github.io/TV/TV' },
       loganet: { shortLabel: 'LoganetTV', label: 'LoganetTV', url: 'https://loganettv.github.io/playlists/all.m3u' },
       ngrch: { shortLabel: 'Ngrch IPTV', label: 'Ngrch IPTV', url: 'https://ngrch.github.io/iptv/ru.m3u' }
     };
@@ -723,7 +739,7 @@
     const DIAG_THROTTLE_MS = 2500;
     const NATIVE_TIMEOUT_MS = 6000;
 
-    // Блок работы с localStorage и нормализации URL: безопасное чтение/запись, избранное, источник и кандидаты потоков
+    // Блок работы с localStorage и нормализации URL: безопасное чтение/запись, ключи каналов и кандидаты потоков
     // Безопасно читает и парсит JSON из localStorage; при ошибке или отсутствии возвращает fallback.
     const readJson = (key, fallback) => {
       try {
@@ -783,6 +799,13 @@
       if (!chosen) return '';
       return isHttpsPage() ? upgradeToHttps(chosen) : chosen;
     };
+    // Единый ключ канала и проверка избранного (с поддержкой старых записей по url).
+    const getChannelKey = (ch) => (ch ? (ch.rawUrl || ch.url || '') : '');
+    const isFavoriteChannel = (ch) => {
+      if (!ch) return false;
+      const key = getChannelKey(ch);
+      return favorites.has(key) || (ch.url && favorites.has(ch.url));
+    };
 
     // Блок диагностики и логирования в консоль: дедупликация и троттлинг повторяющихся событий
     const diagSeenAt = new Map();
@@ -819,7 +842,7 @@
     if (typeof settings.rememberChannel !== 'boolean') settings.rememberChannel = true;
     if (typeof settings.autoPlay !== 'boolean') settings.autoPlay = true;
     if (typeof settings.showPipButton !== 'boolean') settings.showPipButton = false;
-    if (typeof settings.showStreamButtons !== 'boolean') settings.showStreamButtons = false;
+    if (typeof settings.showStreamButtons !== 'boolean') settings.showStreamButtons = true;
     if (typeof settings.compactList !== 'boolean') settings.compactList = false;
     if (typeof settings.showLogos !== 'boolean') settings.showLogos = true;
     let sortAlphabetical = false;
@@ -878,34 +901,44 @@
     const prevChannelBtn = $('prevChannelBtn');
     const nextChannelBtn = $('nextChannelBtn');
 
+    // Проставляем единую версию сборки в шапку и в окно «О плеере»; восстанавливаем свой URL.
     if (buildVersionEl) buildVersionEl.textContent = BUILD_VERSION;
     if (aboutBuildVersionEl) aboutBuildVersionEl.textContent = BUILD_VERSION;
     customPlaylistInput.value = playlistSource.customUrl;
 
     // Блок статусных уведомлений и буфера обмена: плашка поверх видео и безопасное копирование
+    // Возвращает короткое имя источника для кнопки в шапке и статусных сообщений.
     const getSourceShortLabel = (src) => (src.mode === 'custom' ? 'Свой плейлист' : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).shortLabel);
+    // Возвращает URL плейлиста для переданного объекта источника (пресет или свой адрес).
     const getSourceUrl = (src) => (src.mode === 'custom' ? src.customUrl : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).url);
+    // Возвращает URL текущего активного плейлиста (используется при скачивании).
     const getActivePlaylistUrl = () => getSourceUrl(activeSource);
+    // Показывает крестик очистки «✕» только когда активен свой адрес и поле ввода не редактируется.
     const shouldShowClearCustomButton = () => Boolean(
       activeSource.mode === 'custom' &&
       playlistSource.customUrl &&
       customPlaylistInput.value.trim() === playlistSource.customUrl
     );
 
-    // Показывает текст в статусной строке плеера и сбрасывает предыдущий таймер автоскрытия.
-    function showStatus(text, options = {}) {
-      const { holdBannerMs = 0 } = options;
+    // Перезапускает таймер статусной строки, гарантируя сброс предыдущего таймаута.
+    function scheduleStatusTimer(fn, delayMs) {
       if (statusTimer) {
         clearTimeout(statusTimer);
         statusTimer = null;
       }
+      statusTimer = setTimeout(() => {
+        statusTimer = null;
+        fn();
+      }, delayMs);
+    }
+
+    // Показывает текст в статусной строке плеера и планирует автоскрытие.
+    function showStatus(text, options = {}) {
+      const { holdBannerMs = 0 } = options;
       statusBar.textContent = text;
       statusBar.classList.remove('hidden');
       const duration = holdBannerMs > 0 ? holdBannerMs : STATUS_AUTOHIDE_MS;
-      statusTimer = setTimeout(() => {
-        statusTimer = null;
-        statusBar.classList.add('hidden');
-      }, duration);
+      scheduleStatusTimer(() => statusBar.classList.add('hidden'), duration);
     }
 
     // Копирует текст через Clipboard API, а при недоступности - через временный textarea и execCommand.
@@ -941,10 +974,41 @@
     }
 
     // Блок вызова плейлиста: выпадающее меню, пресеты, дополнительные списки и свой URL
-    // Синхронизирует активный пункт меню, подпись кнопки действия (OK / ✕) и раскрытие доп. списков.
+    // Выравнивает меню под кнопкой #playlistBtn и ограничивает высоту по краям экрана.
+    function positionPlaylistMenu() {
+      if (!playlistMenu.classList.contains('open')) return;
+      const pad = 8;
+      const btnRect = playlistBtn.getBoundingClientRect();
+      const top = Math.max(pad, Math.round(btnRect.bottom + 6));
+      if (window.innerWidth <= 768) {
+        playlistMenu.style.left = `${pad}px`;
+        playlistMenu.style.right = `${pad}px`;
+        playlistMenu.style.width = 'auto';
+        playlistMenu.style.top = `${top}px`;
+        playlistMenu.style.maxHeight = `${Math.max(180, window.innerHeight - top - pad)}px`;
+        return;
+      }
+      const desiredWidth = 368;
+      const width = Math.min(desiredWidth, window.innerWidth - pad * 2);
+      const left = Math.min(
+        Math.max(pad, Math.round(btnRect.left)),
+        Math.max(pad, window.innerWidth - width - pad)
+      );
+      playlistMenu.style.right = 'auto';
+      playlistMenu.style.width = `${width}px`;
+      playlistMenu.style.left = `${left}px`;
+      playlistMenu.style.top = `${top}px`;
+      playlistMenu.style.maxHeight = `${Math.max(180, window.innerHeight - top - pad)}px`;
+    }
+
+    // Синхронизирует активный пункт меню, исходные URL списков, кнопку (OK / ✕) и раскрытие доп. списков.
     function syncPlaylistMenuUI() {
       const isCustomActive = activeSource.mode === 'custom' && Boolean(playlistSource.customUrl);
       if (activePlaylistLabel) activePlaylistLabel.textContent = getSourceShortLabel(activeSource);
+      playlistMenu.querySelectorAll('[data-preset-url]').forEach(el => {
+        const preset = PLAYLIST_PRESETS[el.dataset.presetUrl];
+        if (preset) el.textContent = preset.url;
+      });
       playlistMenu.querySelectorAll('.playlist-option').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.preset === activeSource.mode);
       });
@@ -963,6 +1027,7 @@
       extraToggleBtn.title = extraOpen ? 'Скрыть дополнительные плейлисты' : 'Показать дополнительные плейлисты';
       extraToggleBtn.setAttribute('aria-label', extraToggleBtn.title);
       extraToggleBtn.setAttribute('aria-expanded', String(extraOpen));
+      positionPlaylistMenu();
     }
 
     // Закрывает выпадающее меню плейлистов и сбрасывает aria-expanded.
@@ -978,16 +1043,21 @@
       loadPlaylist({ isManual: true, targetSource: nextSource, resetCurrent: true, showPlaylistBanner: true });
     };
 
+    // Открытие/закрытие меню по кнопке и клик вне меню.
     playlistBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const willOpen = !playlistMenu.classList.contains('open');
       playlistMenu.classList.toggle('open', willOpen);
       playlistBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) positionPlaylistMenu();
     });
     playlistMenu.addEventListener('click', (e) => e.stopPropagation());
     document.addEventListener('click', () => {
       if (playlistMenu.classList.contains('open')) closePlaylistMenu();
     });
+    // Пересчитываем позицию меню при ресайзе и скролле (включая внутренний скролл контейнеров).
+    window.addEventListener('resize', positionPlaylistMenu);
+    window.addEventListener('scroll', positionPlaylistMenu, true);
     extraToggleBtn.addEventListener('click', () => {
       extraOpen = !extraOpen;
       syncPlaylistMenuUI();
@@ -1017,6 +1087,7 @@
       selectSourceAndLoad({ mode: 'custom', customUrl: entered });
     }
 
+    // Кнопка OK/✕ и Enter в поле своего плейлиста.
     customActionBtn.addEventListener('click', () => (shouldShowClearCustomButton() ? clearCustomPlaylist() : applyCustomPlaylist()));
     customPlaylistInput.addEventListener('input', syncPlaylistMenuUI);
     customPlaylistInput.addEventListener('keydown', (e) => {
@@ -1044,6 +1115,7 @@
     // Сохраняет текущие настройки в localStorage и сразу применяет их.
     function saveSettings() { writeJson(SETTINGS_KEY, settings); applySettings(); }
 
+    // Модальное окно настроек и обработчики переключателей.
     settingsBtn.addEventListener('click', () => settingsModal.classList.add('open'));
     closeSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
     settingsModal.addEventListener('click', e => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
@@ -1073,11 +1145,11 @@
     });
 
     // Блок обработки запроса: загрузка плейлиста по сети, парсинг M3U, дубликаты и избранное
-    // Переключает статус избранного для канала (ключ rawUrl || url на будущее), сохраняет в localStorage и обновляет список.
-    function toggleFavorite(url, event) {
+    // Переключает статус избранного для канала, сохраняет в localStorage и обновляет список.
+    function toggleFavorite(key, event) {
       event.stopPropagation();
-      if (favorites.has(url)) favorites.delete(url);
-      else favorites.add(url);
+      if (favorites.has(key)) favorites.delete(key);
+      else favorites.add(key);
       writeJson(FAVORITES_KEY, Array.from(favorites));
       populateGroups(allGroups);
       renderChannels();
@@ -1087,10 +1159,11 @@
     function findDuplicateUrls(list) {
       const map = new Map();
       list.forEach((ch, i) => {
-        if (!ch.rawUrl) return;
-        const arr = map.get(ch.rawUrl) || [];
-        arr.push({ index: i + 1, name: ch.name, group: ch.group, url: ch.rawUrl });
-        map.set(ch.rawUrl, arr);
+        const key = getChannelKey(ch);
+        if (!key) return;
+        const arr = map.get(key) || [];
+        arr.push({ index: i + 1, name: ch.name, group: ch.group, url: key });
+        map.set(key, arr);
       });
       return [...map.values()].filter(items => items.length > 1);
     }
@@ -1122,14 +1195,14 @@
         rawPlaylistText = text;
         channels = parsed.channels;
         allGroups = parsed.groups;
-        let rememberedUrl = '';
-        if (!resetCurrent && settings.rememberChannel && !prevCurrent) rememberedUrl = readJson(LAST_CHANNEL_KEY, '');
-        const matchByKey = (ch, target) => Boolean(target && ((ch.rawUrl || ch.url) === (target.rawUrl || target.url)));
+        let rememberedKey = '';
+        if (!resetCurrent && settings.rememberChannel && !prevCurrent) rememberedKey = readJson(LAST_CHANNEL_KEY, '');
+        const prevKey = getChannelKey(prevCurrent);
         currentChannel = resetCurrent
           ? null
           : (prevCurrent
-              ? channels.find(c => matchByKey(c, prevCurrent)) || null
-              : (rememberedUrl ? channels.find(c => (c.rawUrl || c.url) === rememberedUrl) || null : null));
+              ? channels.find(c => getChannelKey(c) === prevKey) || null
+              : (rememberedKey ? channels.find(c => getChannelKey(c) === rememberedKey) || null : null));
         populateGroups(allGroups);
         renderChannels();
 
@@ -1144,9 +1217,10 @@
           showStatus(playlistMsg, { holdBannerMs: showPlaylistBanner ? PLAYLIST_BANNER_MS : 0 });
           playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: showPlaylistBanner });
         } else if (currentChannel && settings.autoPlay) {
-          // Ищем карточку в visibleChannels по URL, чтобы при фильтре/поиске не зацепить чужой канал с тем же именем.
+          // Ищем карточку в visibleChannels по ключу, чтобы при фильтре/поиске не зацепить чужой канал с тем же именем.
           const items = [...channelList.querySelectorAll('.channel-item')];
-          const visIdx = visibleChannels.findIndex(c => matchByKey(c, currentChannel));
+          const currentKey = getChannelKey(currentChannel);
+          const visIdx = visibleChannels.findIndex(c => getChannelKey(c) === currentKey);
           const el = visIdx >= 0 ? items[visIdx] : null;
           showStatus(playlistMsg);
           playChannel(currentChannel, el, { allowAutoplayMuteFallback: true });
@@ -1241,11 +1315,11 @@
 
     // Создаёт DOM-карточку канала с ленивым логотипом, названием, группой, кнопкой ★ и кликом запуска.
     function createChannelElement(ch) {
-      const favKey = ch.rawUrl || ch.url;
-      const isFav = favorites.has(favKey) || favorites.has(ch.url);
+      const favKey = getChannelKey(ch);
+      const isFav = isFavoriteChannel(ch);
       const el = document.createElement('div');
       el.className = `channel-item${settings.compactList ? ' compact' : ''}`;
-      if (currentChannel && (currentChannel.rawUrl || currentChannel.url) === favKey) el.classList.add('active');
+      if (currentChannel && getChannelKey(currentChannel) === favKey) el.classList.add('active');
 
       if (ch.logo) {
         const logoImg = document.createElement('img');
@@ -1289,9 +1363,8 @@
       channelList.innerHTML = '';
 
       visibleChannels = channels.filter(ch => {
-        const favKey = ch.rawUrl || ch.url;
         const matchesName = !query || ch.name.toLowerCase().includes(query);
-        const matchesGroup = !selectedGroup || (selectedGroup === '__FAV__' ? (favorites.has(favKey) || favorites.has(ch.url)) : ch.group === selectedGroup);
+        const matchesGroup = !selectedGroup || (selectedGroup === '__FAV__' ? isFavoriteChannel(ch) : ch.group === selectedGroup);
         return matchesName && matchesGroup;
       });
 
@@ -1307,7 +1380,6 @@
         return;
       }
       visibleChannels.forEach(ch => channelList.appendChild(createChannelElement(ch)));
-      if (!settings.showLogos) document.body.classList.add('hide-channel-logos');
     }
 
     // Блок воспроизведения потоков: остановка движков, определение формата и запуск HLS / MPEG-TS / DASH / Native
@@ -1355,7 +1427,7 @@
       const isActive = () => sessionId === playSessionId;
 
       currentChannel = channel;
-      if (settings.rememberChannel) writeJson(LAST_CHANNEL_KEY, channel.rawUrl || channel.url);
+      if (settings.rememberChannel) writeJson(LAST_CHANNEL_KEY, getChannelKey(channel));
       externalPlayerBtn.disabled = false;
       copyBtn.disabled = false;
       openDirectBtn.disabled = false;
@@ -1366,8 +1438,8 @@
         element.classList.add('active');
       } else {
         const items = [...channelList.querySelectorAll('.channel-item')];
-        const key = channel.rawUrl || channel.url;
-        const idx = visibleChannels.findIndex(c => (c.rawUrl || c.url) === key);
+        const key = getChannelKey(channel);
+        const idx = visibleChannels.findIndex(c => getChannelKey(c) === key);
         if (idx >= 0 && items[idx]) {
           items[idx].classList.add('active');
           items[idx].scrollIntoView({ block: 'nearest' });
@@ -1387,9 +1459,7 @@
       const setChannelEngineStatus = (text) => {
         if (!isActive()) return;
         if (preserveStatus && statusTimer) {
-          clearTimeout(statusTimer);
-          statusTimer = setTimeout(() => {
-            statusTimer = null;
+          scheduleStatusTimer(() => {
             if (isActive()) showStatus(text);
           }, PLAYLIST_BANNER_MS);
           return;
@@ -1666,8 +1736,8 @@
         playChannel(visibleChannels[0]);
         return;
       }
-      const key = currentChannel.rawUrl || currentChannel.url;
-      const idx = visibleChannels.findIndex(c => (c.rawUrl || c.url) === key);
+      const key = getChannelKey(currentChannel);
+      const idx = visibleChannels.findIndex(c => getChannelKey(c) === key);
       const nextIdx = idx === -1 ? 0 : (idx + delta + visibleChannels.length) % visibleChannels.length;
       playChannel(visibleChannels[nextIdx]);
     }
@@ -1786,7 +1856,7 @@
       } else if (e.key.toLowerCase() === 'f') {
         e.preventDefault();
         if (!document.fullscreenElement) playerArea.requestFullscreen?.().catch(() => {});
-        else document.exitFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.catch(() => {});
       } else if (e.key.toLowerCase() === 'm') {
         e.preventDefault();
         video.muted = !video.muted;
