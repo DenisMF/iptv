@@ -33,12 +33,14 @@
   - Модальные окна: «О плеере» (по тапу на DenisMF: описание, как юзать,
     чего нет, авторство и версия yyyymmdd-hhmm) и «Правовая информация».
   - Загрузка и парсинг M3U: toggleFavorite, findDuplicateUrls, loadPlaylist,
-    parseM3U.
+    parseM3U (с разбором имени по первой запятой и точечной подсветкой при
+    обновлении).
   - Список каналов: populateGroups, createChannelElement, renderChannels
     (фильтрация по группе и поиску + сортировка по алфавиту / как в плейлисте).
   - Воспроизведение: destroyPlayers, detectStreamInfo, playChannel (выбор
     HLS.js, mpegts.js, Shaka Player или Native <video>, fallback-цепочки,
-    автозапуск в mute при блокировке звука и подсказки при ошибках).
+    автозапуск в mute при блокировке звука, защита preserveStatus от «тика»
+    таймера и подсказки при ошибках).
   - Управление и горячие клавиши: stepChannel, PiP, клики по кнопкам (sortBtn,
     refreshBtn, downloadBtn, externalPlayerBtn, openDirectBtn, copyBtn), ввод
     поиска/группы и обработчик keydown (Esc, /, стрелки вверх/вниз, F, M).
@@ -1071,7 +1073,7 @@
     });
 
     // Блок обработки запроса: загрузка плейлиста по сети, парсинг M3U, дубликаты и избранное
-    // Переключает статус избранного для канала, сохраняет Set в localStorage и перерисовывает список.
+    // Переключает статус избранного для канала (ключ rawUrl || url на будущее), сохраняет в localStorage и обновляет список.
     function toggleFavorite(url, event) {
       event.stopPropagation();
       if (favorites.has(url)) favorites.delete(url);
@@ -1122,11 +1124,12 @@
         allGroups = parsed.groups;
         let rememberedUrl = '';
         if (!resetCurrent && settings.rememberChannel && !prevCurrent) rememberedUrl = readJson(LAST_CHANNEL_KEY, '');
+        const matchByKey = (ch, target) => Boolean(target && ((ch.rawUrl || ch.url) === (target.rawUrl || target.url)));
         currentChannel = resetCurrent
           ? null
           : (prevCurrent
-              ? channels.find(c => c.url === prevCurrent.url) || null
-              : (rememberedUrl ? channels.find(c => c.url === rememberedUrl) || null : null));
+              ? channels.find(c => matchByKey(c, prevCurrent)) || null
+              : (rememberedUrl ? channels.find(c => (c.rawUrl || c.url) === rememberedUrl) || null : null));
         populateGroups(allGroups);
         renderChannels();
 
@@ -1141,7 +1144,10 @@
           showStatus(playlistMsg, { holdBannerMs: showPlaylistBanner ? PLAYLIST_BANNER_MS : 0 });
           playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: showPlaylistBanner });
         } else if (currentChannel && settings.autoPlay) {
-          const el = [...channelList.querySelectorAll('.channel-item')].find(item => item.querySelector('.channel-name')?.textContent === currentChannel.name);
+          // Ищем карточку в visibleChannels по URL, чтобы при фильтре/поиске не зацепить чужой канал с тем же именем.
+          const items = [...channelList.querySelectorAll('.channel-item')];
+          const visIdx = visibleChannels.findIndex(c => matchByKey(c, currentChannel));
+          const el = visIdx >= 0 ? items[visIdx] : null;
           showStatus(playlistMsg);
           playChannel(currentChannel, el, { allowAutoplayMuteFallback: true });
         } else {
@@ -1178,12 +1184,14 @@
           const idMatch = line.match(/tvg-id="([^"]*)"/i);
           const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
           const groupMatch = line.match(/group-title="([^"]*)"/i);
-          const nameParts = line.split(',');
+          // Режем по первой запятой, чтобы не терять запятые внутри самого названия канала.
+          const commaIdx = line.indexOf(',');
+          const rawName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : '';
           const tvgId = idMatch ? idMatch[1].trim() : '';
           const explicitLogo = logoMatch ? logoMatch[1].trim() : '';
           const group = groupMatch && groupMatch[1] ? groupMatch[1].trim() : 'Общие';
           current = {
-            name: nameParts[nameParts.length - 1].trim() || 'Без названия',
+            name: rawName || 'Без названия',
             tvgId,
             logo: buildPiconUrl(tvgId, explicitLogo),
             group
@@ -1233,10 +1241,11 @@
 
     // Создаёт DOM-карточку канала с ленивым логотипом, названием, группой, кнопкой ★ и кликом запуска.
     function createChannelElement(ch) {
-      const isFav = favorites.has(ch.url);
+      const favKey = ch.rawUrl || ch.url;
+      const isFav = favorites.has(favKey) || favorites.has(ch.url);
       const el = document.createElement('div');
       el.className = `channel-item${settings.compactList ? ' compact' : ''}`;
-      if (currentChannel && currentChannel.url === ch.url) el.classList.add('active');
+      if (currentChannel && (currentChannel.rawUrl || currentChannel.url) === favKey) el.classList.add('active');
 
       if (ch.logo) {
         const logoImg = document.createElement('img');
@@ -1265,7 +1274,7 @@
       favBtn.title = isFav ? 'Убрать из избранного' : 'В избранное';
       favBtn.setAttribute('aria-label', 'Избранное');
       favBtn.textContent = isFav ? '★' : '☆';
-      favBtn.addEventListener('click', (e) => toggleFavorite(ch.url, e));
+      favBtn.addEventListener('click', (e) => toggleFavorite(favKey, e));
 
       el.appendChild(infoEl);
       el.appendChild(favBtn);
@@ -1280,8 +1289,9 @@
       channelList.innerHTML = '';
 
       visibleChannels = channels.filter(ch => {
+        const favKey = ch.rawUrl || ch.url;
         const matchesName = !query || ch.name.toLowerCase().includes(query);
-        const matchesGroup = !selectedGroup || (selectedGroup === '__FAV__' ? favorites.has(ch.url) : ch.group === selectedGroup);
+        const matchesGroup = !selectedGroup || (selectedGroup === '__FAV__' ? (favorites.has(favKey) || favorites.has(ch.url)) : ch.group === selectedGroup);
         return matchesName && matchesGroup;
       });
 
@@ -1345,7 +1355,7 @@
       const isActive = () => sessionId === playSessionId;
 
       currentChannel = channel;
-      if (settings.rememberChannel) writeJson(LAST_CHANNEL_KEY, channel.url);
+      if (settings.rememberChannel) writeJson(LAST_CHANNEL_KEY, channel.rawUrl || channel.url);
       externalPlayerBtn.disabled = false;
       copyBtn.disabled = false;
       openDirectBtn.disabled = false;
@@ -1356,7 +1366,8 @@
         element.classList.add('active');
       } else {
         const items = [...channelList.querySelectorAll('.channel-item')];
-        const idx = visibleChannels.findIndex(c => c.url === channel.url);
+        const key = channel.rawUrl || channel.url;
+        const idx = visibleChannels.findIndex(c => (c.rawUrl || c.url) === key);
         if (idx >= 0 && items[idx]) {
           items[idx].classList.add('active');
           items[idx].scrollIntoView({ block: 'nearest' });
@@ -1372,10 +1383,11 @@
       video.muted = false;
       if (!preserveStatus) showStatus(`▶ ${channel.name} • запуск...`);
 
-      // Обновляет статус движка с учётом возможного удержания баннера плейлиста.
+      // Обновляет статус движка с учётом удержания баннера плейлиста и гасит старый таймер во избежание «тика».
       const setChannelEngineStatus = (text) => {
         if (!isActive()) return;
         if (preserveStatus && statusTimer) {
+          clearTimeout(statusTimer);
           statusTimer = setTimeout(() => {
             statusTimer = null;
             if (isActive()) showStatus(text);
@@ -1654,7 +1666,8 @@
         playChannel(visibleChannels[0]);
         return;
       }
-      const idx = visibleChannels.findIndex(c => c.url === currentChannel.url);
+      const key = currentChannel.rawUrl || currentChannel.url;
+      const idx = visibleChannels.findIndex(c => (c.rawUrl || c.url) === key);
       const nextIdx = idx === -1 ? 0 : (idx + delta + visibleChannels.length) % visibleChannels.length;
       playChannel(visibleChannels[nextIdx]);
     }
