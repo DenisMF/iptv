@@ -14,10 +14,12 @@
 
   ОСНОВНЫЕ БЛОКИ И ФУНКЦИИ:
   - Константы и настройки: BUILD_VERSION, PLAYLIST_PRESETS, DEFAULT_PRESET,
-    PICON_TEMPLATE, ключи хранилища и таймауты автоскрытия/диагностики/запуска.
+    PICON_TEMPLATE, CATCHUP_ARCHIVE_GROUP, ключи хранилища и таймауты
+    автоскрытия/диагностики/запуска.
   - Хранилище и URL: readJson, writeJson, loadFavorites, loadPlaylistSource,
     cleanUrl, upgradeToHttps, isHttpsPage, isIpv4Literal, getStreamCandidates,
-    maskSecretParams, buildPiconUrl, getChannelKey, isFavoriteChannel.
+    maskSecretParams, buildPiconUrl, getChannelKey, isFavoriteChannel,
+    buildCatchupUrl.
   - Диагностика: logDiag - дедуплицированный и троттлинговый вывод логов в
     консоль с маскированием секретных параметров ссылки.
   - Состояние и DOM: переменные состояния, ссылки на элементы, настройки и
@@ -34,10 +36,14 @@
   - Модальные окна: «О плеере» (по тапу на DenisMF: описание, как юзать,
     чего нет, авторство и версия сборки) и «Правовая информация».
   - Загрузка и парсинг M3U: toggleFavorite, findDuplicateUrls, loadPlaylist,
-    parseM3U (с разбором имени по первой запятой и точечной подсветкой при
-    обновлении).
-  - Список каналов: populateGroups, createChannelElement, renderChannels
-    (фильтрация по группе и поиску + сортировка по алфавиту / как в плейлисте).
+    extractAttr, parseM3U (с разбором имени по первой запятой, catchup* и
+    #EXTVLCOPT).
+  - Архив и таймлайн: hasCatchup, formatCatchupOffset, syncCatchupBar,
+    seekCatchupOffset, buildCatchupUrl (сборка архивного URL, шаги до -3д,
+    скрытие кнопок сверх catchup-days и возврат в эфир).
+  - Список каналов: populateGroups (включая виртуальную категорию архивов
+    в конце списка), createChannelElement, renderChannels (фильтрация по
+    группе/архивам и поиску + сортировка по алфавиту / как в плейлисте).
   - Воспроизведение: destroyPlayers, detectStreamInfo, playChannel (выбор
     HLS.js, mpegts.js, Shaka Player или Native <video>, fallback-цепочки,
     автозапуск в mute при блокировке звука, защита preserveStatus от «тика»
@@ -396,6 +402,17 @@
       text-overflow: ellipsis;
       margin-top: 2px;
     }
+    .catchup-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      vertical-align: middle;
+    }
     .fav-btn {
       background: transparent;
       border: none;
@@ -415,11 +432,57 @@
       min-width: 0;
       min-height: 0;
     }
+    .video-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      background: #000;
+    }
     video {
       width: 100%;
       height: 100%;
       object-fit: contain;
       background: #000;
+    }
+    /* Панель таймлайна архива (catchup) под видео: видна только у каналов с поддержкой архива. */
+    .catchup-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 7px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .catchup-bar.open { display: flex; }
+    .catchup-bar button {
+      min-height: 28px;
+      padding: 3px 7px;
+      font-size: 0.74rem;
+    }
+    .catchup-bar button.is-hidden { display: none; }
+    .catchup-bar button.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold);
+      color: #fde68a;
+    }
+    .catchup-slider {
+      flex: 1;
+      min-width: 120px;
+      min-height: 24px;
+      padding: 0;
+      accent-color: var(--gold);
+      background: transparent;
+      border: none;
+    }
+    .catchup-label {
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.73rem;
+      white-space: nowrap;
     }
     .status-bar {
       position: absolute;
@@ -554,7 +617,8 @@
       .playlist-menu { left: 8px; right: 8px; width: auto; max-width: none; max-height: min(70vh, 520px); overflow-y: auto; }
       .playlist-option { min-height: 38px; }
       .main { flex-direction: column; }
-      .player-area { width: 100%; height: 29vh; min-height: 165px; max-height: 235px; flex: none; }
+      .player-area { width: 100%; height: auto; min-height: 205px; max-height: 40vh; flex: none; }
+      .video-stage { min-height: 155px; }
       .status-bar { font-size: 0.75rem; padding: 4px 8px; top: 6px; left: 6px; right: 6px; }
       .sidebar { width: 100%; flex: 1; min-height: 0; border-right: none; }
       .channel-item { padding: 7px 10px; }
@@ -636,12 +700,25 @@
     </div>
   </header>
 
-  <!-- Блок разметки: видеоплеер, строка статуса, опциональная кнопка PiP и боковой список каналов -->
+  <!-- Блок разметки: видеоплеер, строка статуса, таймлайн архива, кнопка PiP и список каналов -->
   <div class="main">
     <div class="player-area" id="playerArea">
-      <div class="status-bar" id="statusBar">Загрузка плейлиста...</div>
-      <button type="button" id="pipBtn" class="pip-btn" title="Картинка в картинке" aria-label="Картинка в картинке">▣ PiP</button>
-      <video id="video" controls autoplay playsinline></video>
+      <div class="video-stage">
+        <div class="status-bar" id="statusBar">Загрузка плейлиста...</div>
+        <button type="button" id="pipBtn" class="pip-btn" title="Картинка в картинке" aria-label="Картинка в картинке">▣ PiP</button>
+        <video id="video" controls autoplay playsinline></video>
+      </div>
+      <div class="catchup-bar" id="catchupBar" aria-label="Таймлайн архива">
+        <button type="button" id="catchupLiveBtn" class="active" title="Вернуться в прямой эфир">Эфир</button>
+        <button type="button" data-catchup-step="-900">-15м</button>
+        <button type="button" data-catchup-step="-3600">-1ч</button>
+        <button type="button" data-catchup-step="-10800">-3ч</button>
+        <button type="button" data-catchup-step="-86400">-1д</button>
+        <button type="button" data-catchup-step="-172800">-2д</button>
+        <button type="button" data-catchup-step="-259200">-3д</button>
+        <input type="range" id="catchupSlider" class="catchup-slider" min="0" max="259200" step="60" value="0" aria-label="Глубина архива в секундах">
+        <span class="catchup-label" id="catchupLabel">LIVE</span>
+      </div>
     </div>
     <div class="sidebar" id="channelList"></div>
   </div>
@@ -663,6 +740,7 @@
         <li><b>Категории и поиск:</b> фильтр по группам, быстрый поиск и сортировка списка.</li>
         <li><b>Избранное и память:</b> закрепляйте нужные эфиры звёздочкой <code>★</code> - выбор и последний канал сохраняются в браузере.</li>
         <li><b>Свои списки и обновление:</b> обновляйте текущий плейлист одной кнопкой, подключайте свой <code>.m3u</code> по ссылке или раскрывайте доп. источники.</li>
+        <li><b>Архив (catchup):</b> при наличии тегов в M3U под плеером появляется таймлайн с быстрым сдвигом (до -3д) и возвратом в эфир; все такие каналы собраны в категории <code>⏪ Архивы</code> в конце списка.</li>
         <li><b>Умный запуск:</b> сам подбирает движок (HLS.js, Shaka Player, mpegts.js или нативный <code>&lt;video&gt;</code>) и пробует обойти часть проблем с HTTP/HTTPS.</li>
       </ul>
       <div class="about-section-title">Как пользоваться</div>
@@ -674,7 +752,7 @@
       <div class="about-section-title">Чего нет</div>
       <ul>
         <li>Своих серверов с видео, аккаунтов и синхронизации между устройствами.</li>
-        <li>Встроенного EPG (телегида) и архива эфиров.</li>
+        <li>Встроенного EPG (телегида) и гарантии работы архивов в WebView при закрытых токенах/CORS/HTTP.</li>
         <li>Гарантии работы всех ссылок: часть потоков режет браузер (Mixed Content) или отключает сам источник.</li>
       </ul>
     </div>
@@ -720,7 +798,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261221-1400';
+    const BUILD_VERSION = '20261221-2055';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -730,6 +808,7 @@
     };
     const DEFAULT_PRESET = 'denismf';
     const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
+    const CATCHUP_ARCHIVE_GROUP = '__CATCHUP__';
     const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
     const PLAYLIST_STATE_KEY = 'denismf_iptv_playlist_source_v1';
     const SETTINGS_KEY = 'denismf_iptv_settings_v1';
@@ -739,7 +818,7 @@
     const DIAG_THROTTLE_MS = 2500;
     const NATIVE_TIMEOUT_MS = 6000;
 
-    // Блок работы с localStorage и нормализации URL: безопасное чтение/запись, ключи каналов и кандидаты потоков
+    // Блок работы с localStorage и нормализации URL: безопасное чтение/запись, ключи каналов и catchup
     // Безопасно читает и парсит JSON из localStorage; при ошибке или отсутствии возвращает fallback.
     const readJson = (key, fallback) => {
       try {
@@ -786,7 +865,6 @@
       const httpsUrl = upgradeToHttps(original);
       if (httpsUrl === original) return [original];
       if (isHttpsPage()) {
-        // На HTTPS сначала пробуем апгрейд до HTTPS, а для прямых IPv4 оставляем оригинал первым.
         return isIpv4Literal(original) ? [original, httpsUrl] : [httpsUrl, original];
       }
       return [original, httpsUrl];
@@ -807,9 +885,46 @@
       return favorites.has(key) || (ch.url && favorites.has(ch.url));
     };
 
+    // Собирает URL архива (catchup) по глубине offsetSec (0 = прямой эфир).
+    function buildCatchupUrl(channel, offsetSec) {
+      const baseUrl = cleanUrl(channel?.url);
+      if (!baseUrl || !offsetSec || offsetSec <= 0) return baseUrl;
+      const mode = (channel.catchup || 'append').toLowerCase();
+      const source = cleanUrl(channel.catchupSource);
+      const nowSec = Math.floor(Date.now() / 1000);
+      const startSec = nowSec - offsetSec;
+      const endSec = nowSec;
+      const isoStart = new Date(startSec * 1000).toISOString();
+      const isoEnd = new Date(endSec * 1000).toISOString();
+
+      const applyTokens = (tpl) => tpl
+        .replace(/\$\{offset\}|\{offset\}/gi, String(offsetSec))
+        .replace(/\$\{timestamp\}|\$\{utc\}|\{utc\}/gi, String(startSec))
+        .replace(/\$\{start\}|\{start\}/gi, String(startSec))
+        .replace(/\$\{end\}|\{end\}/gi, String(endSec))
+        .replace(/\$\{lutc\}|\{lutc\}/gi, String(startSec))
+        .replace(/\$\{iso_start\}|\{iso_start\}/gi, encodeURIComponent(isoStart))
+        .replace(/\$\{iso_end\}|\{iso_end\}/gi, encodeURIComponent(isoEnd));
+
+      if (source) {
+        const expanded = applyTokens(source);
+        if (/^https?:\/\//i.test(expanded)) return expanded;
+        if (mode === 'append' || expanded.startsWith('?') || expanded.startsWith('&')) {
+          const sep = baseUrl.includes('?') ? (expanded.startsWith('?') ? '&' : '') : (expanded.startsWith('&') ? '?' : '');
+          const normalized = expanded.startsWith('?') && baseUrl.includes('?') ? '&' + expanded.slice(1) : expanded;
+          return `${baseUrl}${sep}${normalized}`;
+        }
+        return `${baseUrl.replace(/\/+$/, '')}/${expanded.replace(/^\/+/, '')}`;
+      }
+
+      const sep = baseUrl.includes('?') ? '&' : '?';
+      if (mode === 'shift') return `${baseUrl}${sep}shift=${offsetSec}`;
+      if (mode === 'flussonic') return `${baseUrl.replace(/\/index\.m3u8.*$/i, '')}/archive-${startSec}-${offsetSec}.m3u8`;
+      return `${baseUrl}${sep}utc=${startSec}&lutc=${nowSec}`;
+    }
+
     // Блок диагностики и логирования в консоль: дедупликация и троттлинг повторяющихся событий
     const diagSeenAt = new Map();
-    // Выводит диагностику по каналу/движку не чаще раза в DIAG_THROTTLE_MS и чистит старые записи карты.
     const logDiag = (name, payload) => {
       const now = Date.now();
       for (const [k, ts] of diagSeenAt.entries()) {
@@ -825,7 +940,7 @@
       console.log(`[IPTV][Diag][${name}]`, safePayload);
     };
 
-    // Блок состояния приложения и ссылок на DOM-элементы: плейлист, настройки, сортировка, избранное и движки плеера
+    // Блок состояния приложения и ссылок на DOM-элементы
     let playlistSource = loadPlaylistSource();
     let activeSource = { ...playlistSource };
     let extraOpen = false;
@@ -838,7 +953,6 @@
       showLogos: true
     };
     let settings = { ...defaultSettings, ...readJson(SETTINGS_KEY, {}) };
-    // Нормализация булевых флагов настроек на случай повреждённого localStorage.
     if (typeof settings.rememberChannel !== 'boolean') settings.rememberChannel = true;
     if (typeof settings.autoPlay !== 'boolean') settings.autoPlay = true;
     if (typeof settings.showPipButton !== 'boolean') settings.showPipButton = false;
@@ -855,10 +969,10 @@
     let tsPlayer = null;
     let shakaPlayer = null;
     let currentChannel = null;
+    let currentCatchupOffsetSec = 0;
     let statusTimer = null;
     let playSessionId = 0;
 
-    // Короткий помощник получения DOM-элементов по id и привязка всех контролов интерфейса.
     const $ = (id) => document.getElementById(id);
     const buildVersionEl = $('buildVersion');
     const aboutBuildVersionEl = $('aboutBuildVersion');
@@ -867,6 +981,10 @@
     const closeAboutBtn = $('closeAboutBtn');
     const video = $('video');
     const playerArea = $('playerArea');
+    const catchupBar = $('catchupBar');
+    const catchupLiveBtn = $('catchupLiveBtn');
+    const catchupSlider = $('catchupSlider');
+    const catchupLabel = $('catchupLabel');
     const channelList = $('channelList');
     const groupFilter = $('groupFilter');
     const searchInput = $('searchInput');
@@ -906,21 +1024,16 @@
     if (aboutBuildVersionEl) aboutBuildVersionEl.textContent = BUILD_VERSION;
     customPlaylistInput.value = playlistSource.customUrl;
 
-    // Блок статусных уведомлений и буфера обмена: плашка поверх видео и безопасное копирование
-    // Возвращает короткое имя источника для кнопки в шапке и статусных сообщений.
+    // Блок статусных уведомлений и буфера обмена
     const getSourceShortLabel = (src) => (src.mode === 'custom' ? 'Свой плейлист' : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).shortLabel);
-    // Возвращает URL плейлиста для переданного объекта источника (пресет или свой адрес).
     const getSourceUrl = (src) => (src.mode === 'custom' ? src.customUrl : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).url);
-    // Возвращает URL текущего активного плейлиста (используется при скачивании).
     const getActivePlaylistUrl = () => getSourceUrl(activeSource);
-    // Показывает крестик очистки «✕» только когда активен свой адрес и поле ввода не редактируется.
     const shouldShowClearCustomButton = () => Boolean(
       activeSource.mode === 'custom' &&
       playlistSource.customUrl &&
       customPlaylistInput.value.trim() === playlistSource.customUrl
     );
 
-    // Перезапускает таймер статусной строки, гарантируя сброс предыдущего таймаута.
     function scheduleStatusTimer(fn, delayMs) {
       if (statusTimer) {
         clearTimeout(statusTimer);
@@ -932,7 +1045,6 @@
       }, delayMs);
     }
 
-    // Показывает текст в статусной строке плеера и планирует автоскрытие.
     function showStatus(text, options = {}) {
       const { holdBannerMs = 0 } = options;
       statusBar.textContent = text;
@@ -941,7 +1053,6 @@
       scheduleStatusTimer(() => statusBar.classList.add('hidden'), duration);
     }
 
-    // Копирует текст через Clipboard API, а при недоступности - через временный textarea и execCommand.
     async function copyTextSafe(text, okMsg) {
       if (!text) {
         showStatus('Нет ссылки для копирования');
@@ -973,8 +1084,48 @@
       showStatus('Не удалось скопировать ссылку');
     }
 
+    // Блок таймлайна архива (catchup)
+    const hasCatchup = (ch) => Boolean(ch && (ch.catchup || ch.catchupSource));
+    // Форматирует смещение архива в читаемый вид (-15м, -1ч, -2д и локальное время).
+    function formatCatchupOffset(offsetSec) {
+      if (!offsetSec || offsetSec <= 0) return 'LIVE';
+      const timeStr = new Date(Date.now() - offsetSec * 1000).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      const days = Math.floor(offsetSec / 86400);
+      const remHours = Math.floor((offsetSec % 86400) / 3600);
+      if (days >= 1) return `-${days}д${remHours ? ` ${remHours}ч` : ''} (${timeStr})`;
+      const mins = Math.round(offsetSec / 60);
+      if (mins < 60) return `-${mins}м (${timeStr})`;
+      const hrs = Math.floor(mins / 60);
+      const remMins = mins % 60;
+      return `-${hrs}ч${remMins ? ` ${remMins}м` : ''} (${timeStr})`;
+    }
+    // Синхронизирует видимость таймлайна, лимит дней канала и доступность кнопок шага (-15м .. -3д).
+    function syncCatchupBar() {
+      const enabled = hasCatchup(currentChannel);
+      catchupBar.classList.toggle('open', enabled);
+      if (!enabled) return;
+      const days = Math.max(1, Math.min(14, parseInt(currentChannel.catchupDays, 10) || 3));
+      const maxSec = days * 86400;
+      catchupSlider.max = String(maxSec);
+      const clamped = Math.max(0, Math.min(maxSec, currentCatchupOffsetSec));
+      catchupSlider.value = String(clamped);
+      catchupLiveBtn.classList.toggle('active', clamped === 0);
+      catchupLabel.textContent = formatCatchupOffset(clamped);
+      catchupBar.querySelectorAll('[data-catchup-step]').forEach(btn => {
+        const stepSec = Math.abs(Number(btn.dataset.catchupStep) || 0);
+        btn.classList.toggle('is-hidden', stepSec > maxSec);
+      });
+    }
+    // Переключает текущий канал на заданную глубину архива (0 = прямой эфир).
+    function seekCatchupOffset(offsetSec) {
+      if (!currentChannel || !hasCatchup(currentChannel)) return;
+      const maxSec = Number(catchupSlider.max) || 259200;
+      currentCatchupOffsetSec = Math.max(0, Math.min(maxSec, Math.round(offsetSec)));
+      syncCatchupBar();
+      playChannel(currentChannel, null, { catchupOffsetSec: currentCatchupOffsetSec });
+    }
+
     // Блок вызова плейлиста: выпадающее меню, пресеты, дополнительные списки и свой URL
-    // Выравнивает меню под кнопкой #playlistBtn и ограничивает высоту по краям экрана.
     function positionPlaylistMenu() {
       if (!playlistMenu.classList.contains('open')) return;
       const pad = 8;
@@ -1001,7 +1152,6 @@
       playlistMenu.style.maxHeight = `${Math.max(180, window.innerHeight - top - pad)}px`;
     }
 
-    // Синхронизирует активный пункт меню, исходные URL списков, кнопку (OK / ✕) и раскрытие доп. списков.
     function syncPlaylistMenuUI() {
       const isCustomActive = activeSource.mode === 'custom' && Boolean(playlistSource.customUrl);
       if (activePlaylistLabel) activePlaylistLabel.textContent = getSourceShortLabel(activeSource);
@@ -1030,20 +1180,17 @@
       positionPlaylistMenu();
     }
 
-    // Закрывает выпадающее меню плейлистов и сбрасывает aria-expanded.
     const closePlaylistMenu = () => {
       playlistMenu.classList.remove('open');
       playlistBtn.setAttribute('aria-expanded', 'false');
     };
 
-    // Сбрасывает текущий поиск/канал и запускает загрузку выбранного источника плейлиста.
     const selectSourceAndLoad = (nextSource) => {
       closePlaylistMenu();
       searchInput.value = '';
       loadPlaylist({ isManual: true, targetSource: nextSource, resetCurrent: true, showPlaylistBanner: true });
     };
 
-    // Открытие/закрытие меню по кнопке и клик вне меню.
     playlistBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const willOpen = !playlistMenu.classList.contains('open');
@@ -1055,7 +1202,6 @@
     document.addEventListener('click', () => {
       if (playlistMenu.classList.contains('open')) closePlaylistMenu();
     });
-    // Пересчитываем позицию меню при ресайзе и скролле (включая внутренний скролл контейнеров).
     window.addEventListener('resize', positionPlaylistMenu);
     window.addEventListener('scroll', positionPlaylistMenu, true);
     extraToggleBtn.addEventListener('click', () => {
@@ -1066,7 +1212,6 @@
       btn.addEventListener('click', () => selectSourceAndLoad({ mode: btn.dataset.preset, customUrl: playlistSource.customUrl }));
     });
 
-    // Очищает сохранённый пользовательский URL и возвращает плеер к основному плейлисту.
     function clearCustomPlaylist() {
       const nextSource = { mode: DEFAULT_PRESET, customUrl: '' };
       playlistSource = { ...nextSource };
@@ -1076,7 +1221,6 @@
       selectSourceAndLoad(nextSource);
     }
 
-    // Проверяет синтаксис введённого URL и применяет пользовательский плейлист.
     function applyCustomPlaylist() {
       const entered = customPlaylistInput.value.trim();
       if (!entered || !/^https?:\/\/\S+$/i.test(entered)) {
@@ -1087,7 +1231,6 @@
       selectSourceAndLoad({ mode: 'custom', customUrl: entered });
     }
 
-    // Кнопка OK/✕ и Enter в поле своего плейлиста.
     customActionBtn.addEventListener('click', () => (shouldShowClearCustomButton() ? clearCustomPlaylist() : applyCustomPlaylist()));
     customPlaylistInput.addEventListener('input', syncPlaylistMenuUI);
     customPlaylistInput.addEventListener('keydown', (e) => {
@@ -1098,8 +1241,7 @@
     });
     syncPlaylistMenuUI();
 
-    // Блок настроек плеера: применение флагов к DOM и сохранение в localStorage
-    // Проставляет CSS-классы на body, синхронизирует чекбоксы и обновляет плотность строк списка.
+    // Блок настроек плеера
     function applySettings() {
       document.body.classList.toggle('hide-pip-button', !settings.showPipButton);
       document.body.classList.toggle('stream-buttons-enabled', Boolean(settings.showStreamButtons));
@@ -1112,10 +1254,8 @@
       showLogosSetting.checked = settings.showLogos;
       channelList.querySelectorAll('.channel-item').forEach(el => el.classList.toggle('compact', settings.compactList));
     }
-    // Сохраняет текущие настройки в localStorage и сразу применяет их.
     function saveSettings() { writeJson(SETTINGS_KEY, settings); applySettings(); }
 
-    // Модальное окно настроек и обработчики переключателей.
     settingsBtn.addEventListener('click', () => settingsModal.classList.add('open'));
     closeSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
     settingsModal.addEventListener('click', e => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
@@ -1132,7 +1272,7 @@
     resetSettingsBtn.addEventListener('click', () => { settings = { ...defaultSettings }; saveSettings(); showStatus('Настройки сброшены'); });
     applySettings();
 
-    // Блок модальных окон «О плеере» и правовой информации: открытие и закрытие по кнопке, фону или Esc
+    // Блок модальных окон «О плеере» и правовой информации
     aboutBtn.addEventListener('click', () => aboutModal.classList.add('open'));
     closeAboutBtn.addEventListener('click', () => aboutModal.classList.remove('open'));
     aboutModal.addEventListener('click', (e) => {
@@ -1144,8 +1284,7 @@
       if (e.target === legalModal) legalModal.classList.remove('open');
     });
 
-    // Блок обработки запроса: загрузка плейлиста по сети, парсинг M3U, дубликаты и избранное
-    // Переключает статус избранного для канала, сохраняет в localStorage и обновляет список.
+    // Блок обработки запроса: загрузка плейлиста, парсинг M3U (включая catchup и #EXTVLCOPT), дубликаты и избранное
     function toggleFavorite(key, event) {
       event.stopPropagation();
       if (favorites.has(key)) favorites.delete(key);
@@ -1155,7 +1294,6 @@
       renderChannels();
     }
 
-    // Ищет повторяющиеся URL каналов для диагностики дублей в плейлисте.
     function findDuplicateUrls(list) {
       const map = new Map();
       list.forEach((ch, i) => {
@@ -1168,7 +1306,6 @@
       return [...map.values()].filter(items => items.length > 1);
     }
 
-    // Загружает M3U с защитой от кэша, валидирует формат, восстанавливает канал и запускает автовоспроизведение.
     async function loadPlaylist(options = {}) {
       const { isManual = false, targetSource = playlistSource, resetCurrent = false, showPlaylistBanner = false } = options;
       const targetUrl = getSourceUrl(targetSource);
@@ -1203,6 +1340,8 @@
           : (prevCurrent
               ? channels.find(c => getChannelKey(c) === prevKey) || null
               : (rememberedKey ? channels.find(c => getChannelKey(c) === rememberedKey) || null : null));
+        currentCatchupOffsetSec = 0;
+        syncCatchupBar();
         populateGroups(allGroups);
         renderChannels();
 
@@ -1217,7 +1356,6 @@
           showStatus(playlistMsg, { holdBannerMs: showPlaylistBanner ? PLAYLIST_BANNER_MS : 0 });
           playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: showPlaylistBanner });
         } else if (currentChannel && settings.autoPlay) {
-          // Ищем карточку в visibleChannels по ключу, чтобы при фильтре/поиске не зацепить чужой канал с тем же именем.
           const items = [...channelList.querySelectorAll('.channel-item')];
           const currentKey = getChannelKey(currentChannel);
           const visIdx = visibleChannels.findIndex(c => getChannelKey(c) === currentKey);
@@ -1234,7 +1372,12 @@
       }
     }
 
-    // Разбирает текст M3U: отсекает HTML/пустые ответы, проверяет #EXTM3U и собирает каналы и группы.
+    // Извлекает значение атрибута attrName="..." из строки #EXTINF.
+    function extractAttr(line, attrName) {
+      const m = line.match(new RegExp(`${attrName}="([^"]*)"`, 'i'));
+      return m ? m[1].trim() : '';
+    }
+
     function parseM3U(data) {
       if (typeof data !== 'string') return { valid: false, reason: 'Пустой ответ' };
       const trimmed = data.trim();
@@ -1255,25 +1398,31 @@
         line = line.trim();
         if (!line) continue;
         if (line.startsWith('#EXTINF:')) {
-          const idMatch = line.match(/tvg-id="([^"]*)"/i);
-          const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
-          const groupMatch = line.match(/group-title="([^"]*)"/i);
-          // Режем по первой запятой, чтобы не терять запятые внутри самого названия канала.
+          const tvgId = extractAttr(line, 'tvg-id');
+          const explicitLogo = extractAttr(line, 'tvg-logo');
+          const group = extractAttr(line, 'group-title') || 'Общие';
+          const catchup = extractAttr(line, 'catchup');
+          const catchupDays = extractAttr(line, 'catchup-days');
+          const catchupSource = extractAttr(line, 'catchup-source');
           const commaIdx = line.indexOf(',');
           const rawName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : '';
-          const tvgId = idMatch ? idMatch[1].trim() : '';
-          const explicitLogo = logoMatch ? logoMatch[1].trim() : '';
-          const group = groupMatch && groupMatch[1] ? groupMatch[1].trim() : 'Общие';
           current = {
             name: rawName || 'Без названия',
             tvgId,
             logo: buildPiconUrl(tvgId, explicitLogo),
-            group
+            group,
+            catchup,
+            catchupDays,
+            catchupSource,
+            vlcUserAgent: ''
           };
           if (!seenGroups.has(group)) {
             seenGroups.add(group);
             groups.push(group);
           }
+        } else if (line.startsWith('#EXTVLCOPT:') && current) {
+          const uaMatch = line.match(/^#EXTVLCOPT:http-user-agent=(.+)$/i);
+          if (uaMatch) current.vlcUserAgent = uaMatch[1].trim();
         } else if (!line.startsWith('#') && current) {
           const normalized = cleanUrl(line);
           if (/^https?:\/\/\S+$/i.test(normalized)) {
@@ -1287,8 +1436,8 @@
       return parsed.length ? { valid: true, channels: parsed, groups } : { valid: false, reason: 'В плейлисте нет валидных каналов' };
     }
 
-    // Блок отрисовки списка каналов: категории, карточки каналов, поиск и сортировка
-    // Пересобирает выпадающий список категорий, сохраняя выбранное значение и счётчик «Избранного».
+    // Блок отрисовки списка каналов
+    // Пересобирает категории: «Все категории», «Избранное», группы из M3U и в конце — «Архивы».
     function populateGroups(groups) {
       const prevVal = groupFilter.value;
       groupFilter.innerHTML = '';
@@ -1309,11 +1458,19 @@
         opt.textContent = g;
         groupFilter.appendChild(opt);
       });
+
+      const archiveCount = channels.filter(hasCatchup).length;
+      if (archiveCount > 0) {
+        const archOpt = document.createElement('option');
+        archOpt.value = CATCHUP_ARCHIVE_GROUP;
+        archOpt.textContent = `⏪ Архивы (${archiveCount})`;
+        groupFilter.appendChild(archOpt);
+      }
+
       if ([...groupFilter.options].some(o => o.value === prevVal)) groupFilter.value = prevVal;
-      else if (prevVal === '__FAV__') groupFilter.value = '';
+      else if (prevVal === '__FAV__' || prevVal === CATCHUP_ARCHIVE_GROUP) groupFilter.value = '';
     }
 
-    // Создаёт DOM-карточку канала с ленивым логотипом, названием, группой, кнопкой ★ и кликом запуска.
     function createChannelElement(ch) {
       const favKey = getChannelKey(ch);
       const isFav = isFavoriteChannel(ch);
@@ -1336,6 +1493,12 @@
       const nameEl = document.createElement('div');
       nameEl.className = 'channel-name';
       nameEl.textContent = ch.name;
+      if (hasCatchup(ch)) {
+        const pill = document.createElement('span');
+        pill.className = 'catchup-pill';
+        pill.textContent = `архив${ch.catchupDays ? ` ${ch.catchupDays}д` : ''}`;
+        nameEl.appendChild(pill);
+      }
       const groupEl = document.createElement('div');
       groupEl.className = 'channel-group';
       groupEl.textContent = ch.group;
@@ -1356,7 +1519,6 @@
       return el;
     }
 
-    // Фильтрует каналы по поиску и категории, сортирует при необходимости и отрисовывает боковую панель.
     function renderChannels() {
       const query = searchInput.value.toLowerCase().trim();
       const selectedGroup = groupFilter.value;
@@ -1364,7 +1526,10 @@
 
       visibleChannels = channels.filter(ch => {
         const matchesName = !query || ch.name.toLowerCase().includes(query);
-        const matchesGroup = !selectedGroup || (selectedGroup === '__FAV__' ? isFavoriteChannel(ch) : ch.group === selectedGroup);
+        const matchesGroup = !selectedGroup
+          || (selectedGroup === '__FAV__' ? isFavoriteChannel(ch)
+          : selectedGroup === CATCHUP_ARCHIVE_GROUP ? hasCatchup(ch)
+          : ch.group === selectedGroup);
         return matchesName && matchesGroup;
       });
 
@@ -1375,15 +1540,18 @@
       if (!visibleChannels.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-list';
-        empty.textContent = selectedGroup === '__FAV__' ? 'В избранном пока пусто. Нажмите ★ у любого канала.' : 'Каналы не найдены.';
+        empty.textContent = selectedGroup === '__FAV__'
+          ? 'В избранном пока пусто. Нажмите ★ у любого канала.'
+          : selectedGroup === CATCHUP_ARCHIVE_GROUP
+            ? 'Каналов с поддержкой архива не найдено.'
+            : 'Каналы не найдены.';
         channelList.appendChild(empty);
         return;
       }
       visibleChannels.forEach(ch => channelList.appendChild(createChannelElement(ch)));
     }
 
-    // Блок воспроизведения потоков: остановка движков, определение формата и запуск HLS / MPEG-TS / DASH / Native
-    // Аккуратно уничтожает активные экземпляры HLS.js, mpegts.js и Shaka и сбрасывает <video>.
+    // Блок воспроизведения потоков
     function destroyPlayers() {
       if (hls) {
         try { hls.destroy(); } catch {}
@@ -1405,7 +1573,6 @@
       video.removeAttribute('src');
     }
 
-    // Определяет тип потока по пути URL и выбирает хосты, которым предпочтителен нативный HLS.
     function detectStreamInfo(streamUrl) {
       const parsedUrl = (() => {
         try { return new URL(streamUrl); } catch { return null; }
@@ -1420,19 +1587,21 @@
       return { isDash, isTs, streamType, preferNativeHls };
     }
 
-    // Главный оркестратор запуска канала: защищает от гонок через playSessionId и перебирает кандидатов URL.
     async function playChannel(channel, element = null, options = {}) {
-      const { allowAutoplayMuteFallback = false, preserveStatus = false } = options;
+      const { allowAutoplayMuteFallback = false, preserveStatus = false, catchupOffsetSec = 0 } = options;
       const sessionId = ++playSessionId;
       const isActive = () => sessionId === playSessionId;
 
+      const isSameChannel = currentChannel && getChannelKey(currentChannel) === getChannelKey(channel);
       currentChannel = channel;
+      currentCatchupOffsetSec = isSameChannel && catchupOffsetSec === 0 && options.keepCatchup ? currentCatchupOffsetSec : catchupOffsetSec;
+      syncCatchupBar();
+
       if (settings.rememberChannel) writeJson(LAST_CHANNEL_KEY, getChannelKey(channel));
       externalPlayerBtn.disabled = false;
       copyBtn.disabled = false;
       openDirectBtn.disabled = false;
 
-      // Подсветка выбранного канала и доскролл к нему при переключении с клавиатуры/кнопок.
       document.querySelectorAll('.channel-item').forEach(i => i.classList.remove('active'));
       if (element) {
         element.classList.add('active');
@@ -1446,16 +1615,21 @@
         }
       }
 
-      const candidates = getStreamCandidates(channel.url);
+      const targetStreamUrl = currentCatchupOffsetSec > 0 ? buildCatchupUrl(channel, currentCatchupOffsetSec) : channel.url;
+      const candidates = getStreamCandidates(targetStreamUrl);
       if (!candidates.length) {
         if (!preserveStatus) showStatus(`▶ ${channel.name} • Некорректная ссылка потока`);
         return;
       }
 
-      video.muted = false;
-      if (!preserveStatus) showStatus(`▶ ${channel.name} • запуск...`);
+      if (channel.vlcUserAgent) {
+        logDiag(channel.name, { event: 'vlc-ua-ignored-in-browser', vlcUserAgent: channel.vlcUserAgent, catchupOffsetSec: currentCatchupOffsetSec });
+      }
 
-      // Обновляет статус движка с учётом удержания баннера плейлиста и гасит старый таймер во избежание «тика».
+      video.muted = false;
+      const catchupTag = currentCatchupOffsetSec > 0 ? ` • архив ${formatCatchupOffset(currentCatchupOffsetSec)}` : '';
+      if (!preserveStatus) showStatus(`▶ ${channel.name}${catchupTag} • запуск...`);
+
       const setChannelEngineStatus = (text) => {
         if (!isActive()) return;
         if (preserveStatus && statusTimer) {
@@ -1467,14 +1641,12 @@
         showStatus(text);
       };
 
-      // Пробует запустить один URL-кандидат через подходящий движок с цепочкой fallback.
       const trySingleUrl = async (streamUrl, isSchemeRetry) => {
         if (!isActive()) return false;
         destroyPlayers();
         const { isDash, isTs, streamType, preferNativeHls } = detectStreamInfo(streamUrl);
-        const schemeTag = isSchemeRetry ? ' (резерв)' : '';
+        const schemeTag = `${isSchemeRetry ? ' (резерв)' : ''}${catchupTag}`;
 
-        // Вспомогательный запуск video.play() с авто-mute fallback при блокировке автозапуска.
         const tryPlay = async (engine, label, isFallback = false) => {
           if (!isActive()) return { ok: false, unsupported: false };
           const formatStatus = () => setChannelEngineStatus(
@@ -1505,7 +1677,6 @@
           }
         };
 
-        // Ветка DASH (.mpd) через Shaka Player.
         if (isDash) {
           if (!(window.shaka && shaka.Player.isBrowserSupported())) {
             logDiag(channel.name, { event: 'engine-unsupported', streamType, engine: 'Shaka Player', url: streamUrl });
@@ -1540,7 +1711,6 @@
           }
         }
 
-        // Резервная попытка запуска через нативный <video> с таймаутом и обработкой mediaError.
         const runNativeAttempt = (label, fromEngine = null) => {
           if (fromEngine) {
             logDiag(channel.name, { event: 'engine-error-fallback', streamType, fromEngine, toEngine: 'Native <video>', url: streamUrl });
@@ -1573,7 +1743,6 @@
           });
         };
 
-        // Создаёт сессию HLS.js с ограниченными ретраями и fallback на Native <video> при фатальной ошибке.
         const startHlsSession = (isFallback, onDone) => {
           if (!(window.Hls && Hls.isSupported())) return false;
           let resolved = false;
@@ -1629,7 +1798,6 @@
           return true;
         };
 
-        // Запускает HLS с учётом preferNativeHls (сначала нативный <video>, затем HLS.js при сбое/таймауте).
         const runHlsWithNativeFallback = () => {
           if (preferNativeHls) {
             logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'Native HLS', url: streamUrl });
@@ -1676,7 +1844,6 @@
           return runNativeAttempt(`Нативный${schemeTag}`);
         };
 
-        // Ветка MPEG-TS (.ts) через mpegts.js с откатом на нативный <video> при ошибке.
         if (isTs) {
           if (window.mpegts && mpegts.isSupported()) {
             logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'mpegts.js', url: streamUrl });
@@ -1709,7 +1876,6 @@
         return await runHlsWithNativeFallback();
       };
 
-      // Перебор кандидатов URL (основной + резервная схема HTTP/HTTPS).
       for (let i = 0; i < candidates.length; i++) {
         if (!isActive()) return;
         const ok = await trySingleUrl(candidates[i], i > 0);
@@ -1717,19 +1883,29 @@
         if (ok) return;
       }
 
-      // Итоговое сообщение при неудаче всех попыток (с отдельной подсказкой по Mixed Content).
       if (isActive()) {
         const hasHttpCandidate = candidates.some((u) => /^http:\/\//i.test(u));
         const blockedByMixedContent = isHttpsPage() && hasHttpCandidate;
         const failMsg = blockedByMixedContent
-          ? `▶ ${channel.name} • Блок HTTP на HTTPS: разрешите «Небезопасный контент» в настройках сайта или включите «Действия с каналом»`
-          : `▶ ${channel.name} • Поток недоступен - нажмите Play или включите «Действия с каналом»`;
+          ? `▶ ${channel.name} • Блок HTTP на HTTPS: разрешите «Небезопасный контент» или включите «Действия с каналом»`
+          : `▶ ${channel.name}${catchupTag} • Поток недоступен (архив в WebView часто режет CDN/CORS)`;
         setChannelEngineStatus(failMsg);
       }
     }
 
-    // Блок обработчиков кнопок, PiP, сортировки, фильтров и горячих клавиш
-    // Переключает канал на delta шагов по кругу в текущем отфильтрованном списке.
+    // Блок обработчиков кнопок, таймлайна архива, PiP, сортировки, фильтров и горячих клавиш
+    catchupLiveBtn.addEventListener('click', () => seekCatchupOffset(0));
+    catchupBar.querySelectorAll('[data-catchup-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const delta = Math.abs(Number(btn.dataset.catchupStep) || 0);
+        seekCatchupOffset(delta);
+      });
+    });
+    catchupSlider.addEventListener('change', () => seekCatchupOffset(Number(catchupSlider.value) || 0));
+    catchupSlider.addEventListener('input', () => {
+      catchupLabel.textContent = formatCatchupOffset(Number(catchupSlider.value) || 0);
+    });
+
     function stepChannel(delta) {
       if (!visibleChannels.length) return;
       if (!currentChannel) {
@@ -1742,7 +1918,6 @@
       playChannel(visibleChannels[nextIdx]);
     }
 
-    // Проверка поддержки Picture-in-Picture и обработчик переключения PiP.
     const pipBtn = $('pipBtn');
     const pipSupported = Boolean(document.pictureInPictureEnabled && video.requestPictureInPicture);
     pipBtn.disabled = !pipSupported;
@@ -1756,7 +1931,6 @@
     prevChannelBtn.addEventListener('click', () => stepChannel(-1));
     nextChannelBtn.addEventListener('click', () => stepChannel(1));
 
-    // Переключение сортировки: по алфавиту или в исходном порядке плейлиста.
     sortBtn.addEventListener('click', () => {
       sortAlphabetical = !sortAlphabetical;
       sortBtn.classList.toggle('sort-active', sortAlphabetical);
@@ -1765,10 +1939,8 @@
       showStatus(sortAlphabetical ? '⇅ Сортировка: по алфавиту' : '⇅ Сортировка: как в плейлисте');
     });
 
-    // Ручное обновление текущего плейлиста.
     refreshBtn.addEventListener('click', () => loadPlaylist({ isManual: true }));
 
-    // Скачивание текущего плейлиста в виде файла playlist.m3u (из памяти или повторным fetch).
     downloadBtn.addEventListener('click', async () => {
       const targetUrl = getActivePlaylistUrl();
       try {
@@ -1795,14 +1967,16 @@
       }
     });
 
-    // Открытие потока во внешнем плеере: на Android - intent:// с сохранением host/path/query, иначе копирование.
     externalPlayerBtn.addEventListener('click', () => {
-      if (!currentChannel?.url) return;
+      const urlToOpen = currentChannel && currentCatchupOffsetSec > 0
+        ? buildCatchupUrl(currentChannel, currentCatchupOffsetSec)
+        : currentChannel?.url;
+      if (!urlToOpen) return;
       let parsed;
       try {
-        parsed = new URL(currentChannel.url);
+        parsed = new URL(urlToOpen);
       } catch {
-        copyTextSafe(currentChannel.url, '📋 Ссылка скопирована для внешнего плеера');
+        copyTextSafe(urlToOpen, '📋 Ссылка скопирована для внешнего плеера');
         return;
       }
       const isHttp = parsed.protocol === 'http:' || parsed.protocol === 'https:';
@@ -1812,24 +1986,28 @@
         window.location.href = `intent://${hostAndPath}#Intent;scheme=${scheme};type=video/*;end;`;
         return;
       }
-      copyTextSafe(currentChannel.url, '📋 Ссылка скопирована для внешнего плеера');
+      copyTextSafe(urlToOpen, '📋 Ссылка скопирована для внешнего плеера');
     });
 
-    // Прямое открытие ссылки потока в новой вкладке.
     openDirectBtn.addEventListener('click', () => {
-      if (currentChannel) window.open(currentChannel.url, '_blank', 'noopener,noreferrer');
+      if (!currentChannel) return;
+      const urlToOpen = currentCatchupOffsetSec > 0
+        ? buildCatchupUrl(currentChannel, currentCatchupOffsetSec)
+        : currentChannel.url;
+      window.open(urlToOpen, '_blank', 'noopener,noreferrer');
     });
 
-    // Копирование ссылки текущего канала в буфер обмена.
     copyBtn.addEventListener('click', () => {
-      if (currentChannel) copyTextSafe(currentChannel.url, '✅ Ссылка скопирована');
+      if (!currentChannel) return;
+      const urlToCopy = currentCatchupOffsetSec > 0
+        ? buildCatchupUrl(currentChannel, currentCatchupOffsetSec)
+        : currentChannel.url;
+      copyTextSafe(urlToCopy, '✅ Ссылка скопирована');
     });
 
-    // Живая фильтрация каналов при вводе текста и смене категории.
     searchInput.addEventListener('input', renderChannels);
     groupFilter.addEventListener('change', renderChannels);
 
-    // Глобальные горячие клавиши: Esc (закрытие окон/меню), / (фокус поиска), ↑/↓, F, M.
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         aboutModal.classList.remove('open');
