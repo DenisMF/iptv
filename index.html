@@ -1,6 +1,6 @@
 <!--
   ============================================================================
-  IPTV Плеер • DenisMF (сборка 20261216-1800)
+  IPTV Плеер • DenisMF (сборка 261221-09)
   ============================================================================
   Однофайловый веб-плеер на HTML/CSS/JS с подключением HLS.js, mpegts.js и
   Shaka Player. Не требует бэкенда; данные хранятся в localStorage.
@@ -9,6 +9,8 @@
   - denismf_iptv_favorites_v1 — массив URL избранных каналов.
   - denismf_iptv_playlist_source_v1 — объект { mode, customUrl } с выбранным
     пресетом или сохранённым адресом своего плейлиста.
+  - denismf_iptv_settings_v1 — настройки воспроизведения и интерфейса.
+  - denismf_iptv_last_channel_v1 — URL последнего открытого канала.
 
   ОСНОВНЫЕ БЛОКИ И ФУНКЦИИ:
   - Константы и настройки: BUILD_VERSION, PLAYLIST_PRESETS, DEFAULT_PRESET,
@@ -18,12 +20,16 @@
     maskSecretParams, buildPiconUrl.
   - Диагностика: logDiag — дедуплицированный и троттлинговый вывод логов в
     консоль с маскированием секретных параметров ссылки.
-  - Состояние и DOM: переменные состояния, ссылки на элементы и счётчик
-    playSessionId (защищает от гонок при быстром переключении каналов).
-  - Статус и буфер обмена: showStatus, copyTextSafe, getSourceShortLabel,
-    getSourceUrl, getActivePlaylistUrl, shouldShowClearCustomButton.
+  - Состояние и DOM: переменные состояния, ссылки на элементы, настройки и
+    счётчик playSessionId (защищает от гонок при быстром переключении).
+  - Статус и буфер обмена: showStatus, copyTextSafe (с fallback для HTTP и
+    мобильных браузеров), getSourceShortLabel, getSourceUrl,
+    getActivePlaylistUrl, shouldShowClearCustomButton.
   - Меню плейлистов: syncPlaylistMenuUI, closePlaylistMenu, selectSourceAndLoad,
-    clearCustomPlaylist, applyCustomPlaylist.
+    clearCustomPlaylist, applyCustomPlaylist (доп. списки скрыты по умолчанию,
+    раскрываются кнопкой рядом с полем своего плейлиста).
+  - Настройки плеера: applySettings, saveSettings (включая «Действия с каналом»,
+    по умолчанию выключенные, и адаптивное скрытие версии на узких экранах).
   - Правовое окно: обработчики открытия/закрытия модального окна legalModal.
   - Загрузка и парсинг M3U: toggleFavorite, findDuplicateUrls, loadPlaylist,
     parseM3U.
@@ -32,7 +38,7 @@
   - Воспроизведение: destroyPlayers, detectStreamInfo, playChannel (выбор
     HLS.js, mpegts.js, Shaka Player или Native <video>, fallback-цепочки,
     автозапуск в mute при блокировке звука и подсказки при ошибках).
-  - Управление и горячие клавиши: stepChannel, клики по кнопкам (sortBtn,
+  - Управление и горячие клавиши: stepChannel, PiP, клики по кнопкам (sortBtn,
     refreshBtn, downloadBtn, externalPlayerBtn, openDirectBtn, copyBtn), ввод
     поиска/группы и обработчик keydown (Esc, /, стрелки вверх/вниз, F, M).
   ============================================================================
@@ -73,6 +79,12 @@
       display: flex;
       flex-direction: column;
     }
+    .ico {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
 
     /* Блок оформления: верхняя панель, кнопки действий, фильтры, сортировка и меню плейлистов */
     header {
@@ -92,6 +104,7 @@
       gap: 7px;
       margin-right: auto;
       flex-wrap: wrap;
+      min-width: 0;
     }
     .brand h1 { font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
     .build-ver {
@@ -114,6 +127,27 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    .top-utility-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .stream-actions-group {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    /* По умолчанию «Действия с каналом» скрыты; при включении на <= 1024px прячем версию сборки */
+    body:not(.stream-buttons-enabled) .stream-actions-group {
+      display: none;
+    }
+    @media (max-width: 1024px) {
+      body.stream-buttons-enabled .build-ver {
+        display: none;
+      }
+    }
+
     .header-actions {
       display: flex;
       gap: 6px;
@@ -171,7 +205,7 @@
       .extra-toggle-btn:hover {
         background: var(--surface-hover);
         color: var(--text);
-        border-color: var(--border);
+        border-color: var(--accent);
       }
       .channel-item:hover { background: var(--surface-hover); }
     }
@@ -185,7 +219,7 @@
       position: absolute;
       top: calc(100% + 6px);
       right: 0;
-      width: 320px;
+      width: 332px;
       max-width: calc(100vw - 24px);
       background: var(--surface);
       border: 1px solid #475569;
@@ -211,12 +245,25 @@
       white-space: normal;
       line-height: 1.3;
       word-break: break-word;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
     }
+    .playlist-option small { color: var(--text-muted); font-size: .7rem; font-weight: 400; }
     .playlist-option.active {
       background: rgba(59, 130, 246, 0.22);
       border-color: rgba(59, 130, 246, 0.5);
       color: #bfdbfe;
       font-weight: 600;
+    }
+    .playlist-option.active small { color: #bfdbfe; }
+    .menu-heading {
+      color: var(--text-muted);
+      font-size: .75rem;
+      padding: 5px 9px 3px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
     }
     .custom-section {
       display: flex;
@@ -234,7 +281,8 @@
     }
     .custom-url-box {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      align-items: center;
     }
     .custom-url-box input {
       flex: 1;
@@ -244,38 +292,33 @@
       min-height: 32px;
     }
     .custom-url-box button {
-      padding: 5px 10px;
+      padding: 5px 9px;
       min-height: 32px;
       font-size: 0.8rem;
-    }
-    .extra-toggle-row {
-      display: flex;
-      justify-content: center;
-      border-top: 1px solid var(--border);
-      margin-top: 2px;
-      padding-top: 4px;
+      flex-shrink: 0;
     }
     .extra-toggle-btn {
-      width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
+      width: 34px;
+      min-width: 34px;
+      padding: 0;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      font-size: 0.78rem;
-      min-height: 26px;
-      padding: 2px 6px;
-      border-radius: 6px;
+      background: var(--bg);
     }
     .extra-playlists {
       display: none;
       flex-direction: column;
       gap: 3px;
-      margin-top: 2px;
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
     }
     .extra-playlists.open {
       display: flex;
     }
 
     /* Блок оформления: основная рабочая область (боковой список каналов и видеоплеер) */
+    .playlist-main-btn { min-width: 130px; justify-content: flex-start; font-weight: 650; }
     .main {
       display: flex;
       flex: 1;
@@ -300,6 +343,9 @@
       cursor: pointer;
       border-bottom: 1px solid rgba(255,255,255,0.04);
     }
+    .channel-item.compact { padding-top: 5px; padding-bottom: 5px; }
+    .channel-item.compact .channel-logo { width: 28px; height: 28px; }
+    body.hide-channel-logos .channel-logo { display: none; }
     .channel-item.active {
       background: linear-gradient(90deg, rgba(59,130,246,0.32), rgba(59,130,246,0.14));
       border-left: 3px solid var(--accent);
@@ -377,8 +423,11 @@
     .status-bar.hidden {
       opacity: 0;
     }
+    .pip-btn { position: absolute; z-index: 4; right: 9px; top: 9px; min-height: 29px; padding: 3px 8px; font-size: .72rem; background: rgba(22,32,51,.88); }
+    .pip-btn:disabled { display: none; }
+    body.hide-pip-button .pip-btn { display: none; }
 
-    /* Блок оформления: модальное окно правовой информации */
+    /* Блок оформления: модальные окна (правовая информация и настройки плеера) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -403,6 +452,7 @@
       line-height: 1.5;
       color: #e2e8f0;
     }
+    .settings-card { max-width: 480px; }
     .modal-header {
       display: flex;
       align-items: center;
@@ -417,6 +467,14 @@
     .modal-card ul { padding-left: 18px; margin-bottom: 12px; color: var(--text-muted); }
     .modal-card li { margin-bottom: 6px; }
     .modal-card a { color: #60a5fa; text-decoration: none; }
+    .settings-group-title { color: #93c5fd; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin: 15px 0 5px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(148,163,184,.12); cursor: pointer; }
+    .setting-row span { display: flex; flex-direction: column; gap: 3px; }
+    .setting-row b { font-size: .86rem; font-weight: 600; }
+    .setting-row small, .settings-note { color: var(--text-muted); font-size: .74rem; line-height: 1.4; }
+    .setting-row input { accent-color: var(--accent); width: 19px; height: 19px; min-height: 19px; flex-shrink: 0; }
+    .settings-footer { display: flex; justify-content: flex-end; margin-top: 15px; }
+    .settings-note { margin-top: 4px; }
     .empty-list {
       padding: 20px 14px;
       text-align: center;
@@ -426,137 +484,115 @@
 
     /* Блок оформления: адаптивные правила для экранов шириной до 768px */
     @media (max-width: 768px) {
-      header {
-        padding: 6px 8px;
-        gap: 6px;
-      }
-      .brand {
-        width: 100%;
-        margin-right: 0;
-        justify-content: flex-start;
-      }
+      header { gap: 6px; padding: 7px 8px; }
+      .brand { flex: 1 1 auto; width: auto; margin-right: 0; gap: 5px; }
+      .brand h1 { font-size: .96rem; }
+      .top-utility-actions { margin-left: auto; gap: 4px; }
+      .top-utility-actions .icon-btn { width: 32px; min-height: 32px; }
       .header-actions {
         width: 100%;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(3, 34px);
+        gap: 5px;
       }
-      .header-actions button {
-        flex: 1;
-        padding: 5px 6px;
-        font-size: 0.78rem;
-        min-height: 30px;
-      }
-      .header-actions .icon-btn {
-        flex: 0 0 32px;
-        width: 32px;
-        min-height: 30px;
-      }
+      .header-actions .playlist-main-btn { min-width: 0; width: 100%; min-height: 34px; justify-content: flex-start; font-size: .78rem; padding: 4px 8px; }
+      .header-actions .icon-btn { width: 100%; min-height: 34px; }
       .header-filters {
         width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0,.9fr) minmax(0,1.25fr) 32px 32px 32px;
+        gap: 5px;
       }
-      .header-filters select {
-        flex: 1;
-        min-width: 0;
-        font-size: 0.8rem;
-        padding: 5px 7px;
-        min-height: 30px;
-      }
-      .header-filters input {
-        flex: 1.2;
-        min-width: 0;
-        font-size: 0.8rem;
-        padding: 5px 8px;
-        min-height: 30px;
-      }
-      .header-filters .icon-btn {
-        width: 30px;
-        min-height: 30px;
-      }
-      .playlist-menu {
-        left: 0;
-        right: 0;
-        width: 100%;
-        max-width: none;
-      }
-      .main {
-        flex-direction: column;
-      }
-      .player-area {
-        width: 100%;
-        height: 32vh;
-        min-height: 185px;
-        max-height: 260px;
-        flex: none;
-      }
-      .status-bar {
-        font-size: 0.75rem;
-        padding: 4px 8px;
-        top: 6px;
-        left: 6px;
-        right: 6px;
-      }
-      .sidebar {
-        width: 100%;
-        flex: 1;
-        min-height: 0;
-        border-right: none;
-      }
-      .channel-item {
-        padding: 8px 10px;
-      }
-      .channel-logo {
-        width: 30px;
-        height: 30px;
-      }
+      .header-filters select, .header-filters input, .header-filters .icon-btn { min-height: 34px; width: 100%; font-size: .76rem; padding: 4px 6px; }
+      .header-filters .icon-btn { flex: initial; }
+      .playlist-menu { left: 0; right: 0; width: 100%; max-width: none; max-height: min(70vh, 520px); overflow-y: auto; }
+      .playlist-option { min-height: 38px; }
+      .main { flex-direction: column; }
+      .player-area { width: 100%; height: 29vh; min-height: 165px; max-height: 235px; flex: none; }
+      .status-bar { font-size: 0.75rem; padding: 4px 8px; top: 6px; left: 6px; right: 6px; }
+      .sidebar { width: 100%; flex: 1; min-height: 0; border-right: none; }
+      .channel-item { padding: 7px 10px; }
+      .channel-item.compact { padding-top: 4px; padding-bottom: 4px; }
+      .channel-logo { width: 30px; height: 30px; }
+    }
+    @media (max-width: 380px) {
+      .build-ver { display: none; }
+      .brand-badge { font-size: .64rem; }
+      .header-filters { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) 30px 30px 30px; }
     }
   </style>
 </head>
 <body>
-  <!-- Блок разметки: верхняя панель с действиями, фильтрами, сортировкой и выпадающим меню плейлистов -->
+  <!-- Блок разметки: верхняя панель с брендом, действиями с каналом, выбором плейлиста и фильтрами -->
   <header>
     <div class="brand">
       <h1>📺 IPTV Плеер</h1>
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода">20261216-1800</span>
+      <span class="build-ver" id="buildVersion" title="Версия сборки кода">261221-09</span>
       <span class="brand-badge">DenisMF</span>
     </div>
-    <div class="header-actions">
-      <button id="refreshBtn" class="icon-btn" title="Обновить плейлист" aria-label="Обновить плейлист">🔄</button>
-      <button id="downloadBtn" class="icon-btn" title="Скачать плейлист (.m3u)" aria-label="Скачать плейлист">⬇</button>
-      <button id="externalPlayerBtn" disabled title="Выбрать внешний плеер на Android или скопировать ссылку">▶ Внешний</button>
-      <button id="openDirectBtn" disabled title="Открыть поток напрямую во вкладке браузера">↗️ Поток</button>
-      <button id="copyBtn" disabled title="Скопировать ссылку потока (для Just Player / TiviMate)">📋 Ссылка</button>
+
+    <!-- Группа компактных пиктограмм: действия с текущим каналом (по умолчанию скрыта) и справка -->
+    <div class="top-utility-actions" aria-label="Действия с каналом и справка">
+      <span class="stream-actions-group" id="streamActionsGroup">
+        <button id="externalPlayerBtn" class="icon-btn" disabled title="Открыть во внешнем плеере" aria-label="Открыть во внешнем плеере">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="openDirectBtn" class="icon-btn" disabled title="Открыть поток напрямую" aria-label="Открыть поток напрямую">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </button>
+        <button id="copyBtn" class="icon-btn" disabled title="Скопировать ссылку потока" aria-label="Скопировать ссылку потока">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </span>
+      <button id="legalBtn" class="icon-btn" title="Правовая информация" aria-label="Правовая информация">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+      </button>
     </div>
+
+    <div class="header-actions">
+      <button id="playlistBtn" class="playlist-main-btn" title="Выбрать источник IPTV" aria-label="Выбрать плейлист" aria-expanded="false">📂 <span id="activePlaylistLabel">Основной</span> ▾</button>
+      <button id="refreshBtn" class="icon-btn" title="Обновить текущий плейлист" aria-label="Обновить плейлист">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <button id="downloadBtn" class="icon-btn" title="Скачать плейлист (.m3u)" aria-label="Скачать плейлист">⬇</button>
+      <button id="settingsBtn" class="icon-btn" title="Настройки плеера" aria-label="Настройки">⚙</button>
+    </div>
+
     <div class="header-filters">
       <select id="groupFilter"><option value="">Все категории</option></select>
       <input type="text" id="searchInput" placeholder="Поиск... ( / )">
+      <button id="prevChannelBtn" class="icon-btn channel-nav-btn" title="Предыдущий канал" aria-label="Предыдущий канал">‹</button>
+      <button id="nextChannelBtn" class="icon-btn channel-nav-btn" title="Следующий канал" aria-label="Следующий канал">›</button>
       <button id="sortBtn" class="icon-btn" title="Сортировка по алфавиту / как в плейлисте" aria-label="Сортировка каналов" aria-pressed="false">⇅</button>
-      <button id="playlistBtn" class="icon-btn" title="Выбор плейлиста" aria-label="Выбор плейлиста" aria-expanded="false">☰</button>
-      <button id="legalBtn" class="icon-btn" title="Правовая информация" aria-label="Правовая информация">?</button>
+
+      <!-- Выпадающее меню выбора плейлиста: основной список, свой URL и раскрытие сторонних источников -->
       <div class="playlist-menu" id="playlistMenu" role="menu">
-        <button type="button" class="playlist-option active" data-preset="denismf">DenisMF - https://denismf.github.io/iptv/</button>
+        <div class="menu-heading">Плейлист</div>
+        <button type="button" class="playlist-option active" data-preset="denismf">📺 Основной плейлист <small>Эфирные и тематические каналы</small></button>
         <div class="custom-section">
           <div class="custom-info" id="customPlaylistInfo">Свой плейлист: не задан</div>
           <div class="custom-url-box">
             <input type="url" id="customPlaylistInput" placeholder="https://.../playlist.m3u">
             <button type="button" id="customActionBtn">OK</button>
+            <button type="button" id="extraToggleBtn" class="extra-toggle-btn" title="Показать дополнительные плейлисты" aria-label="Показать дополнительные плейлисты" aria-expanded="false">▾</button>
           </div>
         </div>
-        <div class="extra-toggle-row">
-          <button type="button" class="extra-toggle-btn" id="extraToggleBtn" aria-expanded="false">▾</button>
-        </div>
-        <div class="extra-playlists" id="extraPlaylists">
-          <button type="button" class="playlist-option" data-preset="avb2055">AVB2055 IPTV</button>
-          <button type="button" class="playlist-option" data-preset="dimonovich">Dimonovich</button>
-          <button type="button" class="playlist-option" data-preset="loganet">LoganetTV</button>
-          <button type="button" class="playlist-option" data-preset="ngrch">Ngrch IPTV</button>
+        <div class="extra-playlists" id="extraPlaylists" aria-hidden="true">
+          <div class="menu-heading">Дополнительные источники</div>
+          <button type="button" class="playlist-option" data-preset="avb2055">📡 AVB2055 IPTV <small>Сторонний список</small></button>
+          <button type="button" class="playlist-option" data-preset="dimonovich">📡 Dimonovich <small>Сторонний список</small></button>
+          <button type="button" class="playlist-option" data-preset="loganet">📡 LoganetTV <small>Сторонний список</small></button>
+          <button type="button" class="playlist-option" data-preset="ngrch">📡 Ngrch IPTV <small>Сторонний список</small></button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Блок разметки: видеоплеер, строка статуса и боковой список каналов -->
+  <!-- Блок разметки: видеоплеер, строка статуса, опциональная кнопка PiP и боковой список каналов -->
   <div class="main">
     <div class="player-area" id="playerArea">
       <div class="status-bar" id="statusBar">Загрузка плейлиста...</div>
+      <button type="button" id="pipBtn" class="pip-btn" title="Картинка в картинке" aria-label="Картинка в картинке">▣ PiP</button>
       <video id="video" controls autoplay playsinline></video>
     </div>
     <div class="sidebar" id="channelList"></div>
@@ -579,11 +615,32 @@
     </div>
   </div>
 
+  <!-- Блок разметки: модальное окно настроек плеера -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card settings-card">
+      <div class="modal-header">
+        <h2 id="settingsTitle">⚙️ Настройки плеера</h2>
+        <button id="closeSettingsBtn" class="modal-close" aria-label="Закрыть настройки">✕</button>
+      </div>
+      <div class="settings-group-title">Воспроизведение</div>
+      <label class="setting-row"><span><b>Запоминать последний канал</b><small>Открывать его при следующем посещении</small></span><input type="checkbox" id="rememberChannelSetting"></label>
+      <label class="setting-row"><span><b>Автозапуск последнего канала</b><small>Запускать его при загрузке плейлиста</small></span><input type="checkbox" id="autoPlaySetting"></label>
+      <div class="settings-group-title">Интерфейс</div>
+      <label class="setting-row"><span><b>Кнопка PiP (картинка в картинке)</b><small>По умолчанию выключена; работает, если поддерживается браузером</small></span><input type="checkbox" id="showPipButtonSetting"></label>
+      <label class="setting-row"><span><b>Действия с каналом</b><small>Внешний плеер, прямой поток и копирование ссылки (по умолчанию выключены)</small></span><input type="checkbox" id="showStreamButtonsSetting"></label>
+      <label class="setting-row"><span><b>Компактный список каналов</b><small>Уменьшить высоту строк</small></span><input type="checkbox" id="compactListSetting"></label>
+      <label class="setting-row"><span><b>Показывать логотипы каналов</b><small>Скрыть логотипы, если нужен более плотный список</small></span><input type="checkbox" id="showLogosSetting"></label>
+      <div class="settings-group-title">Подсказки</div>
+      <p class="settings-note">PiP (картинка в картинке) доступна, если её поддерживает браузер и текущий поток. Качество зависит от вариантов, которые предоставляет сам телеканал.</p>
+      <div class="settings-footer"><button type="button" id="resetSettingsBtn">Сбросить настройки</button></div>
+    </div>
+  </div>
+
   <script>
     // Блок констант и настроек: версия сборки, пресеты плейлистов, шаблоны логотипов, ключи хранилища и таймауты
-    const BUILD_VERSION = '20261216-1800';
+    const BUILD_VERSION = '261221-09';
     const PLAYLIST_PRESETS = {
-      denismf: { shortLabel: 'DenisMF', label: 'DenisMF - https://denismf.github.io/iptv/', url: 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u' },
+      denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/iptvfilter/main/AVBtv.m3u' },
       dimonovich: { shortLabel: 'Dimonovich', label: 'Dimonovich', url: 'https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/TV' },
       loganet: { shortLabel: 'LoganetTV', label: 'LoganetTV', url: 'https://loganettv.github.io/playlists/all.m3u' },
@@ -593,6 +650,8 @@
     const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
     const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
     const PLAYLIST_STATE_KEY = 'denismf_iptv_playlist_source_v1';
+    const SETTINGS_KEY = 'denismf_iptv_settings_v1';
+    const LAST_CHANNEL_KEY = 'denismf_iptv_last_channel_v1';
     const STATUS_AUTOHIDE_MS = 3000;
     const PLAYLIST_BANNER_MS = 2000;
     const DIAG_THROTTLE_MS = 2500;
@@ -674,10 +733,25 @@
       console.log(`[IPTV][Diag][${name}]`, safePayload);
     };
 
-    // Блок состояния приложения и ссылок на DOM-элементы: плейлист, сортировка, избранное и движки плеера
+    // Блок состояния приложения и ссылок на DOM-элементы: плейлист, настройки, сортировка, избранное и движки плеера
     let playlistSource = loadPlaylistSource();
     let activeSource = { ...playlistSource };
     let extraOpen = false;
+    const defaultSettings = {
+      rememberChannel: true,
+      autoPlay: true,
+      showPipButton: false,
+      showStreamButtons: false,
+      compactList: false,
+      showLogos: true
+    };
+    let settings = { ...defaultSettings, ...readJson(SETTINGS_KEY, {}) };
+    if (typeof settings.rememberChannel !== 'boolean') settings.rememberChannel = true;
+    if (typeof settings.autoPlay !== 'boolean') settings.autoPlay = true;
+    if (typeof settings.showPipButton !== 'boolean') settings.showPipButton = false;
+    if (typeof settings.showStreamButtons !== 'boolean') settings.showStreamButtons = false;
+    if (typeof settings.compactList !== 'boolean') settings.compactList = false;
+    if (typeof settings.showLogos !== 'boolean') settings.showLogos = true;
     let sortAlphabetical = false;
     let rawPlaylistText = '';
     let channels = [];
@@ -715,6 +789,19 @@
     const legalBtn = $('legalBtn');
     const legalModal = $('legalModal');
     const closeLegalBtn = $('closeLegalBtn');
+    const settingsBtn = $('settingsBtn');
+    const settingsModal = $('settingsModal');
+    const closeSettingsBtn = $('closeSettingsBtn');
+    const rememberChannelSetting = $('rememberChannelSetting');
+    const autoPlaySetting = $('autoPlaySetting');
+    const showPipButtonSetting = $('showPipButtonSetting');
+    const showStreamButtonsSetting = $('showStreamButtonsSetting');
+    const compactListSetting = $('compactListSetting');
+    const showLogosSetting = $('showLogosSetting');
+    const resetSettingsBtn = $('resetSettingsBtn');
+    const activePlaylistLabel = $('activePlaylistLabel');
+    const prevChannelBtn = $('prevChannelBtn');
+    const nextChannelBtn = $('nextChannelBtn');
 
     if (buildVersionEl) buildVersionEl.textContent = BUILD_VERSION;
     customPlaylistInput.value = playlistSource.customUrl;
@@ -745,19 +832,42 @@
       }, duration);
     }
 
-    // Копирует текст в буфер обмена и сообщает об успехе или ошибке в статусной строке
-    function copyTextSafe(text, okMsg) {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) {
-        showStatus('Буфер обмена недоступен');
+    // Копирует текст в буфер обмена с fallback через скрытый textarea для HTTP и мобильных браузеров
+    async function copyTextSafe(text, okMsg) {
+      if (!text) {
+        showStatus('Нет ссылки для копирования');
         return;
       }
-      navigator.clipboard.writeText(text).then(() => showStatus(okMsg)).catch(() => showStatus('Не удалось скопировать ссылку'));
+      try {
+        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showStatus(okMsg);
+          return;
+        }
+      } catch {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) {
+          showStatus(okMsg);
+          return;
+        }
+      } catch {}
+      showStatus('Не удалось скопировать ссылку');
     }
 
     // Блок вызова плейлиста: выпадающее меню, пресеты, дополнительные списки и свой URL
-    // Синхронизирует состояние пунктов меню, текста своего плейлиста, кнопки OK/✕ и доп. списка
     function syncPlaylistMenuUI() {
       const isCustomActive = activeSource.mode === 'custom' && Boolean(playlistSource.customUrl);
+      if (activePlaylistLabel) activePlaylistLabel.textContent = getSourceShortLabel(activeSource);
       playlistMenu.querySelectorAll('.playlist-option').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.preset === activeSource.mode);
       });
@@ -771,17 +881,18 @@
       customActionBtn.setAttribute('aria-label', customActionBtn.title);
 
       extraPlaylists.classList.toggle('open', extraOpen);
+      extraPlaylists.setAttribute('aria-hidden', String(!extraOpen));
       extraToggleBtn.textContent = extraOpen ? '▴' : '▾';
+      extraToggleBtn.title = extraOpen ? 'Скрыть дополнительные плейлисты' : 'Показать дополнительные плейлисты';
+      extraToggleBtn.setAttribute('aria-label', extraToggleBtn.title);
       extraToggleBtn.setAttribute('aria-expanded', String(extraOpen));
     }
 
-    // Закрывает выпадающее меню выбора плейлиста
     const closePlaylistMenu = () => {
       playlistMenu.classList.remove('open');
       playlistBtn.setAttribute('aria-expanded', 'false');
     };
 
-    // Закрывает меню, сбрасывает поиск и запускает загрузку выбранного источника плейлиста
     const selectSourceAndLoad = (nextSource) => {
       closePlaylistMenu();
       searchInput.value = '';
@@ -806,7 +917,6 @@
       btn.addEventListener('click', () => selectSourceAndLoad({ mode: btn.dataset.preset, customUrl: playlistSource.customUrl }));
     });
 
-    // Очищает сохранённый URL своего плейлиста и возвращает плейлист по умолчанию
     function clearCustomPlaylist() {
       const nextSource = { mode: DEFAULT_PRESET, customUrl: '' };
       playlistSource = { ...nextSource };
@@ -816,7 +926,6 @@
       selectSourceAndLoad(nextSource);
     }
 
-    // Проверяет введённый URL своего плейлиста и запускает его загрузку
     function applyCustomPlaylist() {
       const entered = customPlaylistInput.value.trim();
       if (!entered || !/^https?:\/\/\S+$/i.test(entered)) {
@@ -837,6 +946,37 @@
     });
     syncPlaylistMenuUI();
 
+    // Блок настроек плеера: применение флагов к DOM и сохранение в localStorage
+    function applySettings() {
+      document.body.classList.toggle('hide-pip-button', !settings.showPipButton);
+      document.body.classList.toggle('stream-buttons-enabled', Boolean(settings.showStreamButtons));
+      document.body.classList.toggle('hide-channel-logos', !settings.showLogos);
+      rememberChannelSetting.checked = settings.rememberChannel;
+      autoPlaySetting.checked = settings.autoPlay;
+      showPipButtonSetting.checked = settings.showPipButton;
+      showStreamButtonsSetting.checked = settings.showStreamButtons;
+      compactListSetting.checked = settings.compactList;
+      showLogosSetting.checked = settings.showLogos;
+      channelList.querySelectorAll('.channel-item').forEach(el => el.classList.toggle('compact', settings.compactList));
+    }
+    function saveSettings() { writeJson(SETTINGS_KEY, settings); applySettings(); }
+
+    settingsBtn.addEventListener('click', () => settingsModal.classList.add('open'));
+    closeSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', e => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
+    rememberChannelSetting.addEventListener('change', () => {
+      settings.rememberChannel = rememberChannelSetting.checked;
+      saveSettings();
+      if (!settings.rememberChannel) localStorage.removeItem(LAST_CHANNEL_KEY);
+    });
+    autoPlaySetting.addEventListener('change', () => { settings.autoPlay = autoPlaySetting.checked; saveSettings(); });
+    showPipButtonSetting.addEventListener('change', () => { settings.showPipButton = showPipButtonSetting.checked; saveSettings(); });
+    showStreamButtonsSetting.addEventListener('change', () => { settings.showStreamButtons = showStreamButtonsSetting.checked; saveSettings(); });
+    compactListSetting.addEventListener('change', () => { settings.compactList = compactListSetting.checked; saveSettings(); });
+    showLogosSetting.addEventListener('change', () => { settings.showLogos = showLogosSetting.checked; saveSettings(); });
+    resetSettingsBtn.addEventListener('click', () => { settings = { ...defaultSettings }; saveSettings(); showStatus('Настройки сброшены'); });
+    applySettings();
+
     // Блок модального окна правовой информации: открытие и закрытие по кнопке, фону или Esc
     legalBtn.addEventListener('click', () => legalModal.classList.add('open'));
     closeLegalBtn.addEventListener('click', () => legalModal.classList.remove('open'));
@@ -845,7 +985,6 @@
     });
 
     // Блок обработки запроса: загрузка плейлиста по сети, парсинг M3U, дубликаты и избранное
-    // Переключает отметку избранного для канала и перерисовывает списки
     function toggleFavorite(url, event) {
       event.stopPropagation();
       if (favorites.has(url)) favorites.delete(url);
@@ -855,7 +994,6 @@
       renderChannels();
     }
 
-    // Ищет повторяющиеся URL каналов в плейлисте для вывода предупреждения в консоль
     function findDuplicateUrls(list) {
       const map = new Map();
       list.forEach((ch, i) => {
@@ -867,7 +1005,6 @@
       return [...map.values()].filter(items => items.length > 1);
     }
 
-    // Запрашивает M3U-плейлист, проверяет его, обновляет список каналов и запускает первый канал при необходимости
     async function loadPlaylist(options = {}) {
       const { isManual = false, targetSource = playlistSource, resetCurrent = false, showPlaylistBanner = false } = options;
       const targetUrl = getSourceUrl(targetSource);
@@ -894,7 +1031,13 @@
         rawPlaylistText = text;
         channels = parsed.channels;
         allGroups = parsed.groups;
-        currentChannel = resetCurrent ? null : (prevCurrent ? channels.find(c => c.url === prevCurrent.url) || null : null);
+        let rememberedUrl = '';
+        if (!resetCurrent && settings.rememberChannel && !prevCurrent) rememberedUrl = readJson(LAST_CHANNEL_KEY, '');
+        currentChannel = resetCurrent
+          ? null
+          : (prevCurrent
+              ? channels.find(c => c.url === prevCurrent.url) || null
+              : (rememberedUrl ? channels.find(c => c.url === rememberedUrl) || null : null));
         populateGroups(allGroups);
         renderChannels();
 
@@ -905,9 +1048,13 @@
           ? `📂 ${sourceLabel} • Каналов: ${channels.length} • Дублей: ${dupes.length} • ${timeStr}`
           : `📂 ${sourceLabel} • Каналов: ${channels.length} • ${timeStr}`;
 
-        if (channels.length > 0 && !currentChannel) {
+        if (channels.length > 0 && !currentChannel && settings.autoPlay) {
           showStatus(playlistMsg, { holdBannerMs: showPlaylistBanner ? PLAYLIST_BANNER_MS : 0 });
           playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: showPlaylistBanner });
+        } else if (currentChannel && settings.autoPlay) {
+          const el = [...channelList.querySelectorAll('.channel-item')].find(item => item.querySelector('.channel-name')?.textContent === currentChannel.name);
+          showStatus(playlistMsg);
+          playChannel(currentChannel, el, { allowAutoplayMuteFallback: true });
         } else {
           showStatus(playlistMsg);
         }
@@ -918,7 +1065,6 @@
       }
     }
 
-    // Разбирает текст M3U на массив каналов и список уникальных категорий
     function parseM3U(data) {
       if (typeof data !== 'string') return { valid: false, reason: 'Пустой ответ' };
       const trimmed = data.trim();
@@ -970,7 +1116,6 @@
     }
 
     // Блок отрисовки списка каналов: категории, карточки каналов, поиск и сортировка
-    // Обновляет выпадающий список категорий и пункт «Избранное»
     function populateGroups(groups) {
       const prevVal = groupFilter.value;
       groupFilter.innerHTML = '';
@@ -995,11 +1140,10 @@
       else if (prevVal === '__FAV__') groupFilter.value = '';
     }
 
-    // Создаёт DOM-элемент одного канала с логотипом, названием, категорией и кнопкой избранного
     function createChannelElement(ch) {
       const isFav = favorites.has(ch.url);
       const el = document.createElement('div');
-      el.className = 'channel-item';
+      el.className = `channel-item${settings.compactList ? ' compact' : ''}`;
       if (currentChannel && currentChannel.url === ch.url) el.classList.add('active');
 
       if (ch.logo) {
@@ -1037,7 +1181,6 @@
       return el;
     }
 
-    // Фильтрует каналы по поиску и категории, при необходимости сортирует по алфавиту и отрисовывает список
     function renderChannels() {
       const query = searchInput.value.toLowerCase().trim();
       const selectedGroup = groupFilter.value;
@@ -1061,10 +1204,10 @@
         return;
       }
       visibleChannels.forEach(ch => channelList.appendChild(createChannelElement(ch)));
+      if (!settings.showLogos) document.body.classList.add('hide-channel-logos');
     }
 
     // Блок воспроизведения потоков: остановка движков, определение формата и запуск HLS / MPEG-TS / DASH / Native
-    // Останавливает и уничтожает активные экземпляры Hls, mpegts и Shaka и сбрасывает <video>
     function destroyPlayers() {
       if (hls) {
         try { hls.destroy(); } catch {}
@@ -1086,7 +1229,6 @@
       video.removeAttribute('src');
     }
 
-    // Определяет тип потока по расширению пути и проверяет домены с приоритетом нативного HLS
     function detectStreamInfo(streamUrl) {
       const parsedUrl = (() => {
         try { return new URL(streamUrl); } catch { return null; }
@@ -1101,13 +1243,13 @@
       return { isDash, isTs, streamType, preferNativeHls };
     }
 
-    // Запускает выбранный канал с учётом сессии, резервных URL и fallback-цепочек между движками
     async function playChannel(channel, element = null, options = {}) {
       const { allowAutoplayMuteFallback = false, preserveStatus = false } = options;
       const sessionId = ++playSessionId;
       const isActive = () => sessionId === playSessionId;
 
       currentChannel = channel;
+      if (settings.rememberChannel) writeJson(LAST_CHANNEL_KEY, channel.url);
       externalPlayerBtn.disabled = false;
       copyBtn.disabled = false;
       openDirectBtn.disabled = false;
@@ -1391,14 +1533,13 @@
         const hasHttpCandidate = candidates.some((u) => /^http:\/\//i.test(u));
         const blockedByMixedContent = isHttpsPage() && hasHttpCandidate;
         const failMsg = blockedByMixedContent
-          ? `▶ ${channel.name} • Блок HTTP на HTTPS: разрешите «Небезопасный контент» в настройках сайта или жмите «↗️ Поток» / «▶ Внешний»`
-          : `▶ ${channel.name} • Поток недоступен — нажмите Play, «↗️ Поток» или «▶ Внешний»`;
+          ? `▶ ${channel.name} • Блок HTTP на HTTPS: разрешите «Небезопасный контент» в настройках сайта или включите «Действия с каналом»`
+          : `▶ ${channel.name} • Поток недоступен — нажмите Play или включите «Действия с каналом»`;
         setChannelEngineStatus(failMsg);
       }
     }
 
-    // Блок обработчиков кнопок, сортировки, фильтров и горячих клавиш
-    // Переключает воспроизведение на следующий (delta = +1) или предыдущий (delta = -1) видимый канал
+    // Блок обработчиков кнопок, PiP, сортировки, фильтров и горячих клавиш
     function stepChannel(delta) {
       if (!visibleChannels.length) return;
       if (!currentChannel) {
@@ -1410,7 +1551,19 @@
       playChannel(visibleChannels[nextIdx]);
     }
 
-    // Переключает сортировку каналов между алфавитным порядком и исходным порядком из плейлиста
+    const pipBtn = $('pipBtn');
+    const pipSupported = Boolean(document.pictureInPictureEnabled && video.requestPictureInPicture);
+    pipBtn.disabled = !pipSupported;
+    pipBtn.addEventListener('click', async () => {
+      try {
+        if (document.pictureInPictureElement) await document.exitPictureInPicture();
+        else if (video.readyState >= 1) await video.requestPictureInPicture();
+        else showStatus('Сначала запустите видеопоток');
+      } catch { showStatus('PiP недоступен для этого потока'); }
+    });
+    prevChannelBtn.addEventListener('click', () => stepChannel(-1));
+    nextChannelBtn.addEventListener('click', () => stepChannel(1));
+
     sortBtn.addEventListener('click', () => {
       sortAlphabetical = !sortAlphabetical;
       sortBtn.classList.toggle('sort-active', sortAlphabetical);
@@ -1419,10 +1572,8 @@
       showStatus(sortAlphabetical ? '⇅ Сортировка: по алфавиту' : '⇅ Сортировка: как в плейлисте');
     });
 
-    // Принудительно обновляет текущий плейлист
     refreshBtn.addEventListener('click', () => loadPlaylist({ isManual: true }));
 
-    // Скачивает исходный текст плейлиста в файл playlist.m3u
     downloadBtn.addEventListener('click', async () => {
       const targetUrl = getActivePlaylistUrl();
       try {
@@ -1449,7 +1600,6 @@
       }
     });
 
-    // На Android вызывает intent внешнего плеера, на остальных устройствах копирует ссылку потока
     externalPlayerBtn.addEventListener('click', () => {
       if (!currentChannel) return;
       if (/Android/i.test(navigator.userAgent)) {
@@ -1461,24 +1611,21 @@
       }
     });
 
-    // Открывает ссылку текущего потока в новой вкладке браузера
     openDirectBtn.addEventListener('click', () => {
       if (currentChannel) window.open(currentChannel.url, '_blank', 'noopener,noreferrer');
     });
 
-    // Копирует ссылку текущего потока в буфер обмена
     copyBtn.addEventListener('click', () => {
       if (currentChannel) copyTextSafe(currentChannel.url, '✅ Ссылка скопирована');
     });
 
-    // Перерисовывает список каналов при изменении строки поиска или выбранной категории
     searchInput.addEventListener('input', renderChannels);
     groupFilter.addEventListener('change', renderChannels);
 
-    // Обрабатывает горячие клавиши: Esc, /, стрелки вверх/вниз, F (полный экран) и M (звук)
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         legalModal.classList.remove('open');
+        settingsModal.classList.remove('open');
         closePlaylistMenu();
         return;
       }
