@@ -2797,7 +2797,7 @@ http://185.57.68.33/110/index.m3u8
 #EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч! Футбол 3 HD
 http://tv.ttk.mx:9116
 
-#EXTINF:-1 group-title="Спорт" tvg-id="start" tvg-logo="https://iptvx.one/picons/start.png",Старт
+#EXTINF:-1 group-title="Спорт" tvg-id="start" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dkkbmhk079s3jppv0.png",Старт
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 https://bl.webcaster.pro/media/playlist/api_free_fd14ed34164a52d1090e4cb9db93683f/4_79276517/480p/d33bbf3e6ac7c41524eae5d1c3d9258d/4873167902.m3u8?live=15&ref=https://tvstart.ru/channels/tv-start/
 
@@ -2812,9 +2812,21 @@ https://bl.webcaster.pro/media/playlist/free_fe8dc1b768a84b8b0333db826471f17e_hd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 https://bl.webcaster.pro/media/playlist/free_672d700f2f9510be660253786e4406fe_hd/33_85479982/1080p/4eaec8986e2012fb936478856fbf3b4b/4818731006.m3u8
 
-#EXTINF:-1 group-title="Спорт" tvg-id="sportivny",ТВ Спорт
+#EXTINF:-1 group-title="Спорт" tvg-id="sportivny" tvg-logo="https://static.okko.tv/images/v4/98d09ee0-95e2-45d3-880a-0a00b0c08312",ТВ Спорт
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 http://live-3.otcnet.ru/sportivny/index.m3u8
+
+#EXTINF:-1 group-title="Спорт" tvg-id="football-ru" tvg-logo="https://s3.dfs.ivi.ru/f3d320408efc5ab66630b9ffc6c6cf2b/files_tv_channel_thumb/c8fc8f5fb1d121a4bf357d546d10c28b.jpg",Футбол
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+https://xusjyfnxpsk.a.trbcdn.net/livemaster/2x3s2_live-jeoolhrj61r.smil/playlist.m3u8
+
+#EXTINF:-1 group-title="Спорт" tvg-id="football-ru" tvg-logo="https://static.kion.ru/tv/channels/images/formats/BACKGROUND_PICTURE_955dd9e091732fc28de8ea939d9a2d63.png",Футбол HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+https://server1.musical.uz/futbol_tv/index.m3u8?token=22e548b27a872fe35127dcae5def2c7f25d2b6b7-a46ff5a845d4ebec16d0b8d45117c086-1797862492-1797851692&remote=109.195.246.20
+
+#EXTINF:-1 group-title="Спорт" tvg-id="moto-drive" tvg-logo="https://limehd.tv/_ipx/f_webp&fit_inside&s_44x44/https://mbmh5s36ok.a.trbcdn.net/572aecd6-static/channel/10310/logo_256.png",Мото Драйв ТВ
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+https://mhd116.iptv2022.com/x/jICs3soRwnbalDLT98v8XA,1797939061/streaming/moto_drive/324/5/index.m3u8
 
 
 
