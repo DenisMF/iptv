@@ -2824,10 +2824,6 @@ https://xusjyfnxpsk.a.trbcdn.net/livemaster/2x3s2_live-jeoolhrj61r.smil/playlist
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 https://server1.musical.uz/futbol_tv/index.m3u8?token=22e548b27a872fe35127dcae5def2c7f25d2b6b7-a46ff5a845d4ebec16d0b8d45117c086-1797862492-1797851692&remote=109.195.246.20
 
-#EXTINF:-1 group-title="Спорт" tvg-id="moto-drive" tvg-logo="https://limehd.tv/_ipx/f_webp&fit_inside&s_44x44/https://mbmh5s36ok.a.trbcdn.net/572aecd6-static/channel/10310/logo_256.png",Мото Драйв ТВ
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
-https://mhd116.iptv2022.com/x/jICs3soRwnbalDLT98v8XA,1797939061/streaming/moto_drive/324/5/index.m3u8
-
 
 
 #EXTINF:-1 group-title="Детские" tvg-id="karusel" channelId="20" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Карусель
