@@ -301,7 +301,7 @@
 </div>
 
 <script>
-  const PLAYLIST_URL = 'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u';
+  const PLAYLIST_URL = 'https://dimonovich.github.io/TV/TV';
   const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
   const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
   const FAV_FILTER_KEY = 'denismf_iptv_fav_filter_v1';
@@ -565,9 +565,9 @@
         showStatus(`Каналов: ${channels.length} • Точных дублей нет • ${timeStr}`);
       }
 
-      if (channels.length > 0 && !currentChannel) {
-        const firstEl = channelList.querySelector('.channel-item');
-        await playChannel(channels[0], firstEl || null, { autoStartMuted: true });
+      if (channels.length > 2 && !currentChannel) {
+        const thirdEl = channelList.querySelectorAll('.channel-item')[2] || null;
+        await playChannel(channels[2], thirdEl, { autoStartMuted: true });
       }
     } catch (err) {
       showStatus('Ошибка загрузки плейлиста: ' + err.message, false);
