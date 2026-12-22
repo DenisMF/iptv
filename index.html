@@ -11,6 +11,7 @@
     пресетом или сохранённым адресом своего плейлиста.
   - denismf_iptv_settings_v1 - настройки воспроизведения и интерфейса.
   - denismf_iptv_last_channel_v1 - ключ последнего открытого канала.
+  - denismf_iptv_muted_v1 - сохранённое состояние звука (false = звук включён).
 
   ОСНОВНЫЕ БЛОКИ И ФУНКЦИИ:
   - Константы и настройки: BUILD_VERSION, PLAYLIST_PRESETS, DEFAULT_PRESET,
@@ -827,7 +828,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261222-0930';
+    const BUILD_VERSION = '20261222-1320';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -842,6 +843,7 @@
     const PLAYLIST_STATE_KEY = 'denismf_iptv_playlist_source_v1';
     const SETTINGS_KEY = 'denismf_iptv_settings_v1';
     const LAST_CHANNEL_KEY = 'denismf_iptv_last_channel_v1';
+    const MUTE_STATE_KEY = 'denismf_iptv_muted_v1';
     const STATUS_AUTOHIDE_MS = 3000;
     const PLAYLIST_BANNER_MS = 2000;
     const DIAG_THROTTLE_MS = 2500;
@@ -1010,6 +1012,8 @@
     let currentCatchupWindowSec = 3600;
     let statusTimer = null;
     let playSessionId = 0;
+    let isAutoMuteFallback = false;
+    let pendingUnmuteOnGesture = false;
 
     // Короткий помощник получения DOM-элементов по id и привязка всех контролов интерфейса.
     const $ = (id) => document.getElementById(id);
@@ -1063,6 +1067,8 @@
     if (buildVersionEl) buildVersionEl.textContent = BUILD_VERSION;
     if (aboutBuildVersionEl) aboutBuildVersionEl.textContent = BUILD_VERSION;
     customPlaylistInput.value = playlistSource.customUrl;
+    // По умолчанию звук включён (false), а при наличии сохранённого выбора — восстанавливаем его.
+    video.muted = Boolean(readJson(MUTE_STATE_KEY, false));
 
     // Блок статусных уведомлений и буфера обмена
     const getSourceShortLabel = (src) => (src.mode === 'custom' ? 'Свой' : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).shortLabel);
@@ -1776,15 +1782,28 @@
             if (!isActive()) return { ok: false, unsupported: false };
             logDiag(channel.name, { event: 'play-rejected', streamType, engine, label, url: streamUrl, errorName: err?.name, errorMessage: err?.message });
             if (allowAutoplayMuteFallback && !video.muted && err?.name !== 'NotSupportedError') {
+              const userWantsSound = !Boolean(readJson(MUTE_STATE_KEY, false));
+              isAutoMuteFallback = true;
               video.muted = true;
               try {
                 await video.play();
                 if (!isActive()) return { ok: false, unsupported: false };
-                logDiag(channel.name, { event: 'autoplay-muted-fallback-success', streamType, engine, label, url: streamUrl });
+                pendingUnmuteOnGesture = userWantsSound;
+                logDiag(channel.name, {
+                  event: 'autoplay-muted-fallback-success',
+                  streamType,
+                  engine,
+                  label,
+                  url: streamUrl,
+                  pendingUnmuteOnGesture
+                });
                 formatStatus();
                 return { ok: true, unsupported: false };
               } catch (mutedErr) {
                 logDiag(channel.name, { event: 'autoplay-muted-fallback-failed', streamType, engine, label, url: streamUrl, errorName: mutedErr?.name, errorMessage: mutedErr?.message });
+              } finally {
+                // Сбрасываем флаг с микрозадержкой, чтобы асинхронное событие volumechange от авто-mute не перезаписало выбор пользователя.
+                setTimeout(() => { isAutoMuteFallback = false; }, 0);
               }
             }
             return { ok: false, unsupported: err?.name === 'NotSupportedError' };
@@ -2181,7 +2200,9 @@
         else document.exitFullscreen?.catch(() => {});
       } else if (e.key.toLowerCase() === 'm') {
         e.preventDefault();
+        isAutoMuteFallback = false;
         video.muted = !video.muted;
+        writeJson(MUTE_STATE_KEY, Boolean(video.muted));
       }
     });
 
@@ -2194,6 +2215,32 @@
         catchupOffsetSec: currentCatchupOffsetSec
       });
     });
+
+    // Сохраняем пользовательское переключение звука (клик по кнопке в плеере), не затирая его при временном авто-mute.
+    video.addEventListener('volumechange', () => {
+      if (isAutoMuteFallback) return;
+      if (!video.muted) pendingUnmuteOnGesture = false;
+      writeJson(MUTE_STATE_KEY, Boolean(video.muted));
+    });
+
+    // Автоматически возвращаем звук при первом касании/клике/клавише, если браузер заблокировал автозапуск со звуком.
+    const unlockSoundOnGesture = (ev) => {
+      if (!pendingUnmuteOnGesture) return;
+      if (ev && ev.type === 'keydown' && String(ev.key || '').toLowerCase() === 'm') return;
+      if (Boolean(readJson(MUTE_STATE_KEY, false))) {
+        pendingUnmuteOnGesture = false;
+        return;
+      }
+      pendingUnmuteOnGesture = false;
+      isAutoMuteFallback = true;
+      video.muted = false;
+      setTimeout(() => { isAutoMuteFallback = false; }, 0);
+      if (currentChannel && !statusBar.classList.contains('hidden') && statusBar.textContent.includes('(звук выключен до клика)')) {
+        showStatus(statusBar.textContent.replace(' (звук выключен до клика)', ''));
+      }
+    };
+    document.addEventListener('pointerdown', unlockSoundOnGesture, { passive: true });
+    document.addEventListener('keydown', unlockSoundOnGesture, { passive: true });
 
     // Блок запуска: первичная загрузка плейлиста при открытии страницы
     loadPlaylist();
