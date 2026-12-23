@@ -842,7 +842,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261223-1340';
+    const BUILD_VERSION = '20261223-1410';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -863,10 +863,10 @@
     const STATUS_AUTOHIDE_MS = 3000;
     const PLAYLIST_BANNER_MS = 2000;
     const DIAG_THROTTLE_MS = 2500;
-    const NATIVE_TIMEOUT_MS = 3200;
+    const NATIVE_TIMEOUT_MS = 2200;
     // Ограничиваем ожидание HLS-манифеста: CDN может присылать бесконечные
     // non-fatal ошибки (например, keyLoadError), не завершая загрузку явно.
-    const HLS_SESSION_TIMEOUT_MS = 6500;
+    const HLS_SESSION_TIMEOUT_MS = 3800;
     // Ограничиваем зависание HLS.js на бесконечных non-fatal ошибках CDN, но даём запас на старт.
 
     // Блок работы с localStorage и нормализации URL: безопасное чтение/запись, ключи каналов и catchup
@@ -996,24 +996,47 @@
       try { return url ? new URL(url).hostname.toLowerCase() : ''; } catch { return ''; }
     };
 
-    // Фоновый пробник хостов логотипов: не блокирует запуск плеера и помечает мёртвые домены.
-    function probeLogoHosts(list, onDone) {
+    // Параллельный фоновый пробник хостов логотипов: не трогает рендер списка и гасится при новом запросе.
+    function probeLogoHosts(list) {
+      cancelLogoProbes();
+      const ctrl = logoProbeController;
       const seen = new Map();
       for (const ch of list) {
         const host = getLogoHost(ch?.logo);
         if (host && !deadLogoHosts.has(host) && !seen.has(host)) seen.set(host, ch.logo);
+        if (seen.size >= 16) break;
       }
       if (!seen.size) return;
-      let left = seen.size;
-      const done = () => { if (--left === 0) onDone?.(); };
-      seen.forEach((src, host) => {
-        const img = new Image();
-        const timer = setTimeout(() => { img.src = ''; deadLogoHosts.add(host); done(); }, 1800);
-        const finish = (ok) => { clearTimeout(timer); if (!ok) deadLogoHosts.add(host); done(); };
-        img.onload = () => finish(true);
-        img.onerror = () => finish(false);
-        img.src = src;
-      });
+      const run = () => {
+        if (ctrl.aborted) return;
+        seen.forEach((src, host) => {
+          const img = new Image();
+          img.decoding = 'async';
+          ctrl.imgs.push(img);
+          const timer = setTimeout(() => {
+            if (ctrl.aborted) return;
+            img.onload = null;
+            img.onerror = null;
+            try { img.src = ''; } catch {}
+            deadLogoHosts.add(host);
+          }, 1200);
+          ctrl.timers.push(timer);
+          const finish = (ok) => {
+            clearTimeout(timer);
+            if (ctrl.aborted) return;
+            if (!ok) deadLogoHosts.add(host);
+          };
+          img.onload = () => finish(true);
+          img.onerror = () => finish(false);
+          img.src = src;
+        });
+      };
+      if (typeof requestIdleCallback === 'function') {
+        const id = requestIdleCallback(run, { timeout: 600 });
+        ctrl.timers.push(id);
+      } else {
+        ctrl.timers.push(setTimeout(run, 120));
+      }
     }
     // Единый ключ канала и проверка избранного (с поддержкой старых записей по url).
     const getChannelKey = (ch) => (ch ? (ch.rawUrl || ch.url || '') : '');
@@ -1125,10 +1148,22 @@
     // Номер последнего запроса плейлиста: старый fetch не должен перезаписать
     // более новый источник, выбранный пользователем позднее.
     let playlistLoadId = 0;
+    let playlistAbortController = null;
     let isAutoMuteFallback = false;
     let pendingUnmuteOnGesture = false;
-    // Кэш хостов иконок: false = хост отвалился, остальные пробуем без задержки старта.
+    // Кэш хостов иконок: false = хост отвалился; активные пробники можно мгновенно гасить при смене плейлиста.
     const deadLogoHosts = new Set();
+    let logoProbeController = { aborted: false, imgs: [], timers: [] };
+    function cancelLogoProbes() {
+      logoProbeController.aborted = true;
+      logoProbeController.timers.forEach(t => clearTimeout(t));
+      logoProbeController.imgs.forEach(img => {
+        img.onload = null;
+        img.onerror = null;
+        try { img.src = ''; } catch {}
+      });
+      logoProbeController = { aborted: false, imgs: [], timers: [] };
+    }
 
     // Короткий помощник получения DOM-элементов по id и привязка всех контролов интерфейса.
     const $ = (id) => document.getElementById(id);
@@ -1596,15 +1631,20 @@
         const parsedCached = parseM3U(cached.text);
         if (parsedCached.valid) {
           applyParsedPlaylist(cached.text, parsedCached, { fromCache: true, fetchedAt: cached.fetchedAt });
-          probeLogoHosts(parsedCached.channels, () => { if (isLatestRequest()) renderChannels(); });
+          probeLogoHosts(parsedCached.channels);
           return;
         }
       }
 
+      if (playlistAbortController) {
+        try { playlistAbortController.abort(); } catch {}
+      }
+      playlistAbortController = new AbortController();
+      const { signal } = playlistAbortController;
       showStatus(isManual ? `${sourceLabel} • Обновление...` : `${sourceLabel} • Загрузка...`);
       try {
         const sep = targetUrl.includes('?') ? '&' : '?';
-        const response = await fetch(`${targetUrl}${sep}t=${Date.now()}`);
+        const response = await fetch(`${targetUrl}${sep}t=${Date.now()}`, { signal });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const text = await response.text();
         if (!isLatestRequest()) return;
@@ -1614,7 +1654,7 @@
         // Сохраняем в кэш: основной всегда в слоте primary, а последний сторонний/свой — в слоте secondary.
         savePlaylistCache(targetSource, targetUrl, text, parsed.channels.length);
         applyParsedPlaylist(text, parsed, { fromCache: false, fetchedAt: Date.now() });
-        probeLogoHosts(parsed.channels, () => { if (isLatestRequest()) renderChannels(); });
+        probeLogoHosts(parsed.channels);
       } catch (err) {
         // Ошибка устаревшего запроса не должна менять статус или подменять актуальный список.
         if (!isLatestRequest()) return;
@@ -1833,20 +1873,24 @@
     // Блок воспроизведения потоков: уничтожение движков, определение формата и fallback-цепочки
     // Аккуратно уничтожает активные экземпляры HLS.js, mpegts.js и Shaka и сбрасывает <video>.
     function destroyPlayers() {
+      try { video.pause(); } catch {}
       if (hls) {
+        try { hls.stopLoad(); } catch {}
+        try { hls.detachMedia(); } catch {}
         try { hls.destroy(); } catch {}
         hls = null;
       }
       if (tsPlayer) {
-        try {
-          tsPlayer.detachMediaElement();
-          tsPlayer.destroy();
-        } catch {}
+        try { tsPlayer.pause(); } catch {}
+        try { tsPlayer.unload(); } catch {}
+        try { tsPlayer.detachMediaElement(); } catch {}
+        try { tsPlayer.destroy(); } catch {}
         tsPlayer = null;
       }
       if (shakaPlayer) {
         const oldShaka = shakaPlayer;
         shakaPlayer = null;
+        try { oldShaka.unload(); } catch {}
         oldShaka.destroy().catch(() => {});
       }
       video.onerror = null;
@@ -1881,6 +1925,8 @@
       const { allowAutoplayMuteFallback = false, preserveStatus = false, catchupOffsetSec = 0 } = options;
       const sessionId = ++playSessionId;
       const isActive = () => sessionId === playSessionId;
+      // Срочно гасим предыдущую сессию (HLS/mpegts/Shaka/<video>), чтобы не тащить гонку и трафик.
+      destroyPlayers();
 
       const isSameChannel = currentChannel && getChannelKey(currentChannel) === getChannelKey(channel);
       currentChannel = channel;
@@ -2310,6 +2356,7 @@
     // Ручное обновление текущего плейлиста.
     refreshBtn.addEventListener('click', () => {
       deadLogoHosts.clear();
+      cancelLogoProbes();
       loadPlaylist({ isManual: true });
     });
 
