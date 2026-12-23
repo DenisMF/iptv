@@ -105,7 +105,7 @@ https://bl.rutube.ru/livestream/d0c0d69362edfbe706cb82d973439bb5/index.m3u8?s=1_
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="solovjinypomiot" tvg-logo="https://pic.rtbcdn.ru/video/30/13/3013f4e56c3e91c55be5de3927d25e3f.jpg?width=200",Соловьёв LIVE
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=V6Dq5CeUoiHlNsbHYl6sXg&e=2097426299&scheme=https
+https://stream.smotrim.ru/hls/solovievlive/playlist.m3u8?entity=channel&id=292&sign=83652f1317ad220efe74a7606d9a7f37
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="chavash-en" channelId="689" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dgsbmhk079s3jp860.png",Чаваш ЕН
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
@@ -2058,7 +2058,7 @@ https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
 
 #EXTINF:-1 group-title="Новости" tvg-id="solovjinypomiot" tvg-logo="https://pic.rtbcdn.ru/video/30/13/3013f4e56c3e91c55be5de3927d25e3f.jpg?width=200",Соловьёв LIVE
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
-https://stream.smotrim.ru/hls/solovievlive/playlist.m3u8?entity=channel&id=292&sign=83652f1317ad220efe74a7606d9a7f37
+https://bl.rutube.ru/livestream/c9b87c0b00cfff9b37f95b9c8e4eed42/index.m3u8?s=R8bJ7XpIeI9EbeUjQhruVg&e=2098010840&scheme=https
 
 #EXTINF:-1 group-title="Новости" tvg-id="dumatv" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/dc3b8lomifeaa915g5tg.png",Дума ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
@@ -2795,6 +2795,7 @@ https://bl.video.matchtv.ru/media/playlist/free_04fc20484b40a76bf33b537081ec7bf3
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-premier" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-17/d4/c6/d4c68a59dd2f846d9bbe48b69a4218c4.jpg?width=200",Матч! Премьер
 http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8
+
 #EXTINF:-1 group-title="Спорт" tvg-id="match-premier" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-17/d4/c6/d4c68a59dd2f846d9bbe48b69a4218c4.jpg?width=200",Матч! Премьер HD
 http://tv.ttk.mx:10000
 
@@ -2809,9 +2810,10 @@ http://tv.ttk.mx:9114
 http://tv.ttk.mx:9111
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч! Футбол 3
-http://185.57.68.33/110/index.m3u8
-#EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч! Футбол 3 HD
 http://tv.ttk.mx:9116
+
+#EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч Футбол 3
+http://185.57.68.33/110/index.m3u8
 
 #EXTINF:-1 group-title="Спорт" tvg-id="start" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dkkbmhk079s3jppv0.png",Старт
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
