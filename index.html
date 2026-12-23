@@ -842,7 +842,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261223-1320';
+    const BUILD_VERSION = '20261223-1340';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -863,10 +863,10 @@
     const STATUS_AUTOHIDE_MS = 3000;
     const PLAYLIST_BANNER_MS = 2000;
     const DIAG_THROTTLE_MS = 2500;
-    const NATIVE_TIMEOUT_MS = 6000;
+    const NATIVE_TIMEOUT_MS = 3200;
     // Ограничиваем ожидание HLS-манифеста: CDN может присылать бесконечные
     // non-fatal ошибки (например, keyLoadError), не завершая загрузку явно.
-    const HLS_SESSION_TIMEOUT_MS = 15000;
+    const HLS_SESSION_TIMEOUT_MS = 6500;
     // Ограничиваем зависание HLS.js на бесконечных non-fatal ошибках CDN, но даём запас на старт.
 
     // Блок работы с localStorage и нормализации URL: безопасное чтение/запись, ключи каналов и catchup
@@ -2081,8 +2081,8 @@
             backBufferLength: 30,
             maxBufferLength: 30,
             maxMaxBufferLength: 60,
-            manifestLoadingMaxRetry: 1,
-            levelLoadingMaxRetry: 1,
+            manifestLoadingMaxRetry: 0,
+            levelLoadingMaxRetry: 0,
             fragLoadingMaxRetry: 1
           });
           hls = hlsInstance;
@@ -2226,19 +2226,17 @@
         return await runHlsWithNativeFallback();
       };
 
-      // Перебор кандидатов URL (основной + резервная схема HTTP/HTTPS) + 1 быстрый повтор для нестабильных CDN (например, rutube).
-      for (let i = 0; i < candidates.length; i++) {
-        if (!isActive()) return;
-        let ok = await trySingleUrl(candidates[i], i > 0);
-        if (!isActive()) return;
-        if (ok) return;
-        const isRutube = /bl\.rutube\.ru/i.test(candidates[i]);
-        if (isRutube && isActive()) {
-          await new Promise(r => setTimeout(r, 250));
+      // Быстрый проход по кандидатам + 1 повторный круг для нестабильных CDN (например, rutube), без 20+ сек ожидания.
+      const maxRounds = candidates.some(u => /bl\.rutube\.ru/i.test(u)) ? 2 : 1;
+      for (let round = 0; round < maxRounds; round++) {
+        for (let i = 0; i < candidates.length; i++) {
           if (!isActive()) return;
-          ok = await trySingleUrl(candidates[i], true);
+          const ok = await trySingleUrl(candidates[i], i > 0 || round > 0);
           if (!isActive()) return;
           if (ok) return;
+        }
+        if (round + 1 < maxRounds) {
+          await new Promise(r => setTimeout(r, 150));
         }
       }
 
