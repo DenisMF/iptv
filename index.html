@@ -872,7 +872,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1425';
+    const BUILD_VERSION = '20261225-1437';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -1467,11 +1467,11 @@
       if (playlistSource.customUrl) {
         customPlaylistInfo.textContent = isCustomActive
           ? `Свой плейлист: ${playlistSource.customUrl}`
-          : `Сохранён свой адрес (сейчас выбран ${activeName}): ${playlistSource.customUrl}`;
+          : `Сохранён свой адрес • выбран ${activeName}`;
       } else if (activeSource.mode !== DEFAULT_PRESET) {
-        customPlaylistInfo.textContent = `Сейчас выбран плейлист: ${activeName} (свой адрес не задан)`;
+        customPlaylistInfo.textContent = `Сейчас выбран плейлист: ${activeName}`;
       } else {
-        customPlaylistInfo.textContent = 'Свой плейлист не задан (выбран Основной)';
+        customPlaylistInfo.textContent = 'Свой плейлист не задан';
       }
 
       const clearMode = shouldShowClearCustomButton();
