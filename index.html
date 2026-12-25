@@ -7,8 +7,8 @@
 
   КЛЮЧИ LOCALSTORAGE:
   - denismf_iptv_favorites_v1 - массив URL/ключей избранных каналов.
-  - denismf_iptv_playlist_source_v1 - объект { mode, customUrl } с выбранным
-    пресетом или сохранённым адресом своего плейлиста.
+  - denismf_iptv_playlist_source_v1 - объект { mode, customUrl, localLabel } с выбранным
+    пресетом, адресом своего плейлиста или меткой локального списка.
   - denismf_iptv_settings_v1 - настройки воспроизведения и интерфейса.
   - denismf_iptv_last_channel_v1 - ключ последнего открытого канала.
   - denismf_iptv_muted_v1 - сохранённое состояние звука (false = звук включён).
@@ -853,7 +853,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1145';
+    const BUILD_VERSION = '20261225-1155';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -900,6 +900,7 @@
     // Формирует строковый ключ кэша для конкретного источника (основного, доп. пресета или своего URL).
     const getPlaylistCacheKey = (src) => {
       if (!src) return '';
+      if (src.mode === 'local') return `local:${String(src.localLabel || localPlaylistLabel || 'playlist').trim()}`;
       return src.mode === 'custom' ? `custom:${cleanUrl(src.customUrl)}` : `preset:${src.mode}`;
     };
     // Определяет, является ли источник основным плейлистом по умолчанию.
@@ -939,6 +940,9 @@
       const entry = isPrimarySource(src) ? store.primary : store.secondary;
       if (!entry) return null;
       const expectedKey = getPlaylistCacheKey(src);
+      if (src?.mode === 'local') {
+        return entry.key.startsWith('local:') ? entry : null;
+      }
       if (entry.key !== expectedKey || cleanUrl(entry.url) !== cleanUrl(targetUrl)) return null;
       return entry;
     };
@@ -962,9 +966,13 @@
         // Загружает сохранённый источник плейлиста и проверяет, что режим известен (пресет или 'custom').
     const loadPlaylistSource = () => {
       const p = readJson(PLAYLIST_STATE_KEY, null);
-      if (!p || typeof p !== 'object') return { mode: DEFAULT_PRESET, customUrl: '' };
+      if (!p || typeof p !== 'object') return { mode: DEFAULT_PRESET, customUrl: '', localLabel: '' };
       const mode = typeof p.mode === 'string' && (PLAYLIST_PRESETS[p.mode] || p.mode === 'custom' || p.mode === 'local') ? p.mode : DEFAULT_PRESET;
-      return { mode, customUrl: typeof p.customUrl === 'string' ? p.customUrl.trim() : '' };
+      return {
+        mode,
+        customUrl: typeof p.customUrl === 'string' ? p.customUrl.trim() : '',
+        localLabel: typeof p.localLabel === 'string' ? p.localLabel.trim() : ''
+      };
     };
     // Нормализует строку URL (убирает пробелы по краям, для нестрок возвращает пустую строку).
     const cleanUrl = (url) => (typeof url === 'string' ? url.trim() : '');
@@ -1144,7 +1152,7 @@
     if (typeof settings.showLogos !== 'boolean') settings.showLogos = true;
     let sortAlphabetical = false;
     let rawPlaylistText = '';
-    let localPlaylistLabel = '';
+    let localPlaylistLabel = playlistSource.localLabel || '';
     let channels = [];
     let visibleChannels = [];
     let allGroups = [];
@@ -1594,8 +1602,27 @@
       const requestId = ++playlistLoadId;
       const isLatestRequest = () => requestId === playlistLoadId;
       const { isManual = false, targetSource = playlistSource, resetCurrent = false, showPlaylistBanner = false } = options;
-      const targetUrl = getSourceUrl(targetSource);
       const sourceLabel = getSourceShortLabel(targetSource);
+      if (targetSource.mode === 'local') {
+        const cachedLocal = loadPlaylistCache(targetSource, '');
+        if (cachedLocal) {
+          const parsedLocal = parseM3U(cachedLocal.text);
+          if (parsedLocal.valid) {
+            if (!localPlaylistLabel && cachedLocal.key.startsWith('local:')) {
+              localPlaylistLabel = `${cachedLocal.key.slice(6)} - локальный`;
+            }
+            applyParsedPlaylist(cachedLocal.text, parsedLocal, { fromCache: true, fetchedAt: cachedLocal.fetchedAt });
+            probeLogoHosts(parsedLocal.channels);
+            return;
+          }
+        }
+        // Если локального кэша нет, откатываемся к сохранённому custom или основному пресету.
+        targetSource = targetSource.customUrl
+          ? { mode: 'custom', customUrl: targetSource.customUrl, localLabel: '' }
+          : { mode: DEFAULT_PRESET, customUrl: '', localLabel: '' };
+      }
+
+      const targetUrl = getSourceUrl(targetSource);
       if (!targetUrl) {
         showStatus('Укажите адрес плейлиста в меню выбора');
         return;
@@ -1689,20 +1716,24 @@
       } catch (err) {
         // Ошибка устаревшего запроса не должна менять статус или подменять актуальный список.
         if (!isLatestRequest()) return;
-        console.error(`[IPTV] Не удалось добавить/загрузить плейлист (${maskSecretParams(targetUrl)}): ${err.message}`);
+        const isHttpBlocked = isHttpsPage() && /^http:\/\//i.test(targetUrl);
+        const reasonText = isHttpBlocked
+          ? 'Mixed Content: браузер блокирует HTTP-плейлист на HTTPS-странице'
+          : (err.message || 'CORS / ошибка сети или прокси');
+        console.error(`[IPTV] Не удалось добавить/загрузить плейлист (${maskSecretParams(targetUrl)}): ${reasonText}`);
         if (cached) {
           const parsedCached = parseM3U(cached.text);
           if (parsedCached.valid) {
             applyParsedPlaylist(cached.text, parsedCached, {
               fromCache: true,
               fetchedAt: cached.fetchedAt,
-              fallbackReason: err.message
+              fallbackReason: reasonText
             });
             return;
           }
         }
         syncPlaylistMenuUI();
-        showStatus(`${sourceLabel} • Не обновлён: ${err.message}`);
+        showStatus(`${sourceLabel} • Не загружен: ${reasonText}`);
       }
     }
 
@@ -1775,8 +1806,8 @@
       localPlaylistLabel = displayLabel;
 
       playlistLoadId++;
-      activeSource = { mode: 'local', customUrl: playlistSource.customUrl };
-      playlistSource = { mode: 'local', customUrl: playlistSource.customUrl };
+      activeSource = { mode: 'local', customUrl: playlistSource.customUrl, localLabel: displayLabel };
+      playlistSource = { mode: 'local', customUrl: playlistSource.customUrl, localLabel: displayLabel };
       writeJson(PLAYLIST_STATE_KEY, playlistSource);
 
       // Записываем локальный плейлист в кэш (слот secondary, чтобы не затирать основной), с ключом local:<name>
