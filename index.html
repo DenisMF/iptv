@@ -732,11 +732,11 @@
         <button type="button" class="playlist-option active" data-preset="denismf">📺 Основной плейлист <small data-preset-url="denismf"></small></button>
         <div class="custom-section">
           <div class="custom-info" id="customPlaylistInfo">Свой плейлист: не задан</div>
-          <div class="custom-info" style="opacity:.85">Ссылки с GitHub (HTTPS) грузятся напрямую; чужие списки часто режет CORS — проще скачать и открыть через 📁.</div>
+          
           <div class="custom-url-box">
             <input type="url" id="customPlaylistInput" placeholder="https://.../playlist.m3u">
             <button type="button" id="customActionBtn">OK</button>
-            <button type="button" id="customFileBtn" class="extra-toggle-btn" title="Загрузить локальный .m3u/.m3u8 файл" aria-label="Загрузить локальный файл плейлиста">📁</button>
+            <button type="button" id="customFileBtn" class="extra-toggle-btn" title="Загрузить локальный .m3u/.m3u8 файл (HTTPS с GitHub грузятся напрямую; чужие списки часто режет CORS)" aria-label="Загрузить локальный файл плейлиста">📁</button>
             <button type="button" id="extraToggleBtn" class="extra-toggle-btn" title="Показать дополнительные плейлисты" aria-label="Показать дополнительные плейлисты" aria-expanded="false">▾</button>
           </div>
           <input type="file" id="customPlaylistFileInput" accept=".m3u,.m3u8,.txt,text/plain,application/x-mpegurl,audio/x-mpegurl" style="display:none">
@@ -871,7 +871,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1330';
+    const BUILD_VERSION = '20261225-1345';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -895,7 +895,7 @@
     const NATIVE_TIMEOUT_MS = 2200;
     // Ограничиваем ожидание HLS-манифеста: CDN может присылать бесконечные
     // non-fatal ошибки (например, keyLoadError), не завершая загрузку явно.
-    const HLS_SESSION_TIMEOUT_MS = 3800;
+    const HLS_SESSION_TIMEOUT_MS = 8500;
     // Ограничиваем зависание HLS.js на бесконечных non-fatal ошибках CDN, но даём запас на старт.
 
     // Блок работы с localStorage и нормализации URL: безопасное чтение/запись, ключи каналов и catchup
@@ -2371,11 +2371,17 @@
           });
         };
 
-        // Создаёт сессию HLS.js с ограниченными ретраями и fallback на Native <video> при фатальной ошибке.
+        // Создаёт сессию HLS.js с ограниченными ретраями и fallback на Native <video> при фатальной ошибке или таймауте.
         const startHlsSession = (isFallback, onDone) => {
           if (!(window.Hls && Hls.isSupported())) return false;
           let resolved = false;
           let startupTimer = null;
+          const cleanupInstance = (inst) => {
+            try { inst.stopLoad(); } catch {}
+            try { inst.detachMedia(); } catch {}
+            try { inst.destroy(); } catch {}
+            if (hls === inst) hls = null;
+          };
           const done = (ok) => {
             if (resolved) return;
             resolved = true;
@@ -2393,27 +2399,35 @@
             fragLoadingMaxRetry: 1
           });
           hls = hlsInstance;
-          // Если MANIFEST_PARSED не приходит, завершаем попытку и даём fallback-цепочке продолжиться.
+          // Если MANIFEST_PARSED не приходит за отведённое время, освобождаем экземпляр и пробуем Native <video>.
           startupTimer = setTimeout(() => {
-            if (!isActive() || hls !== hlsInstance) return done(false);
-            try { hlsInstance.destroy(); } catch {}
-            if (hls === hlsInstance) hls = null;
-            done(false);
+            if (resolved) return;
+            if (!isActive() || hls !== hlsInstance) {
+              cleanupInstance(hlsInstance);
+              return done(false);
+            }
+            cleanupInstance(hlsInstance);
+            if (isFallback) return done(false);
+            runNativeAttempt(`Нативный${schemeTag}`, 'HLS.js (таймаут)').then(done);
           }, HLS_SESSION_TIMEOUT_MS);
-          hls.loadSource(streamUrl);
-          hls.attachMedia(video);
-          hls.on(Hls.Events.MANIFEST_PARSED, () => {
-            if (!isActive()) return done(false);
+          hlsInstance.loadSource(streamUrl);
+          hlsInstance.attachMedia(video);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+            if (resolved) return;
+            if (!isActive() || hls !== hlsInstance) {
+              cleanupInstance(hlsInstance);
+              return done(false);
+            }
             tryPlay('HLS.js', `HLS${schemeTag}${isFallback ? ' (резерв)' : ''}`, isFallback).then(({ ok }) => {
-              if (!ok && hls) {
-                try { hls.destroy(); } catch {}
-                hls = null;
+              if (resolved) return;
+              if (!ok) {
+                cleanupInstance(hlsInstance);
               }
               done(ok);
             });
           });
-          hls.on(Hls.Events.ERROR, (event, data) => {
-            if (!isActive()) return done(false);
+          hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+            if (resolved || !isActive() || hls !== hlsInstance) return;
             logDiag(channel.name, {
               event: data.fatal ? (isFallback ? 'fallback-fatal-error' : 'engine-error-fallback') : 'cdn-or-player-error',
               streamType,
@@ -2425,13 +2439,10 @@
               fatal: data.fatal
             });
             if (!data.fatal) return;
+            cleanupInstance(hlsInstance);
             if (isFallback) {
-              try { hls.destroy(); } catch {}
-              hls = null;
               return done(false);
             }
-            try { hls.destroy(); } catch {}
-            hls = null;
             runNativeAttempt(`Нативный${schemeTag}`, 'HLS.js').then(done);
           });
           return true;
@@ -2501,27 +2512,36 @@
                 settled = true;
                 resolve(ok);
               };
-              tsPlayer = mpegts.createPlayer({ type: 'mse', isLive: true, url: streamUrl }, { enableWorker: true, liveBufferLatencyChasing: true });
-              tsPlayer.attachMediaElement(video);
-              tsPlayer.load();
+              const localTsPlayer = mpegts.createPlayer({ type: 'mse', isLive: true, url: streamUrl }, { enableWorker: true, liveBufferLatencyChasing: true });
+              tsPlayer = localTsPlayer;
+              const cleanupTs = () => {
+                try { localTsPlayer.pause(); } catch {}
+                try { localTsPlayer.unload(); } catch {}
+                try { localTsPlayer.detachMediaElement(); } catch {}
+                try { localTsPlayer.destroy(); } catch {}
+                if (tsPlayer === localTsPlayer) tsPlayer = null;
+              };
+              localTsPlayer.attachMediaElement(video);
+              localTsPlayer.load();
               tryPlay('mpegts.js', `MPEG-TS${schemeTag}`).then(({ ok }) => {
-                if (!isActive() || settled) return done(false);
+                if (settled) return;
+                if (!isActive() || tsPlayer !== localTsPlayer) {
+                  cleanupTs();
+                  return done(false);
+                }
                 if (ok) return done(true);
-                // При любом отказе запуска освобождаем MSE-движок и пробуем нативный video.
-                try { tsPlayer.destroy(); } catch {}
-                tsPlayer = null;
+                cleanupTs();
                 runNativeAttempt(`Нативный${schemeTag}`, 'mpegts.js').then(done);
               }).catch(() => {
                 if (settled) return;
-                try { tsPlayer?.destroy(); } catch {}
-                tsPlayer = null;
+                cleanupTs();
+                if (!isActive()) return done(false);
                 runNativeAttempt(`Нативный${schemeTag}`, 'mpegts.js').then(done);
               });
-              tsPlayer.on(mpegts.Events.ERROR, (type, detail, info) => {
-                if (!isActive()) return done(false);
+              localTsPlayer.on(mpegts.Events.ERROR, (type, detail, info) => {
+                if (settled || !isActive() || tsPlayer !== localTsPlayer) return;
                 logDiag(channel.name, { event: 'engine-error-fallback', streamType, fromEngine: 'mpegts.js', toEngine: 'Native <video>', url: streamUrl, type, detail, info });
-                try { tsPlayer.destroy(); } catch {}
-                tsPlayer = null;
+                cleanupTs();
                 runNativeAttempt(`Нативный${schemeTag}`, 'mpegts.js').then(done);
               });
             });
