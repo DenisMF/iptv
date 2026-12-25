@@ -871,7 +871,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1402';
+    const BUILD_VERSION = '20261225-1415';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -1808,9 +1808,8 @@
 
     const PLAYLIST_CORS_PROXIES = [
       (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
-      (u) => `https://thingproxy.freeboard.io/fetch/${u}`,
       (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
-      (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`
+      (u) => `https://api.cors.lol/?url=${encodeURIComponent(u)}`
     ];
 
     async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
@@ -1828,6 +1827,13 @@
       }
     }
 
+    const isLikelyM3UContent = (text) => {
+      if (typeof text !== 'string') return false;
+      const t = text.trim();
+      if (!t || /^\s*<!doctype html|<html[\s>]/i.test(t)) return false;
+      return /#EXTM3U|#EXTINF:/i.test(t);
+    };
+
     async function fetchPlaylistTextWithFallback(targetUrl, signal, onProgress = null) {
       const cleanTarget = cleanUrl(targetUrl);
       const isHttpOnHttps = isHttpsPage() && /^http:\/\//i.test(cleanTarget);
@@ -1836,7 +1842,7 @@
       let corsBlocked = false;
 
       if (!isHttpOnHttps) {
-        // 1. Прямые запросы (без лишних повторов при явной блокировке CORS на том же URL)
+        // 1. Всегда пробуем напрямую первым (локальный запуск, file://, localhost или сайты с CORS)
         for (const useBust of [false, true]) {
           const sep = cleanTarget.includes('?') ? '&' : '?';
           const reqUrl = useBust ? `${cleanTarget}${sep}t=${Date.now()}` : cleanTarget;
@@ -1844,7 +1850,8 @@
             const res = await fetchWithTimeout(reqUrl, { cache: useBust ? 'no-store' : 'default', signal }, 2500);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const text = await res.text();
-            if (text && text.trim()) return { text, viaProxy: false };
+            if (isLikelyM3UContent(text)) return { text, viaProxy: false };
+            lastErr = new Error('не M3U');
           } catch (err) {
             if (signal?.aborted) throw err;
             lastErr = err;
@@ -1858,9 +1865,9 @@
         onProgress?.('HTTP-плейлист • пробую через прокси...');
       }
 
-      // 2. Резервные CORS-прокси (короткий таймаут, чтобы не держать долгую паузу при сбое)
+      // 2. Резервные CORS-прокси только если прямой запрос не удался (или HTTP на HTTPS)
       const proxyErrors = [];
-      const proxyTimeoutMs = isHttpOnHttps ? 1800 : 2400;
+      const proxyTimeoutMs = isHttpOnHttps ? 1800 : 2200;
       for (const makeProxy of PLAYLIST_CORS_PROXIES) {
         if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
         const proxyUrl = makeProxy(cleanTarget);
@@ -1871,7 +1878,8 @@
             continue;
           }
           const text = await res.text();
-          if (text && text.trim()) return { text, viaProxy: true };
+          if (isLikelyM3UContent(text)) return { text, viaProxy: true };
+          proxyErrors.push('not-m3u');
         } catch (err) {
           if (signal?.aborted) throw err;
           proxyErrors.push(err?.name === 'AbortError' ? 'timeout' : (err?.message || 'error'));
