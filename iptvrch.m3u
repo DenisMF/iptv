@@ -1554,6 +1554,10 @@ http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/CH_R01_KARUSEL/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MIR_2/variant.m3u8
 
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="mir-pl2" channelId="138",Мир (+2)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv2_2500/playlist.m3u8
+
 #EXTINF:-1 group-title="Региональные плюс" tvg-id="mir-pl4" channelId="138" shift="+4" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мир (+4)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MIR_4/variant.m3u8
@@ -1561,6 +1565,10 @@ http://zabava-htlive.cdn.ngenix.net/hls/CH_MIR_4/variant.m3u8
 #EXTINF:-1 group-title="Региональные плюс" tvg-id="mir-pl7" channelId="138" shift="+7" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Мир (+7)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
 http://zabava-htlive.cdn.ngenix.net/hls/CH_MIR_7/variant.m3u8
+
+#EXTINF:-1 group-title="Региональные плюс" tvg-id="mir-pl7" channelId="138" shift="+7",Мир (+7)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv7_2500/playlist.m3u8
 
 #EXTINF:-1 group-title="Региональные плюс" tvg-id="muztv-pl2" channelId="136" shift="+2" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Муз ТВ (+2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
@@ -4058,3 +4066,333 @@ https://denismf.github.io/iptv/logo_old.mp4
 
 #EXTINF:-1 group-title="Авторство" tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",denismf.github.io/iptv
 https://raw.githubusercontent.com/DenisMF/iptv/refs/heads/main/logo.mp4
+
+
+
+#EXTINF:-1 group-title="ТЕСТ",360 - Канал-С (Серов)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/ch_r01_ott_kanalc/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",360 - Рубин-ТВ (Оса)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-perm-htlive.cdn.ngenix.net/hls/ch_r01_ott_rubintv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Архыз-24 Light (Карачаево-Черкесия)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-cherks-htlive.cdn.ngenix.net/hls/ch_r03_ott_sth_cherks_arkhiz24lite/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Девон-инфо (Уфа)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s45177.cdn.ngenix.net/hls/ch_r02_devoninfo/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Домашний (+4)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-bul-htlive.cdn.ngenix.net/hls/ch_r04_domashny_altay/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Заб.TV 24
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-chita-htlive.cdn.ngenix.net/hls/ch_r01_ott_sib_chita_zabtv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Мир +2
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv2_2500/playlist.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Мир +7
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv7_2500/playlist.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",НТВ (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-saratov-htlive.cdn.ngenix.net/hls/ch_r03_ott_vlg_saratov_ntv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",НТВ (+2)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-ekt-htlive.cdn.ngenix.net/hls/ch_r03_ott_ntv_ural_ekt/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",НТВ (+5)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-uude-htlive.cdn.ngenix.net/hls/ch_r03_ntv_burat/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ОТР
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-nw-vol-htlive.cdn.ngenix.net/hls/ch_r01_otr_vlgd/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ОТР
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://flussonic.mkpnet.ru/tv-22ed9087cd194d2b/video.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ОТР (+4) Новосибирск
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-nsk-htlive.cdn.ngenix.net/hls/ch_r04_otr_nso/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ОТР (+5) Иркутск
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-irk-htlive.cdn.ngenix.net/hls/ch_r03_ott_sib_irk_otr/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ОТР (+7) Хабаровск
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s97982.cdn.ngenix.net/hls/ch_r27_ott_dv_hvsk_otr/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ОТР (+8) Магадан
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s20441.cdn.ngenix.net/hls/ch_r49_ott_dv_mgdn_otr/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ОТР (+8) Петропавловск-Камчатский
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s14131.cdn.ngenix.net/hls/ch_r41_ott_dv_kam_otr/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ОТР (+8) Южно-Сахалинск
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s14553.cdn.ngenix.net/hls/ch_r65_ott_dv_slin_otr/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-saratov-htlive.cdn.ngenix.net/hls/ch_r03_ott_vlg_saratov_1tv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-saratov-htlive.cdn.ngenix.net/hls/ch_r03_1tv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+3)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/ch_r03_ott_sib_omsk_1tv_omskobl/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+4)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-krsk-htlive.cdn.ngenix.net/hls/ch_r03_1tv_krasn_krai/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+5)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-irk-htlive.cdn.ngenix.net/hls/ch_r03_1tv_irkutsk/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+7)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s97982.cdn.ngenix.net/hls/ch_r27_1tv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+8)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s14553.cdn.ngenix.net/hls/ch_r03_ott_dv_slin_1tv_slin/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+8)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s20441.cdn.ngenix.net/hls/ch_r49_ott_dv_mgdn_1tv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Первый канал (+9)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s14131.cdn.ngenix.net/hls/ch_r41_ott_dv_kam_1tv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Продвижение (Тамбов)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ct-tamb-htlive.cdn.ngenix.net/hls/ch_r03_prodvizhenie/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Пятница +7
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://a3569456000-zabava-htlive.cdn.ngenix.net/hls/ch_friday_7/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Пятый канал (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/ch_r02_ott_sth_astrh_5tv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Пятый канал (-1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/ch_r02_ott_nw_klgr_5tv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",РБК / GLN Геленджик
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-krdar-htlive.cdn.ngenix.net/hls/ch_r06_ott_sth_krdar_rbc-gel/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",РБК Новосибирск
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-nsk-htlive.cdn.ngenix.net/hls/ch_r01_ott_sib_nsk_rbc/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",РБК Пермь
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-perm-htlive.cdn.ngenix.net/hls/ch_r02_ott_rbc_perm/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",РЕН ТВ (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/ch_r02_ott_sth_astrh_rentv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",РЕН ТВ (+5)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-uude-htlive.cdn.ngenix.net/hls/ch_r02_rentv_burat/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",РЕН ТВ (-1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/ch_r02_rentv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-saratov-htlive.cdn.ngenix.net/hls/ch_r04_ott_vlg_saratov_rossia1/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 (+3)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/ch_r04_ott_sib_omsk_rossia1_omskobl/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 (+5)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-uude-htlive.cdn.ngenix.net/hls/ch_r04_ott_sib_uude_rossia1_ulan/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 (+5)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-irk-htlive.cdn.ngenix.net/hls/ch_r04_ott_sib_irk_rossia1/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 (+8)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s20441.cdn.ngenix.net/hls/ch_r49_ott_dv_mgdn_rossia1/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 (+9)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s14131.cdn.ngenix.net/hls/ch_r41_ott_dv_kam_rossia1/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 (-1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/ch_r04_ott_nw_klgr_rossia1/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 - ГТРК Дон-ТР
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-rd-htlive.cdn.ngenix.net/hls/ch_r04_ott_sth_rd_rossia1/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 1 / ГТРК Южный Урал
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-chel-htlive.cdn.ngenix.net/hls/ch_r04_ott_rossia1_ural_chel/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 24 (+2)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-tum-htlive.cdn.ngenix.net/hls/ch_r01_rossia24_rtrs_tum/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия 24 / ГТРК Южный Урал
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-chel-htlive.cdn.ngenix.net/hls/ch_r01_ott_rossia24_ural_chel/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия К (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/ch_r02_ott_sth_astrh_rossiak/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия К (+5)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-uude-htlive.cdn.ngenix.net/hls/ch_r02_rossiak_burat/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия-24 (Магадан)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s20441.cdn.ngenix.net/hls/ch_r49_ott_dv_mgdn_rossia24/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Россия-24 (Хабаровск)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s97982.cdn.ngenix.net/hls/ch_r27_ott_dv_hvsk_rossia24/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Самара
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/ch_r03_ott_vlg_samara_ntv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Самотлор (Нижневартовск)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-sur-htlive.cdn.ngenix.net/hls/ch_r01_samotlor/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Сейм (Курск)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ct-kursk-htlive.cdn.ngenix.net/hls/ch_r01_seim/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Селенга-ТВ
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-uude-htlive.cdn.ngenix.net/hls/ch_r01_ott_sib_uude_selenga/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Семью семь (Ивановская область)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ct-ivan-htlive.cdn.ngenix.net/hls/ch_r03_7x7/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Сигма HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://lifecam.sigma-ktv.ru/ctv/tracks-v1a1/mono.ts.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",СТС (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/ch_r02_ott_sth_astrh_sts/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",СТС (+6)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-chita-htlive.cdn.ngenix.net/hls/ch_r01_sts_zk/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",СТС (-1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/ch_r02_sts/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",СТС - Пирамида ТВ (Назарово)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-krsk-htlive.cdn.ngenix.net/hls/ch_r01_pyramid_nazar/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТВ Центр (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/ch_r04_ott_sth_astrh_tvc/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТВ Центр (+5)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-uude-htlive.cdn.ngenix.net/hls/ch_r04_tvc_burat/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТВ3 (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-astrh-htlive.cdn.ngenix.net/hls/ch_r01_ott_sth_astrh_tv3/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТВ3 (+3)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/ch_r01_tv3_omskobl/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТВ3 (+5)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-uude-htlive.cdn.ngenix.net/hls/ch_r01_tv3_burat/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТВ3 (-1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-nw-klgr-htlive.cdn.ngenix.net/hls/ch_r01_tv3/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Телевитрина-Восток (Новосибирск)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-nsk-htlive.cdn.ngenix.net/hls/ch_r01_vitrinavostok/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТНВ
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-kzn-htlive.cdn.ngenix.net/hls/ch_r01_ott_vlg_kzn_tnvt/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТНВ-Планета
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-nbk-htlive.cdn.ngenix.net/hls/ch_r04_ott_tnv_planeta_ural/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТНВ-Планета
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-nn-htlive.cdn.ngenix.net/hls/ch_r05_tnv/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТРК Канал-16 (Саров)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-nn-htlive.cdn.ngenix.net/hls/ch_r01_kanal16/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",ТСТ HD(Черемхово)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-irk-htlive.cdn.ngenix.net/hls/ch_r04_tst/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Хабаровск
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s97982.cdn.ngenix.net/hls/ch_r27_ott_dv_hvsk_habarovsk/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Че (Омск)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/ch_r02_ott_sib_omsk_peretz/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Че! (+2)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-ural-chel-htlive.cdn.ngenix.net/hls/ch_r02_ott_peretz/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Че! - Музыкальное телевидение Сахалина(Сахалин)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://s14553.cdn.ngenix.net/hls/ch_r02_peretz_slin/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Шахты ТВ
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-sth-rd-htlive.cdn.ngenix.net/hls/ch_r02_shahty/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Ю (+1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-samara-htlive.cdn.ngenix.net/hls/ch_r03_ott_vlg_samara_u/variant.m3u8
+
+#EXTINF:-1 group-title="ТЕСТ",Ю ТВ
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 YaBrowser/26.10.0.0 Safari/537.36
+http://rt-vlg-chr-htlive.cdn.ngenix.net/hls/ch_r01_ott_vlg_chr_utv/variant.m3u8
