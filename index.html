@@ -851,7 +851,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261223-1325';
+    const BUILD_VERSION = '20261225-1115';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -1467,6 +1467,9 @@
         customPlaylistInput.focus();
         return;
       }
+      if (isHttpsPage() && /^http:\/\//i.test(entered)) {
+        showStatus('HTTP-адрес на HTTPS-странице — пробую через HTTPS...');
+      }
       selectSourceAndLoad({ mode: 'custom', customUrl: entered });
     }
 
@@ -1652,9 +1655,26 @@
       const { signal } = playlistAbortController;
       showStatus(isManual ? `${sourceLabel} • Обновление...` : `${sourceLabel} • Загрузка...`);
       try {
-        const sep = targetUrl.includes('?') ? '&' : '?';
-        const response = await fetch(`${targetUrl}${sep}t=${Date.now()}`, { signal });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const fetchCandidates = (isHttpsPage() && /^http:\/\//i.test(targetUrl))
+          ? [upgradeToHttps(targetUrl), targetUrl]
+          : [targetUrl];
+        let response = null;
+        let lastErr = null;
+        for (let i = 0; i < fetchCandidates.length; i++) {
+          const candidateUrl = fetchCandidates[i];
+          if (isHttpsPage() && /^http:\/\//i.test(candidateUrl)) continue;
+          const sep = candidateUrl.includes('?') ? '&' : '?';
+          try {
+            const res = await fetch(`${candidateUrl}${sep}t=${Date.now()}`, { signal });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            response = res;
+            break;
+          } catch (err) {
+            if (err?.name === 'AbortError') throw err;
+            lastErr = err;
+          }
+        }
+        if (!response) throw (lastErr || new Error('Failed to fetch'));
         const text = await response.text();
         if (!isLatestRequest()) return;
         const parsed = parseM3U(text);
