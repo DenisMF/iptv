@@ -719,8 +719,10 @@
           <div class="custom-url-box">
             <input type="url" id="customPlaylistInput" placeholder="https://.../playlist.m3u">
             <button type="button" id="customActionBtn">OK</button>
+            <button type="button" id="customFileBtn" class="extra-toggle-btn" title="Загрузить локальный .m3u/.m3u8 файл" aria-label="Загрузить локальный файл плейлиста">📁</button>
             <button type="button" id="extraToggleBtn" class="extra-toggle-btn" title="Показать дополнительные плейлисты" aria-label="Показать дополнительные плейлисты" aria-expanded="false">▾</button>
           </div>
+          <input type="file" id="customPlaylistFileInput" accept=".m3u,.m3u8,.txt,text/plain,application/x-mpegurl,audio/x-mpegurl" style="display:none">
         </div>
         <div class="extra-playlists" id="extraPlaylists" aria-hidden="true">
           <div class="menu-heading">Дополнительные источники</div>
@@ -851,7 +853,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1115';
+    const BUILD_VERSION = '20261225-1135';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -1475,6 +1477,21 @@
 
     // Кнопка OK/✕ и Enter в поле своего плейлиста.
     customActionBtn.addEventListener('click', () => (shouldShowClearCustomButton() ? clearCustomPlaylist() : applyCustomPlaylist()));
+    const customFileBtn = $('customFileBtn');
+    const customPlaylistFileInput = $('customPlaylistFileInput');
+    customFileBtn?.addEventListener('click', () => customPlaylistFileInput?.click());
+    customPlaylistFileInput?.addEventListener('change', async () => {
+      const file = customPlaylistFileInput.files?.[0];
+      customPlaylistFileInput.value = '';
+      if (!file) return;
+      try {
+        const text = await file.text();
+        closePlaylistMenu();
+        applyLocalPlaylistText(text, file.name);
+      } catch (err) {
+        showStatus('Ошибка чтения файла: ' + (err?.message || err));
+      }
+    });
     customPlaylistInput.addEventListener('input', syncPlaylistMenuUI);
     customPlaylistInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -1655,27 +1672,7 @@
       const { signal } = playlistAbortController;
       showStatus(isManual ? `${sourceLabel} • Обновление...` : `${sourceLabel} • Загрузка...`);
       try {
-        const fetchCandidates = (isHttpsPage() && /^http:\/\//i.test(targetUrl))
-          ? [upgradeToHttps(targetUrl), targetUrl]
-          : [targetUrl];
-        let response = null;
-        let lastErr = null;
-        for (let i = 0; i < fetchCandidates.length; i++) {
-          const candidateUrl = fetchCandidates[i];
-          if (isHttpsPage() && /^http:\/\//i.test(candidateUrl)) continue;
-          const sep = candidateUrl.includes('?') ? '&' : '?';
-          try {
-            const res = await fetch(`${candidateUrl}${sep}t=${Date.now()}`, { signal });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            response = res;
-            break;
-          } catch (err) {
-            if (err?.name === 'AbortError') throw err;
-            lastErr = err;
-          }
-        }
-        if (!response) throw (lastErr || new Error('Failed to fetch'));
-        const text = await response.text();
+        const { text } = await fetchPlaylistTextWithFallback(targetUrl, signal);
         if (!isLatestRequest()) return;
         const parsed = parseM3U(text);
         if (!parsed.valid) throw new Error(parsed.reason || 'Некорректный формат плейлиста');
@@ -1701,6 +1698,85 @@
         }
         syncPlaylistMenuUI();
         showStatus(`${sourceLabel} • Не обновлён: ${err.message}`);
+      }
+    }
+
+    const PLAYLIST_CORS_PROXIES = [
+      (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+      (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`
+    ];
+
+    async function fetchPlaylistTextWithFallback(targetUrl, signal) {
+      const candidates = [];
+      const addCandidate = (u) => {
+        const clean = cleanUrl(u);
+        if (!clean) return;
+        if (isHttpsPage() && /^http:\/\//i.test(clean)) {
+          const upgraded = upgradeToHttps(clean);
+          if (!candidates.includes(upgraded)) candidates.push(upgraded);
+          return;
+        }
+        if (!candidates.includes(clean)) candidates.push(clean);
+      };
+      addCandidate(targetUrl);
+
+      let lastErr = null;
+      // 1. Прямые запросы (сначала без cache-busting, затем с ?t=, чтобы не ломать строгие серверы/прокси)
+      for (const baseUrl of candidates) {
+        for (const useBust of [false, true]) {
+          const sep = baseUrl.includes('?') ? '&' : '?';
+          const reqUrl = useBust ? `${baseUrl}${sep}t=${Date.now()}` : baseUrl;
+          try {
+            const res = await fetch(reqUrl, { signal, cache: useBust ? 'no-store' : 'default' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            if (text && text.trim()) return { text, viaProxy: false };
+          } catch (err) {
+            if (err?.name === 'AbortError') throw err;
+            lastErr = err;
+          }
+        }
+      }
+
+      // 2. Резервные CORS-прокси (на GitHub Pages многие внешние M3U без Access-Control-Allow-Origin режутся браузером)
+      const primaryUrl = candidates[0] || targetUrl;
+      for (const makeProxy of PLAYLIST_CORS_PROXIES) {
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        const proxyUrl = makeProxy(primaryUrl);
+        try {
+          const res = await fetch(proxyUrl, { signal });
+          if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
+          const text = await res.text();
+          if (text && text.trim()) return { text, viaProxy: true };
+        } catch (err) {
+          if (err?.name === 'AbortError') throw err;
+          lastErr = err;
+        }
+      }
+
+      throw (lastErr || new Error('Failed to fetch'));
+    }
+
+    function applyLocalPlaylistText(text, fileName = 'Локальный файл') {
+      const parsed = parseM3U(text);
+      if (!parsed.valid) {
+        showStatus(`Файл не распознан: ${parsed.reason || 'некорректный M3U'}`);
+        return;
+      }
+      playlistLoadId++;
+      rawPlaylistText = text;
+      channels = parsed.channels;
+      allGroups = parsed.groups;
+      currentChannel = null;
+      currentCatchupOffsetSec = 0;
+      syncCatchupBar();
+      populateGroups(allGroups);
+      renderChannels();
+      showStatus(`📁 ${fileName} • Каналов: ${channels.length}`, { holdBannerMs: PLAYLIST_BANNER_MS });
+      if (channels.length > 0 && settings.autoPlay) {
+        playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: true });
+      } else {
+        destroyPlayers();
       }
     }
 
