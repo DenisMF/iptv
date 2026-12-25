@@ -736,7 +736,7 @@
           <div class="custom-url-box">
             <input type="url" id="customPlaylistInput" placeholder="https://.../playlist.m3u">
             <button type="button" id="customActionBtn">OK</button>
-            <button type="button" id="customFileBtn" class="extra-toggle-btn" title="Загрузить локальный .m3u/.m3u8 файл (HTTPS с GitHub грузятся напрямую; чужие списки часто режет CORS)" aria-label="Загрузить локальный файл плейлиста">📁</button>
+            <button type="button" id="customFileBtn" class="extra-toggle-btn" title="Загрузить локальный .m3u/.m3u8 файл (внешние списки может резать CORS или Mixed Content)" aria-label="Загрузить локальный файл плейлиста">📁</button>
             <button type="button" id="extraToggleBtn" class="extra-toggle-btn" title="Показать дополнительные плейлисты" aria-label="Показать дополнительные плейлисты" aria-expanded="false">▾</button>
           </div>
           <input type="file" id="customPlaylistFileInput" accept=".m3u,.m3u8,.txt,text/plain,application/x-mpegurl,audio/x-mpegurl" style="display:none">
@@ -813,7 +813,7 @@
       </ul>
       <div class="about-section-title">Как пользоваться</div>
       <ul>
-        <li><b>Свой плейлист:</b> включите «Панель плейлиста и действий» в настройках и откройте <code>📂</code>. При работе с GitHub Pages надёжно загружаются ссылки с доменов GitHub (HTTPS + CORS) или локальные файлы через кнопку <code>📁</code>.</li>
+        <li><b>Свой плейлист:</b> включите «Панель плейлиста и действий» в настройках и откройте <code>📂</code>. Внешние URL могут не открываться из-за CORS или HTTPS/HTTP, поэтому надёжнее использовать локальные файлы через <code>📁</code>.</li>
         <li><b>Поиск и эфир:</b> выберите категорию, введите название через <code>/</code> и переключайтесь стрелками <code>↑</code>/<code>↓</code>.</li>
         <li><b>Архив:</b> у каналов с пометкой <code>архив</code> под видео появляется таймлайн для отката назад.</li>
       </ul>
@@ -871,7 +871,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1345';
+    const BUILD_VERSION = '20261225-1402';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -957,10 +957,16 @@
       const store = readPlaylistCacheStore();
       const entry = isPrimarySource(src) ? store.primary : store.secondary;
       if (!entry) return null;
-      const expectedKey = getPlaylistCacheKey(src);
       if (src?.mode === 'local') {
-        return entry.key.startsWith('local:') ? entry : null;
+        if (!entry.key.startsWith('local:')) return null;
+        if (src.localLabel) {
+          const baseFromLabel = src.localLabel.replace(/\s*-\s*локальный$/i, '').trim();
+          const baseFromKey = entry.key.slice(6).trim();
+          if (baseFromLabel && baseFromKey && baseFromLabel !== baseFromKey) return null;
+        }
+        return entry;
       }
+      const expectedKey = getPlaylistCacheKey(src);
       if (entry.key !== expectedKey || cleanUrl(entry.url) !== cleanUrl(targetUrl)) return null;
       return entry;
     };
@@ -1540,10 +1546,7 @@
       playlistSource = { ...playlistSource, customUrl: entered };
       writeJson(PLAYLIST_STATE_KEY, playlistSource);
       syncPlaylistMenuUI();
-      if (isHttpsPage() && /^http:\/\//i.test(entered)) {
-        showStatus('HTTP-плейлист на HTTPS-странице заблокирован браузером (Mixed Content). Загрузите файл локально через 📁.', { isError: true, holdBannerMs: 3000 });
-        return;
-      }
+
       selectSourceAndLoad({ mode: 'custom', customUrl: entered });
     }
 
@@ -1695,7 +1698,7 @@
       const shouldFetchNetwork = isManual || !cached || (settings.autoUpdatePlaylist && intervalHours > 0 && isCacheExpired);
 
       // Общая функция применения уже распарсенного плейлиста к состоянию и интерфейсу.
-      const applyParsedPlaylist = (text, parsed, meta = {}) => {
+      function applyParsedPlaylist(text, parsed, meta = {}) {
         // Не применяем результат, если пользователь уже запросил другой плейлист.
         if (!isLatestRequest()) return;
         const { fromCache = false, fetchedAt = Date.now(), fallbackReason = '' } = meta;
@@ -1764,7 +1767,9 @@
       const { signal } = playlistAbortController;
       showStatus(isManual ? `${sourceLabel} • Обновление...` : `${sourceLabel} • Загрузка...`);
       try {
-        const { text } = await fetchPlaylistTextWithFallback(targetUrl, signal);
+        const { text } = await fetchPlaylistTextWithFallback(targetUrl, signal, (msg) => {
+          if (isLatestRequest()) showStatus(`${sourceLabel} • ${msg}`);
+        });
         if (!isLatestRequest()) return;
         const parsed = parseM3U(text);
         if (!parsed.valid) throw new Error(parsed.reason || 'Некорректный формат плейлиста');
@@ -1776,12 +1781,12 @@
       } catch (err) {
         // Ошибка устаревшего запроса не должна менять статус или подменять актуальный список.
         if (!isLatestRequest()) return;
-        const isHttpBlocked = isHttpsPage() && /^http:\/\//i.test(targetUrl);
-        const reasonText = isHttpBlocked
-          ? 'Mixed Content: HTTP-плейлист заблокирован на HTTPS-странице'
-          : (err.message || 'CORS / ошибка сети или прокси');
+        const isHttpOnHttps = isHttpsPage() && /^http:\/\//i.test(targetUrl);
+        const reasonText = err?.message || (isHttpOnHttps
+          ? 'прокси не отдали M3U + Mixed Content (HTTP на HTTPS)'
+          : 'CORS / ошибка сети или прокси');
         appLog('error', 'Плейлист', `Не удалось загрузить (${maskSecretParams(targetUrl)}): ${reasonText}`);
-        if (cached && !isHttpBlocked) {
+        if (cached && !isHttpOnHttps) {
           const parsedCached = parseM3U(cached.text);
           if (parsedCached.valid) {
             applyParsedPlaylist(cached.text, parsedCached, {
@@ -1792,8 +1797,12 @@
             return;
           }
         }
+        activeSource = { mode: targetSource.mode, customUrl: playlistSource.customUrl || targetSource.customUrl || '', localLabel: localPlaylistLabel || '' };
         syncPlaylistMenuUI();
-        showStatus(`${sourceLabel} • Не загружен: ${reasonText}`, { isError: true, holdBannerMs: 3000 });
+        if (!channels.length) {
+          channelList.innerHTML = `<div class="empty-list">${sourceLabel}: не удалось загрузить плейлист (${reasonText}). Нажмите ↻ или выберите другой список.</div>`;
+        }
+        showStatus(`${sourceLabel} • Не загружен: ${reasonText}`, { isError: true, holdBannerMs: 6000 });
       }
     }
 
@@ -1819,29 +1828,20 @@
       }
     }
 
-    async function fetchPlaylistTextWithFallback(targetUrl, signal) {
-      const candidates = [];
-      const addCandidate = (u) => {
-        const clean = cleanUrl(u);
-        if (!clean) return;
-        if (isHttpsPage() && /^http:\/\//i.test(clean)) {
-          const upgraded = upgradeToHttps(clean);
-          if (!candidates.includes(upgraded)) candidates.push(upgraded);
-          return;
-        }
-        if (!candidates.includes(clean)) candidates.push(clean);
-      };
-      addCandidate(targetUrl);
+    async function fetchPlaylistTextWithFallback(targetUrl, signal, onProgress = null) {
+      const cleanTarget = cleanUrl(targetUrl);
+      const isHttpOnHttps = isHttpsPage() && /^http:\/\//i.test(cleanTarget);
 
       let lastErr = null;
       let corsBlocked = false;
-      // 1. Прямые запросы (без лишних повторов при явной блокировке CORS на том же URL)
-      for (const baseUrl of candidates) {
+
+      if (!isHttpOnHttps) {
+        // 1. Прямые запросы (без лишних повторов при явной блокировке CORS на том же URL)
         for (const useBust of [false, true]) {
-          const sep = baseUrl.includes('?') ? '&' : '?';
-          const reqUrl = useBust ? `${baseUrl}${sep}t=${Date.now()}` : baseUrl;
+          const sep = cleanTarget.includes('?') ? '&' : '?';
+          const reqUrl = useBust ? `${cleanTarget}${sep}t=${Date.now()}` : cleanTarget;
           try {
-            const res = await fetchWithTimeout(reqUrl, { cache: useBust ? 'no-store' : 'default', signal }, 3500);
+            const res = await fetchWithTimeout(reqUrl, { cache: useBust ? 'no-store' : 'default', signal }, 2500);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const text = await res.text();
             if (text && text.trim()) return { text, viaProxy: false };
@@ -1854,16 +1854,18 @@
             }
           }
         }
+      } else {
+        onProgress?.('HTTP-плейлист • пробую через прокси...');
       }
 
-      // 2. Резервные CORS-прокси (на GitHub Pages сторонние M3U без Access-Control-Allow-Origin режутся браузером)
-      const primaryUrl = candidates[0] || targetUrl;
+      // 2. Резервные CORS-прокси (короткий таймаут, чтобы не держать долгую паузу при сбое)
       const proxyErrors = [];
+      const proxyTimeoutMs = isHttpOnHttps ? 1800 : 2400;
       for (const makeProxy of PLAYLIST_CORS_PROXIES) {
         if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-        const proxyUrl = makeProxy(primaryUrl);
+        const proxyUrl = makeProxy(cleanTarget);
         try {
-          const res = await fetchWithTimeout(proxyUrl, { signal }, 4000);
+          const res = await fetchWithTimeout(proxyUrl, { signal }, proxyTimeoutMs);
           if (!res.ok) {
             proxyErrors.push(`HTTP ${res.status}`);
             continue;
@@ -1876,6 +1878,10 @@
         }
       }
 
+      if (isHttpOnHttps) {
+        const pSummary = proxyErrors.length ? proxyErrors.join(', ') : 'нет ответа';
+        throw new Error(`прокси не отдали M3U (${pSummary}) + Mixed Content (HTTP на HTTPS)`);
+      }
       const summary = proxyErrors.length ? `прокси недоступны (${proxyErrors.join(', ')})` : (lastErr?.message || 'Failed to fetch');
       throw new Error(corsBlocked ? `CORS заблокирован сайтом, ${summary}` : summary);
     }
