@@ -747,6 +747,7 @@
           <button type="button" class="playlist-option" data-preset="dimonovich">📡 Dimonovich <small data-preset-url="dimonovich"></small></button>
           <button type="button" class="playlist-option" data-preset="loganet">📡 LoganetTV <small data-preset-url="loganet"></small></button>
           <button type="button" class="playlist-option" data-preset="ngrch">📡 Ngrch IPTV <small data-preset-url="ngrch"></small></button>
+          <button type="button" class="playlist-option" data-preset="usd1tv">📡 Плейлист 1usdTV <small data-preset-url="usd1tv"></small></button>
         </div>
       </div>
     </div>
@@ -871,13 +872,14 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1415';
+    const BUILD_VERSION = '20261225-1425';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
       dimonovich: { shortLabel: 'Dimonovich', label: 'Dimonovich', url: 'https://dimonovich.github.io/TV/TV' },
       loganet: { shortLabel: 'LoganetTV', label: 'LoganetTV', url: 'https://loganettv.github.io/playlists/all.m3u' },
-      ngrch: { shortLabel: 'Ngrch IPTV', label: 'Ngrch IPTV', url: 'https://ngrch.github.io/iptv/ru.m3u' }
+      ngrch: { shortLabel: 'Ngrch IPTV', label: 'Ngrch IPTV', url: 'https://ngrch.github.io/iptv/ru.m3u' },
+      usd1tv: { shortLabel: 'Плейлист 1usdTV', label: 'Плейлист 1usdTV', url: 'https://denismf.github.io/iptv/old/1usdtv-playlist.m3u8' }
     };
     const DEFAULT_PRESET = 'denismf';
     const PICON_TEMPLATE = 'https://abc.doas.top/picons/{id}.png';
@@ -1993,6 +1995,15 @@
           if (!seenGroups.has(group)) {
             seenGroups.add(group);
             groups.push(group);
+          }
+        } else if (line.startsWith('#EXTGRP:') && current) {
+          const extGrp = line.slice('#EXTGRP:'.length).trim();
+          if (extGrp) {
+            current.group = extGrp;
+            if (!seenGroups.has(extGrp)) {
+              seenGroups.add(extGrp);
+              groups.push(extGrp);
+            }
           }
         } else if (line.startsWith('#EXTVLCOPT:') && current) {
           const uaMatch = line.match(/^#EXTVLCOPT:http-user-agent=(.+)$/i);
