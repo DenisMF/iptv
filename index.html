@@ -853,7 +853,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1135';
+    const BUILD_VERSION = '20261225-1145';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -963,7 +963,7 @@
     const loadPlaylistSource = () => {
       const p = readJson(PLAYLIST_STATE_KEY, null);
       if (!p || typeof p !== 'object') return { mode: DEFAULT_PRESET, customUrl: '' };
-      const mode = typeof p.mode === 'string' && (PLAYLIST_PRESETS[p.mode] || p.mode === 'custom') ? p.mode : DEFAULT_PRESET;
+      const mode = typeof p.mode === 'string' && (PLAYLIST_PRESETS[p.mode] || p.mode === 'custom' || p.mode === 'local') ? p.mode : DEFAULT_PRESET;
       return { mode, customUrl: typeof p.customUrl === 'string' ? p.customUrl.trim() : '' };
     };
     // Нормализует строку URL (убирает пробелы по краям, для нестрок возвращает пустую строку).
@@ -1144,6 +1144,7 @@
     if (typeof settings.showLogos !== 'boolean') settings.showLogos = true;
     let sortAlphabetical = false;
     let rawPlaylistText = '';
+    let localPlaylistLabel = '';
     let channels = [];
     let visibleChannels = [];
     let allGroups = [];
@@ -1234,7 +1235,11 @@
     video.muted = Boolean(readJson(MUTE_STATE_KEY, false));
 
     // Блок статусных уведомлений и буфера обмена
-    const getSourceShortLabel = (src) => (src.mode === 'custom' ? 'Свой' : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).shortLabel);
+    const getSourceShortLabel = (src) => {
+      if (src.mode === 'local') return localPlaylistLabel || 'Локальный';
+      if (src.mode === 'custom') return 'Свой';
+      return (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).shortLabel;
+    };
     // Возвращает URL плейлиста для переданного объекта источника (пресет или свой адрес).
     const getSourceUrl = (src) => (src.mode === 'custom' ? src.customUrl : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).url);
     // Возвращает URL текущего активного плейлиста (используется при скачивании).
@@ -1684,7 +1689,7 @@
       } catch (err) {
         // Ошибка устаревшего запроса не должна менять статус или подменять актуальный список.
         if (!isLatestRequest()) return;
-        console.warn('[IPTV] Плейлист не обновлён:', err.message);
+        console.error(`[IPTV] Не удалось добавить/загрузить плейлист (${maskSecretParams(targetUrl)}): ${err.message}`);
         if (cached) {
           const parsedCached = parseM3U(cached.text);
           if (parsedCached.valid) {
@@ -1760,10 +1765,32 @@
     function applyLocalPlaylistText(text, fileName = 'Локальный файл') {
       const parsed = parseM3U(text);
       if (!parsed.valid) {
-        showStatus(`Файл не распознан: ${parsed.reason || 'некорректный M3U'}`);
+        const reason = parsed.reason || 'некорректный M3U';
+        console.error(`[IPTV] Не удалось добавить локальный плейлист (${fileName}): ${reason}`);
+        showStatus(`Файл не распознан: ${reason}`);
         return;
       }
+      const baseName = String(fileName || 'плейлист').replace(/\.(m3u8?|txt)$/i, '').trim() || 'плейлист';
+      const displayLabel = `${baseName} - локальный`;
+      localPlaylistLabel = displayLabel;
+
       playlistLoadId++;
+      activeSource = { mode: 'local', customUrl: playlistSource.customUrl };
+      playlistSource = { mode: 'local', customUrl: playlistSource.customUrl };
+      writeJson(PLAYLIST_STATE_KEY, playlistSource);
+
+      // Записываем локальный плейлист в кэш (слот secondary, чтобы не затирать основной), с ключом local:<name>
+      const store = readPlaylistCacheStore();
+      store.secondary = {
+        key: `local:${baseName}`,
+        url: `local://${encodeURIComponent(fileName)}`,
+        text,
+        fetchedAt: Date.now(),
+        channelCount: parsed.channels.length
+      };
+      writeJson(PLAYLIST_CACHE_KEY, store);
+
+      syncPlaylistMenuUI();
       rawPlaylistText = text;
       channels = parsed.channels;
       allGroups = parsed.groups;
@@ -1772,7 +1799,8 @@
       syncCatchupBar();
       populateGroups(allGroups);
       renderChannels();
-      showStatus(`📁 ${fileName} • Каналов: ${channels.length}`, { holdBannerMs: PLAYLIST_BANNER_MS });
+      probeLogoHosts(channels);
+      showStatus(`📁 ${displayLabel} • Каналов: ${channels.length}`, { holdBannerMs: PLAYLIST_BANNER_MS });
       if (channels.length > 0 && settings.autoPlay) {
         playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: true });
       } else {
