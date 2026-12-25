@@ -722,10 +722,10 @@
         <button type="button" class="playlist-option active" data-preset="denismf">📺 Основной плейлист <small data-preset-url="denismf"></small></button>
         <div class="custom-section">
           <div class="custom-info" id="customPlaylistInfo">Свой плейлист: не задан</div>
+          <div class="custom-info" style="opacity:.85">На GitHub Pages лучше грузить с доменов GitHub (HTTPS + CORS) или локальные файлы 📁.</div>
           <div class="custom-url-box">
             <input type="url" id="customPlaylistInput" placeholder="https://.../playlist.m3u">
             <button type="button" id="customActionBtn">OK</button>
-            <button type="button" id="customOpenBtn" class="extra-toggle-btn" title="Открыть ссылку в браузере (если сайт блокирует fetch/CORS)" aria-label="Открыть ссылку в браузере">↗</button>
             <button type="button" id="customFileBtn" class="extra-toggle-btn" title="Загрузить локальный .m3u/.m3u8 файл" aria-label="Загрузить локальный файл плейлиста">📁</button>
             <button type="button" id="extraToggleBtn" class="extra-toggle-btn" title="Показать дополнительные плейлисты" aria-label="Показать дополнительные плейлисты" aria-expanded="false">▾</button>
           </div>
@@ -795,14 +795,14 @@
       <div class="about-section-title">Что умеет</div>
       <ul>
         <li><b>Воспроизведение:</b> HLS, MPEG-TS и DASH через HLS.js, mpegts.js, Shaka Player и нативный <code>&lt;video&gt;</code> с резервным переключением.</li>
-        <li><b>Плейлисты и кэш:</b> основной список, дополнительные источники, свой URL и локальное кэширование с автообновлением.</li>
+        <li><b>Плейлисты и кэш:</b> основной список, дополнительные источники, локальные файлы <code>.m3u/.m3u8</code> и кэш с автообновлением.</li>
         <li><b>Навигация:</b> категории, поиск, сортировка, избранное <code>★</code> и запоминание последнего канала.</li>
         <li><b>Архив (catchup):</b> таймлайн под видео от <code>-1ч</code> до <code>-14д</code> и отдельная категория <code>⏪ Архивы</code>.</li>
         <li><b>Управление:</b> картинка в картинке (PiP), отправка во внешний плеер и клавиши <code>↑</code>/<code>↓</code>, <code>/</code>, <code>F</code>, <code>M</code>, <code>Esc</code>.</li>
       </ul>
       <div class="about-section-title">Как пользоваться</div>
       <ul>
-        <li><b>Свой плейлист:</b> включите «Панель плейлиста и действий» в настройках, откройте <code>📂</code>, вставьте ссылку на <code>.m3u</code> и нажмите <code>OK</code>.</li>
+        <li><b>Свой плейлист:</b> включите «Панель плейлиста и действий» в настройках и откройте <code>📂</code>. При работе с GitHub Pages надёжно загружаются ссылки с доменов GitHub (HTTPS + CORS) или локальные файлы через кнопку <code>📁</code>.</li>
         <li><b>Поиск и эфир:</b> выберите категорию, введите название через <code>/</code> и переключайтесь стрелками <code>↑</code>/<code>↓</code>.</li>
         <li><b>Архив:</b> у каналов с пометкой <code>архив</code> под видео появляется таймлайн для отката назад.</li>
       </ul>
@@ -860,7 +860,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1215';
+    const BUILD_VERSION = '20261225-1236';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -1286,7 +1286,7 @@
       statusBar.textContent = text;
       statusBar.classList.toggle('is-error', Boolean(isError));
       statusBar.classList.remove('hidden');
-      const duration = holdBannerMs > 0 ? holdBannerMs : (isError ? 9000 : STATUS_AUTOHIDE_MS);
+      const duration = holdBannerMs > 0 ? holdBannerMs : STATUS_AUTOHIDE_MS;
       scheduleStatusTimer(() => {
         statusBar.classList.add('hidden');
         statusBar.classList.remove('is-error');
@@ -1496,23 +1496,14 @@
         return;
       }
       if (isHttpsPage() && /^http:\/\//i.test(entered)) {
-        showStatus('HTTP-адрес на HTTPS-странице — пробую через HTTPS...');
+        showStatus('HTTP-плейлист на HTTPS-странице заблокирован браузером (Mixed Content). Загрузите файл локально через 📁.', { isError: true, holdBannerMs: 3000 });
+        return;
       }
       selectSourceAndLoad({ mode: 'custom', customUrl: entered });
     }
 
     // Кнопка OK/✕, открытие ссылки в браузере и Enter в поле своего плейлиста.
     customActionBtn.addEventListener('click', () => (shouldShowClearCustomButton() ? clearCustomPlaylist() : applyCustomPlaylist()));
-    const customOpenBtn = $('customOpenBtn');
-    customOpenBtn?.addEventListener('click', () => {
-      const entered = customPlaylistInput.value.trim();
-      if (!entered || !/^https?:\/\/\S+$/i.test(entered)) {
-        showStatus('Введите корректный адрес плейлиста', { isError: true });
-        return;
-      }
-      window.open(entered, '_blank', 'noopener,noreferrer');
-      showStatus('Ссылка открыта в браузере — скачайте файл и загрузите через 📁');
-    });
     const customFileBtn = $('customFileBtn');
     const customPlaylistFileInput = $('customPlaylistFileInput');
     customFileBtn?.addEventListener('click', () => customPlaylistFileInput?.click());
@@ -1756,7 +1747,7 @@
           }
         }
         syncPlaylistMenuUI();
-        showStatus(`${sourceLabel} • Не загружен: ${reasonText}`, { isError: true, holdBannerMs: 10000 });
+        showStatus(`${sourceLabel} • Не загружен: ${reasonText}`, { isError: true, holdBannerMs: 3000 });
       }
     }
 
@@ -2221,6 +2212,7 @@
           try {
             await video.play();
             if (!isActive()) return { ok: false, unsupported: false };
+            statusBar.classList.remove('is-error');
             logDiag(channel.name, { event: isFallback ? 'fallback-success' : 'play-success', streamType, engine, label, url: streamUrl, muted: video.muted });
             formatStatus();
             return { ok: true, unsupported: false };
