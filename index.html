@@ -395,6 +395,16 @@
       outline-offset: -2px;
       background: var(--surface-hover);
     }
+    .catchup-bar button:focus-visible,
+    .catchup-slider:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+    body.tv-nav .channel-item {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
     .channel-logo {
       width: 34px;
       height: 34px;
@@ -722,7 +732,7 @@
         <button type="button" class="playlist-option active" data-preset="denismf">📺 Основной плейлист <small data-preset-url="denismf"></small></button>
         <div class="custom-section">
           <div class="custom-info" id="customPlaylistInfo">Свой плейлист: не задан</div>
-          <div class="custom-info" style="opacity:.85">На GitHub Pages лучше грузить с доменов GitHub (HTTPS + CORS) или локальные файлы 📁.</div>
+          <div class="custom-info" style="opacity:.85">Ссылки с GitHub (HTTPS) грузятся напрямую; чужие списки часто режет CORS — проще скачать и открыть через 📁.</div>
           <div class="custom-url-box">
             <input type="url" id="customPlaylistInput" placeholder="https://.../playlist.m3u">
             <button type="button" id="customActionBtn">OK</button>
@@ -763,7 +773,8 @@
         <video id="video" controls autoplay playsinline></video>
       </div>
       <div class="catchup-bar" id="catchupBar" aria-label="Таймлайн архива">
-        <button type="button" id="catchupLiveBtn" class="active" title="Вернуться в прямой эфир">Эфир</button>
+        <button type="button" id="catchupBackBtn" title="Выйти из архива в эфир (Назад / Esc)">↩ Эфир</button>
+        <button type="button" id="catchupLiveBtn" class="active" title="Вернуться в прямой эфир">LIVE</button>
         <button type="button" data-catchup-step="-3600">-1ч</button>
         <button type="button" data-catchup-step="-10800">-3ч</button>
         <button type="button" data-catchup-step="-21600">-6ч</button>
@@ -860,7 +871,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '20261225-1236';
+    const BUILD_VERSION = '20261225-1330';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/refs/heads/main/AVBTV.m3u8' },
@@ -1120,6 +1131,18 @@
     // Блок диагностики и логирования в консоль: дедупликация и троттлинг повторяющихся событий
     const diagSeenAt = new Map();
     // Выводит диагностику по каналу/движку не чаще раза в DIAG_THROTTLE_MS и чистит старые записи карты.
+    // Стилизованный вывод в консоль, чтобы логи плеера визуально отличались от системных ошибок браузера.
+    const LOG_STYLES = {
+      info:  'background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35);border-radius:4px;padding:1px 5px;font-weight:600;',
+      warn:  'background:rgba(245,158,11,.16);color:#fde68a;border:1px solid rgba(245,158,11,.35);border-radius:4px;padding:1px 5px;font-weight:600;',
+      error: 'background:rgba(239,68,68,.18);color:#fecaca;border:1px solid rgba(239,68,68,.40);border-radius:4px;padding:1px 5px;font-weight:600;'
+    };
+    const appLog = (level, tag, ...args) => {
+      const style = LOG_STYLES[level] || LOG_STYLES.info;
+      const fn = level === 'error' ? console.error : level === 'warn' ? console.warn : console.log;
+      fn(`%cIPTV • ${tag}`, style, ...args);
+    };
+
     const logDiag = (name, payload) => {
       const now = Date.now();
       for (const [k, ts] of diagSeenAt.entries()) {
@@ -1132,7 +1155,11 @@
       const last = diagSeenAt.get(sig) || 0;
       if (now - last < DIAG_THROTTLE_MS) return;
       diagSeenAt.set(sig, now);
-      console.log(`[IPTV][Diag][${name}]`, safePayload);
+      const ev = String(safePayload?.event || '');
+      const level = /error|failed|unavailable|blocked/i.test(ev) ? 'error'
+        : /fallback|ignored|retry/i.test(ev) ? 'warn'
+        : 'info';
+      appLog(level, name, safePayload);
     };
 
     // Блок состояния приложения и ссылок на DOM-элементы
@@ -1258,12 +1285,16 @@
       return (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).shortLabel;
     };
     // Возвращает URL плейлиста для переданного объекта источника (пресет или свой адрес).
-    const getSourceUrl = (src) => (src.mode === 'custom' ? src.customUrl : (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).url);
+    const getSourceUrl = (src) => {
+      if (!src) return '';
+      if (src.mode === 'local') return '';
+      if (src.mode === 'custom') return cleanUrl(src.customUrl);
+      return (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).url;
+    };
     // Возвращает URL текущего активного плейлиста (используется при скачивании).
     const getActivePlaylistUrl = () => getSourceUrl(activeSource);
     // Показывает крестик очистки «✕» только когда активен свой адрес и поле ввода не редактируется.
     const shouldShowClearCustomButton = () => Boolean(
-      activeSource.mode === 'custom' &&
       playlistSource.customUrl &&
       customPlaylistInput.value.trim() === playlistSource.customUrl
     );
@@ -1362,6 +1393,7 @@
       catchupSlider.max = String(currentCatchupWindowSec);
       catchupSlider.value = String(clamped);
       catchupLiveBtn.classList.toggle('active', clamped === 0);
+      if (catchupBackBtn) catchupBackBtn.disabled = clamped === 0;
       catchupLabel.textContent = formatCatchupOffset(clamped);
       catchupBar.querySelectorAll('[data-catchup-step]').forEach(btn => {
         const stepSec = Math.abs(Number(btn.dataset.catchupStep) || 0);
@@ -1423,9 +1455,16 @@
       playlistMenu.querySelectorAll('.playlist-option').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.preset === activeSource.mode);
       });
-      customPlaylistInfo.textContent = playlistSource.customUrl
-        ? `${isCustomActive ? 'Активен свой адрес' : 'Сохранён адрес'}: ${playlistSource.customUrl}`
-        : 'Свой плейлист: не задан';
+      const activeName = getSourceShortLabel(activeSource);
+      if (playlistSource.customUrl) {
+        customPlaylistInfo.textContent = isCustomActive
+          ? `Свой плейлист: ${playlistSource.customUrl}`
+          : `Сохранён свой адрес (сейчас выбран ${activeName}): ${playlistSource.customUrl}`;
+      } else if (activeSource.mode !== DEFAULT_PRESET) {
+        customPlaylistInfo.textContent = `Сейчас выбран плейлист: ${activeName} (свой адрес не задан)`;
+      } else {
+        customPlaylistInfo.textContent = 'Свой плейлист не задан (выбран Основной)';
+      }
 
       const clearMode = shouldShowClearCustomButton();
       customActionBtn.textContent = clearMode ? '✕' : 'OK';
@@ -1479,12 +1518,15 @@
 
     // Очищает сохранённый пользовательский URL и возвращает плеер к основному плейлисту.
     function clearCustomPlaylist() {
-      const nextSource = { mode: DEFAULT_PRESET, customUrl: '' };
+      const nextSource = { mode: DEFAULT_PRESET, customUrl: '', localLabel: '' };
       playlistSource = { ...nextSource };
+      localPlaylistLabel = '';
       customPlaylistInput.value = '';
       writeJson(PLAYLIST_STATE_KEY, playlistSource);
       syncPlaylistMenuUI();
-      selectSourceAndLoad(nextSource);
+      if (activeSource.mode === 'custom') {
+        selectSourceAndLoad(nextSource);
+      }
     }
 
     // Проверяет синтаксис введённого URL и применяет пользовательский плейлист.
@@ -1495,6 +1537,9 @@
         customPlaylistInput.focus();
         return;
       }
+      playlistSource = { ...playlistSource, customUrl: entered };
+      writeJson(PLAYLIST_STATE_KEY, playlistSource);
+      syncPlaylistMenuUI();
       if (isHttpsPage() && /^http:\/\//i.test(entered)) {
         showStatus('HTTP-плейлист на HTTPS-странице заблокирован браузером (Mixed Content). Загрузите файл локально через 📁.', { isError: true, holdBannerMs: 3000 });
         return;
@@ -1655,7 +1700,8 @@
         if (!isLatestRequest()) return;
         const { fromCache = false, fetchedAt = Date.now(), fallbackReason = '' } = meta;
         const prevCurrent = currentChannel;
-        activeSource = { mode: targetSource.mode, customUrl: targetSource.customUrl };
+        const nextLocalLabel = targetSource.mode === 'local' ? (targetSource.localLabel || localPlaylistLabel || '') : '';
+        activeSource = { mode: targetSource.mode, customUrl: playlistSource.customUrl || targetSource.customUrl || '', localLabel: nextLocalLabel };
         playlistSource = { ...activeSource };
         writeJson(PLAYLIST_STATE_KEY, playlistSource);
         syncPlaylistMenuUI();
@@ -1678,7 +1724,7 @@
 
         const dupes = findDuplicateUrls(channels);
         const timeStr = new Date(fetchedAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-        if (dupes.length > 0) console.warn('Найдены точные дубликаты URL в плейлисте:', dupes);
+        if (dupes.length > 0) appLog('warn', 'Плейлист', 'Найдены точные дубликаты URL:', dupes);
         const cacheTag = fromCache ? (fallbackReason ? ' • из кэша (нет сети)' : ' • из кэша') : '';
         const playlistMsg = dupes.length > 0
           ? `📂 ${sourceLabel} • Каналов: ${channels.length} • Дублей: ${dupes.length} • ${timeStr}${cacheTag}`
@@ -1734,7 +1780,7 @@
         const reasonText = isHttpBlocked
           ? 'Mixed Content: HTTP-плейлист заблокирован на HTTPS-странице'
           : (err.message || 'CORS / ошибка сети или прокси');
-        console.error(`[IPTV] Не удалось добавить/загрузить плейлист (${maskSecretParams(targetUrl)}): ${reasonText}`);
+        appLog('error', 'Плейлист', `Не удалось загрузить (${maskSecretParams(targetUrl)}): ${reasonText}`);
         if (cached && !isHttpBlocked) {
           const parsedCached = parseM3U(cached.text);
           if (parsedCached.valid) {
@@ -1795,7 +1841,7 @@
           const sep = baseUrl.includes('?') ? '&' : '?';
           const reqUrl = useBust ? `${baseUrl}${sep}t=${Date.now()}` : baseUrl;
           try {
-            const res = await fetchWithTimeout(reqUrl, { cache: useBust ? 'no-store' : 'default', signal }, 5000);
+            const res = await fetchWithTimeout(reqUrl, { cache: useBust ? 'no-store' : 'default', signal }, 3500);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const text = await res.text();
             if (text && text.trim()) return { text, viaProxy: false };
@@ -1817,7 +1863,7 @@
         if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
         const proxyUrl = makeProxy(primaryUrl);
         try {
-          const res = await fetchWithTimeout(proxyUrl, { signal }, 6500);
+          const res = await fetchWithTimeout(proxyUrl, { signal }, 4000);
           if (!res.ok) {
             proxyErrors.push(`HTTP ${res.status}`);
             continue;
@@ -1838,7 +1884,7 @@
       const parsed = parseM3U(text);
       if (!parsed.valid) {
         const reason = parsed.reason || 'некорректный M3U';
-        console.error(`[IPTV] Не удалось добавить локальный плейлист (${fileName}): ${reason}`);
+        appLog('error', 'Локальный файл', `${fileName}: ${reason}`);
         showStatus(`Файл не распознан: ${reason}`);
         return;
       }
@@ -2182,6 +2228,7 @@
         video.muted = false;
       }
       const catchupTag = currentCatchupOffsetSec > 0 ? ` • архив ${formatCatchupOffset(currentCatchupOffsetSec)}` : '';
+      statusBar.classList.remove('is-error');
       if (!preserveStatus) showStatus(`▶ ${channel.name}${catchupTag} • запуск...`);
 
       // Обновляет статус движка с учётом удержания баннера плейлиста и гасит старый таймер во избежание «тика».
@@ -2518,7 +2565,21 @@
     }
 
     // Блок обработчиков кнопок, таймлайна архива, PiP, сортировки, фильтров и горячих клавиш
-    catchupLiveBtn.addEventListener('click', () => seekCatchupOffset(0));
+    const exitCatchupToLive = (focusBackToList = false) => {
+      if (!currentChannel || !hasCatchup(currentChannel)) return false;
+      if (currentCatchupOffsetSec <= 0) return false;
+      seekCatchupOffset(0);
+      if (focusBackToList) {
+        const key = getChannelKey(currentChannel);
+        const items = [...channelList.querySelectorAll('.channel-item')];
+        const idx = visibleChannels.findIndex(c => getChannelKey(c) === key);
+        (items[idx] || items[0])?.focus?.();
+      }
+      return true;
+    };
+    const catchupBackBtn = $('catchupBackBtn');
+    catchupBackBtn?.addEventListener('click', () => exitCatchupToLive(true));
+    catchupLiveBtn.addEventListener('click', () => exitCatchupToLive(false));
     catchupBar.querySelectorAll('[data-catchup-step]').forEach(btn => {
       btn.addEventListener('click', () => {
         const stepSec = Math.abs(Number(btn.dataset.catchupStep) || 0);
@@ -2648,11 +2709,26 @@
 
     // Глобальные горячие клавиши: Esc (закрытие окон/меню), / (фокус поиска), ↑/↓, F, M.
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+      // Помечаем режим навигации с пульта (D-pad / Android TV) для более заметного фокуса.
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'GoBack', 'BrowserBack'].includes(e.key) || [427, 428, 461].includes(e.keyCode)) {
+        document.body.classList.add('tv-nav');
+      }
+
+      const closeOverlays = () => {
+        const hadOverlay = aboutModal.classList.contains('open')
+          || legalModal.classList.contains('open')
+          || settingsModal.classList.contains('open')
+          || playlistMenu.classList.contains('open');
         aboutModal.classList.remove('open');
         legalModal.classList.remove('open');
         settingsModal.classList.remove('open');
         closePlaylistMenu();
+        return hadOverlay;
+      };
+
+      if (e.key === 'Escape') {
+        if (closeOverlays()) return;
+        if (exitCatchupToLive(true)) return;
         return;
       }
       const tag = document.activeElement && document.activeElement.tagName;
@@ -2673,10 +2749,16 @@
       const isBackKey = key === 'GoBack' || key === 'BrowserBack' || keyCode === 461;
 
       if (isBackKey) {
-        aboutModal.classList.remove('open');
-        legalModal.classList.remove('open');
-        settingsModal.classList.remove('open');
-        closePlaylistMenu();
+        if (closeOverlays()) return;
+        if (exitCatchupToLive(true)) return;
+        return;
+      }
+      if (catchupBar.contains(document.activeElement) && isPrevKey) {
+        e.preventDefault();
+        const key = currentChannel ? getChannelKey(currentChannel) : '';
+        const items = [...channelList.querySelectorAll('.channel-item')];
+        const idx = visibleChannels.findIndex(c => getChannelKey(c) === key);
+        (items[idx] || items[0])?.focus?.();
         return;
       }
       if (isNextKey) {
