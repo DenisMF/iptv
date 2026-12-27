@@ -13,7 +13,9 @@
   - denismf_iptv_last_channel_v1 - ключ последнего открытого канала.
   - denismf_iptv_muted_v1 - сохранённое состояние звука (false = звук включён).
   - denismf_iptv_playlist_cache_v1 - кэш плейлистов: { primary, secondary } (основной и последний сторонний/свой/локальный).
-  - denismf_iptv_recent_local_v1 - до 5 недавних локальных плейлистов.
+  - denismf_iptv_recent_custom_v1 - до 3 недавних своих URL (только с count > 0).
+  - denismf_iptv_recent_local_v1 - до 3 недавних локальных плейлистов.
+  - denismf_iptv_favorites_by_playlist_v1 - избранное по ключам плейлистов (если включено).
 
   ОСНОВНЫЕ БЛОКИ И ФУНКЦИИ:
   - Константы, иконки и настройки: BUILD_VERSION, PLAYLIST_PRESETS, DEFAULT_PRESET,
@@ -160,7 +162,7 @@
     }
     .brand h1 { font-size: 1rem; font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
     .brand-ico { width: 18px; min-width: 18px; max-width: 18px; height: 18px; min-height: 18px; max-height: 18px; flex: 0 0 18px; color: #60a5fa; }
-    .opt-title { display: inline-flex; align-items: center; gap: 6px; }
+    .opt-title { display: inline-flex; align-items: center; gap: 6px; line-height: 1.2; flex-shrink: 0; }
     .build-ver {
       font-size: 0.7rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -297,19 +299,19 @@
       padding: 6px;
       display: none;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       z-index: 900;
       box-shadow: 0 12px 30px rgba(2, 6, 23, 0.75);
     }
     .playlist-menu.open { display: flex; }
     .playlist-option {
       width: 100%;
-      justify-content: flex-start;
       text-align: left;
       background: transparent;
       border: 1px solid transparent;
-      padding: 5px 8px;
-      min-height: 30px;
+      padding: 6px 8px;
+      min-height: 44px;
+      height: auto;
       font-size: 0.8rem;
       border-radius: 7px;
       white-space: normal;
@@ -318,11 +320,17 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 1px;
+      justify-content: flex-start;
+      gap: 2px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
     }
     .playlist-option small {
       color: var(--text-muted);
-      font-size: .66rem;
+      font-size: 0.68rem;
+      line-height: 1.3;
+      margin-top: 2px;
       font-weight: 400;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       white-space: nowrap;
@@ -330,6 +338,7 @@
       text-overflow: ellipsis;
       max-width: 100%;
       padding-left: 21px;
+      flex-shrink: 0;
     }
     .playlist-option.active {
       background: rgba(59, 130, 246, 0.22);
@@ -340,18 +349,22 @@
     .playlist-option.active small { color: #93c5fd; }
     .menu-heading {
       color: var(--text-muted);
-      font-size: .75rem;
-      padding: 5px 9px 3px;
+      font-size: .73rem;
+      padding: 4px 8px 2px;
       text-transform: uppercase;
       letter-spacing: .04em;
     }
     .custom-section {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      padding: 6px 4px 6px;
+      gap: 6px;
+      padding: 8px 4px 6px;
       border-top: 1px solid var(--border);
       margin-top: 4px;
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      flex-shrink: 0;
     }
     .custom-info {
       font-size: 0.73rem;
@@ -420,8 +433,8 @@
     .extra-playlists {
       display: none;
       flex-direction: column;
-      gap: 3px;
-      margin-top: 4px;
+      gap: 2px;
+      margin-top: 2px;
       padding-top: 4px;
       border-top: 1px dashed rgba(148, 163, 184, 0.22);
     }
@@ -980,6 +993,7 @@
     .refresh-ico { width: 14px; min-width: 14px; max-width: 14px; height: 14px; min-height: 14px; max-height: 14px; flex: 0 0 14px; }
     .channel-item.active .channel-name { color: #dbeafe; font-weight: 650; }
 
+    .recent-custom-list,
     .recent-local-list {
       display: none;
       flex-direction: column;
@@ -988,39 +1002,43 @@
       padding-top: 4px;
       border-top: 1px dashed rgba(148, 163, 184, 0.22);
     }
+    .recent-custom-list.open,
     .recent-local-list.open { display: flex; }
-    .playlist-menu .playlist-option.recent-local-item {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .playlist-menu .playlist-option.recent-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
       padding: 6px 8px;
-      min-height: 34px;
-      font-size: 0.8rem;
-      line-height: 1.25;
+      min-height: 40px;
     }
-    .recent-local-row {
-      display: inline-flex;
+    .recent-item-title {
+      width: 100%;
+      display: flex;
       align-items: center;
       gap: 6px;
       min-width: 0;
-      flex: 1;
     }
-    .recent-local-row .ico {
-      margin: 0;
-      color: var(--text-muted);
-    }
-    .recent-local-name {
+    .recent-item-name {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      flex: 1;
+      min-width: 0;
     }
-    .playlist-menu .playlist-option.recent-local-item small.recent-local-count {
-      padding-left: 0;
+    .recent-item-count {
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       flex-shrink: 0;
+    }
+    .playlist-menu .playlist-option.recent-item small.recent-item-sub {
+      padding-left: 21px;
+      margin-top: 1px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .backup-actions-row {
       display: flex;
@@ -1146,7 +1164,7 @@
         padding: 0;
       }
       .playlist-menu { left: 8px; right: 8px; width: auto; max-width: none; max-height: min(70vh, 520px); overflow-y: auto; }
-      .playlist-option { min-height: 38px; }
+      .playlist-option { min-height: 42px; padding: 6px 8px; }
       .main { flex-direction: column; }
       .player-area { width: 100%; height: auto; min-height: 196px; max-height: 39vh; flex: none; }
       .video-stage { min-height: 148px; }
@@ -1260,6 +1278,7 @@
           <button type="button" class="playlist-option" data-preset="loganet"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> LoganetTV</span> <small data-preset-url="loganet"></small></button>
           <button type="button" class="playlist-option" data-preset="ngrch"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> Ngrch IPTV</span> <small data-preset-url="ngrch"></small></button>
           <button type="button" class="playlist-option" data-preset="usd1tv"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> Плейлист 1usdTV</span> <small data-preset-url="usd1tv"></small></button>
+          <div class="recent-custom-list" id="recentCustomList" aria-hidden="true"></div>
           <div class="recent-local-list" id="recentLocalList" aria-hidden="true"></div>
         </div>
       </div>
@@ -1389,7 +1408,7 @@
       <label class="setting-row"><span><b>Показывать логотипы каналов</b><small>Если выключить — логотипы и заглушки скроются полностью</small></span><input type="checkbox" id="showLogosSetting"></label>
       <label class="setting-row"><span><b>Отдельное избранное для каждого листа</b><small>Хранит звёздочки отдельно для основного, доп. списков и локальных файлов</small></span><input type="checkbox" id="perPlaylistFavoritesSetting"></label>
             <div class="settings-group-title">Резервная копия</div>
-      <div class="settings-note">Экспортирует и импортирует настройки, избранное, кэш плейлистов и сохранённые локальные списки в JSON.</div>
+      <div class="settings-note">Экспортирует и импортирует настройки, избранное (включая списки по плейлистам), кэш плейлистов, недавние свои URL и локальные списки в JSON.</div>
       <div class="backup-actions-row">
         <button type="button" id="exportBackupBtn">Экспорт JSON</button>
         <button type="button" id="importBackupBtn">Импорт JSON</button>
@@ -1404,7 +1423,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '261227-1827';
+    const BUILD_VERSION = '261227-2000';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/main/AVBTV.m3u8' },
@@ -1521,6 +1540,7 @@
     const MUTE_STATE_KEY = 'denismf_iptv_muted_v1';
     const PLAYLIST_CACHE_KEY = 'denismf_iptv_playlist_cache_v1';
     const RECENT_LOCAL_KEY = 'denismf_iptv_recent_local_v1';
+    const RECENT_CUSTOM_KEY = 'denismf_iptv_recent_custom_v1';
     const STATUS_AUTOHIDE_MS = 3000;
     const PLAYLIST_BANNER_MS = 2000;
     const DIAG_THROTTLE_MS = 2500;
@@ -1942,6 +1962,7 @@
     const perPlaylistFavoritesSetting = $('perPlaylistFavoritesSetting');
     const pauseOnHiddenSetting = $('pauseOnHiddenSetting');
     const clearSearchBtn = $('clearSearchBtn');
+    const recentCustomList = $('recentCustomList');
     const recentLocalList = $('recentLocalList');
     const resetSettingsBtn = $('resetSettingsBtn');
     const okSettingsBtn = $('okSettingsBtn');
@@ -2106,13 +2127,15 @@
       if (!playlistMenu.classList.contains('open')) return;
       const pad = 8;
       const btnRect = playlistBtn.getBoundingClientRect();
+      const vv = window.visualViewport;
+      const viewHeight = vv ? vv.height : window.innerHeight;
       const top = Math.max(pad, Math.round(btnRect.bottom + 6));
       if (window.innerWidth <= 768) {
         playlistMenu.style.left = `${pad}px`;
         playlistMenu.style.right = `${pad}px`;
         playlistMenu.style.width = 'auto';
         playlistMenu.style.top = `${top}px`;
-        playlistMenu.style.maxHeight = `${Math.max(180, window.innerHeight - top - pad)}px`;
+        playlistMenu.style.maxHeight = `${Math.max(140, viewHeight - top - pad)}px`;
         return;
       }
       const desiredWidth = 368;
@@ -2144,7 +2167,9 @@
         customPlaylistInfo.textContent = playlistSource.customUrl
           ? `Файл плейлиста • сохранён URL: ${playlistSource.customUrl}`
           : 'Загружен файл плейлиста';
-        customPlaylistInput.value = '';
+        if (document.activeElement !== customPlaylistInput) {
+          customPlaylistInput.value = '';
+        }
         customPlaylistInput.placeholder = 'Введите свой URL (сохранённый адрес не затрётся)';
       } else {
         if (customPlaylistInput.value === '' && playlistSource.customUrl && document.activeElement !== customPlaylistInput) {
@@ -2246,6 +2271,7 @@
       playlistSource = { ...playlistSource, customUrl: entered, localLabel: '' };
       localPlaylistLabel = '';
       writeJson(PLAYLIST_STATE_KEY, playlistSource);
+      saveRecentCustomEntry(entered);
       syncPlaylistMenuUI();
 
       selectSourceAndLoad({ mode: 'custom', customUrl: entered, localLabel: '' });
@@ -2279,14 +2305,89 @@
 
     // Блок настроек плеера: применение флагов к DOM и сохранение в localStorage
     // Проставляет CSS-классы на body, синхронизирует чекбоксы и обновляет плотность строк списка.
+    const loadRecentCustom = () => {
+      const arr = readJson(RECENT_CUSTOM_KEY, []);
+      return Array.isArray(arr)
+        ? arr.filter(x => x && typeof x.url === 'string' && /^https?:\/\/\S+$/i.test(x.url.trim()) && (Number(x.count) || 0) > 0).slice(0, 3)
+        : [];
+    };
+    const saveRecentCustomEntry = (url, count = 0) => {
+      const clean = cleanUrl(url);
+      if (!/^https?:\/\/\S+$/i.test(clean)) return;
+      const numCount = Number(count) || 0;
+      if (numCount <= 0) return;
+      const label = (() => {
+        try {
+          const u = new URL(clean);
+          const last = u.pathname.split('/').filter(Boolean).pop() || u.hostname;
+          return decodeURIComponent(last);
+        } catch {
+          return clean;
+        }
+      })();
+      const next = [{
+        url: clean,
+        label,
+        count: numCount,
+        savedAt: Date.now()
+      }, ...loadRecentCustom().filter(x => cleanUrl(x.url) !== clean && (Number(x.count) || 0) > 0)].slice(0, 3);
+      writeJson(RECENT_CUSTOM_KEY, next);
+      renderRecentCustomList();
+    };
+    function renderRecentCustomList() {
+      if (!recentCustomList) return;
+      const list = loadRecentCustom();
+      recentCustomList.innerHTML = '';
+      if (!list.length) {
+        recentCustomList.classList.remove('open');
+        recentCustomList.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      const title = document.createElement('div');
+      title.className = 'menu-heading';
+      title.textContent = 'Недавние свои URL';
+      recentCustomList.appendChild(title);
+      list.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isCurrent = activeSource.mode === 'custom' && cleanUrl(playlistSource.customUrl) === cleanUrl(item.url);
+        btn.className = `playlist-option recent-item${isCurrent ? ' active' : ''}`;
+        const titleRow = document.createElement('span');
+        titleRow.className = 'opt-title recent-item-title';
+        titleRow.innerHTML = `<span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span>`;
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'recent-item-name';
+        nameSpan.textContent = item.label || item.url;
+        const cntSpan = document.createElement('span');
+        cntSpan.className = 'recent-item-count';
+        cntSpan.textContent = item.count ? `${item.count} кан.` : 'URL';
+        titleRow.appendChild(nameSpan);
+        titleRow.appendChild(cntSpan);
+        const subSmall = document.createElement('small');
+        subSmall.className = 'recent-item-sub';
+        subSmall.textContent = item.url;
+        btn.appendChild(titleRow);
+        btn.appendChild(subSmall);
+        btn.addEventListener('click', () => {
+          playlistSource = { ...playlistSource, customUrl: item.url, localLabel: '' };
+          customPlaylistInput.value = item.url;
+          writeJson(PLAYLIST_STATE_KEY, playlistSource);
+          selectSourceAndLoad({ mode: 'custom', customUrl: item.url, localLabel: '' });
+        });
+        recentCustomList.appendChild(btn);
+      });
+      hydrateIcons(recentCustomList);
+      recentCustomList.classList.add('open');
+      recentCustomList.setAttribute('aria-hidden', 'false');
+    }
     const loadRecentLocal = () => {
       const arr = readJson(RECENT_LOCAL_KEY, []);
-      return Array.isArray(arr) ? arr.filter(x => x && typeof x.name === 'string' && typeof x.text === 'string').slice(0, 5) : [];
+      return Array.isArray(arr) ? arr.filter(x => x && typeof x.name === 'string' && typeof x.text === 'string').slice(0, 3) : [];
     };
-    // Сохраняет локальный плейлист в список недавних (до 5 записей) и перерисовывает меню.
+    // Сохраняет локальный плейлист в список недавних (до 3 записей) и перерисовывает меню.
     const saveRecentLocalEntry = (name, text, count) => {
       const cleanName = String(name || 'локальный').trim() || 'локальный';
-      const next = [{ name: cleanName, text, count: Number(count) || 0, savedAt: Date.now() }, ...loadRecentLocal().filter(x => x.name !== cleanName)].slice(0, 5);
+      const next = [{ name: cleanName, text, count: Number(count) || 0, savedAt: Date.now() }, ...loadRecentLocal().filter(x => x.name !== cleanName)].slice(0, 3);
       writeJson(RECENT_LOCAL_KEY, next);
       renderRecentLocalList();
     };
@@ -2307,19 +2408,24 @@
       list.forEach(item => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'playlist-option recent-local-item';
-        const row = document.createElement('span');
-        row.className = 'opt-title recent-local-row';
-        row.innerHTML = `<span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"></span>`;
+        const isCurrent = activeSource.mode === 'local' && localPlaylistLabel && localPlaylistLabel.startsWith(item.name);
+        btn.className = `playlist-option recent-item${isCurrent ? ' active' : ''}`;
+        const titleRow = document.createElement('span');
+        titleRow.className = 'opt-title recent-item-title';
+        titleRow.innerHTML = `<span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"></span>`;
         const nameSpan = document.createElement('span');
-        nameSpan.className = 'recent-local-name';
+        nameSpan.className = 'recent-item-name';
         nameSpan.textContent = item.name;
-        const cntSmall = document.createElement('small');
-        cntSmall.className = 'recent-local-count';
-        cntSmall.textContent = `${item.count || 0} кан.`;
-        row.appendChild(nameSpan);
-        btn.appendChild(row);
-        btn.appendChild(cntSmall);
+        const cntSpan = document.createElement('span');
+        cntSpan.className = 'recent-item-count';
+        cntSpan.textContent = `${item.count || 0} кан.`;
+        titleRow.appendChild(nameSpan);
+        titleRow.appendChild(cntSpan);
+        const subSmall = document.createElement('small');
+        subSmall.className = 'recent-item-sub';
+        subSmall.textContent = 'Локальный файл';
+        btn.appendChild(titleRow);
+        btn.appendChild(subSmall);
         btn.addEventListener('click', () => {
           closePlaylistMenu();
           applyLocalPlaylistText(item.text, item.name);
@@ -2386,14 +2492,17 @@
 
 
     $('exportBackupBtn')?.addEventListener('click', () => {
+      const favByPlaylist = readJson(FAVORITES_BY_PLAYLIST_KEY, {});
       const payload = {
         app: 'denismf-iptv-player',
         version: BUILD_VERSION,
         exportedAt: new Date().toISOString(),
         settings,
         favorites: Array.from(favorites),
+        favoritesByPlaylist: (favByPlaylist && typeof favByPlaylist === 'object') ? favByPlaylist : {},
         playlistSource,
         playlistCache: readPlaylistCacheStore(),
+        recentCustom: loadRecentCustom(),
         recentLocal: loadRecentLocal()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -2416,26 +2525,66 @@
       try {
         const data = JSON.parse(await file.text());
         if (!data || typeof data !== 'object') throw new Error('Некорректный JSON');
+        if (data.app && data.app !== 'denismf-iptv-player') {
+          throw new Error('Файл создан другим приложением');
+        }
         if (data.settings && typeof data.settings === 'object') {
-          settings = { ...defaultSettings, ...data.settings };
+          const merged = { ...defaultSettings, ...data.settings };
+          for (const k of Object.keys(defaultSettings)) {
+            if (k === 'autoUpdateIntervalHours') continue;
+            if (typeof merged[k] !== 'boolean') merged[k] = defaultSettings[k];
+          }
+          const interval = Number(merged.autoUpdateIntervalHours);
+          merged.autoUpdateIntervalHours = [0, 6, 24, 168].includes(interval) ? interval : defaultSettings.autoUpdateIntervalHours;
+          settings = merged;
           writeJson(SETTINGS_KEY, settings);
-          renderRecentLocalList();
-    applySettings();
+          applySettings();
+        }
+        if (data.favoritesByPlaylist && typeof data.favoritesByPlaylist === 'object') {
+          const cleanMap = {};
+          for (const [k, v] of Object.entries(data.favoritesByPlaylist)) {
+            if (typeof k === 'string' && Array.isArray(v)) {
+              cleanMap[k] = v.filter(x => typeof x === 'string' && x.trim());
+            }
+          }
+          writeJson(FAVORITES_BY_PLAYLIST_KEY, cleanMap);
         }
         if (Array.isArray(data.favorites)) {
-          favorites = new Set(data.favorites.filter(v => typeof v === 'string' && v.trim()));
-          writeJson(FAVORITES_KEY, Array.from(favorites));
+          const cleanFavs = data.favorites.filter(v => typeof v === 'string' && v.trim());
+          writeJson(FAVORITES_KEY, cleanFavs);
         }
         if (data.playlistCache && typeof data.playlistCache === 'object') {
-          writeJson(PLAYLIST_CACHE_KEY, data.playlistCache);
+          let normalizedCache;
+          if ('primary' in data.playlistCache || 'secondary' in data.playlistCache) {
+            normalizedCache = {
+              primary: normalizeCacheEntry(data.playlistCache.primary),
+              secondary: normalizeCacheEntry(data.playlistCache.secondary)
+            };
+          } else {
+            const legacy = normalizeCacheEntry(data.playlistCache);
+            normalizedCache = !legacy
+              ? { primary: null, secondary: null }
+              : (legacy.key === `preset:${DEFAULT_PRESET}`
+                  ? { primary: legacy, secondary: null }
+                  : { primary: null, secondary: legacy });
+          }
+          writeJson(PLAYLIST_CACHE_KEY, normalizedCache);
+        }
+        if (Array.isArray(data.recentCustom)) {
+          writeJson(RECENT_CUSTOM_KEY, data.recentCustom.filter(x => x && typeof x.url === 'string' && /^https?:\/\/\S+$/i.test(x.url.trim()) && (Number(x.count) || 0) > 0).slice(0, 3));
+          renderRecentCustomList();
         }
         if (Array.isArray(data.recentLocal)) {
-          writeJson(RECENT_LOCAL_KEY, data.recentLocal.slice(0, 5));
+          writeJson(RECENT_LOCAL_KEY, data.recentLocal.filter(x => x && typeof x.name === 'string' && typeof x.text === 'string').slice(0, 3));
           renderRecentLocalList();
         }
         if (data.playlistSource && typeof data.playlistSource === 'object') {
+          const rawMode = data.playlistSource.mode;
+          const validMode = (typeof rawMode === 'string' && (PLAYLIST_PRESETS[rawMode] || rawMode === 'custom' || rawMode === 'local'))
+            ? rawMode
+            : DEFAULT_PRESET;
           playlistSource = {
-            mode: data.playlistSource.mode || DEFAULT_PRESET,
+            mode: validMode,
             customUrl: cleanUrl(data.playlistSource.customUrl),
             localLabel: String(data.playlistSource.localLabel || '')
           };
@@ -2443,6 +2592,7 @@
           writeJson(PLAYLIST_STATE_KEY, playlistSource);
           syncPlaylistMenuUI();
         }
+        favorites = loadFavorites();
         settingsModal.classList.remove('open');
         showStatus('Резервная копия импортирована');
         loadPlaylist({ isManual: false, targetSource: playlistSource });
@@ -2454,19 +2604,22 @@
       settings = { ...defaultSettings };
       saveSettings();
       try { localStorage.removeItem(RECENT_LOCAL_KEY); } catch {}
+      try { localStorage.removeItem(RECENT_CUSTOM_KEY); } catch {}
       try { localStorage.removeItem(PLAYLIST_CACHE_KEY); } catch {}
       try { localStorage.removeItem(PLAYLIST_STATE_KEY); } catch {}
       try { localStorage.removeItem(LAST_CHANNEL_KEY); } catch {}
+      try { localStorage.removeItem(FAVORITES_BY_PLAYLIST_KEY); } catch {}
       playlistSource = { mode: DEFAULT_PRESET, customUrl: '', localLabel: '' };
       activeSource = { ...playlistSource };
       localPlaylistLabel = '';
       extraOpen = false;
       customPlaylistInput.value = '';
+      renderRecentCustomList();
       renderRecentLocalList();
       syncPlaylistMenuUI();
       settingsModal.classList.remove('open');
       renderChannels();
-      showStatus('Настройки и локальные списки сброшены по умолчанию', { holdBannerMs: PLAYLIST_BANNER_MS });
+      showStatus('Настройки, кэш и списки сброшены по умолчанию', { holdBannerMs: PLAYLIST_BANNER_MS });
       loadPlaylist({ isManual: true, targetSource: playlistSource, resetCurrent: true, showPlaylistBanner: true });
     });
     okSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
@@ -2640,6 +2793,7 @@
 
         // Сохраняем в кэш: основной всегда в слоте primary, а последний сторонний/свой — в слоте secondary.
         savePlaylistCache(targetSource, targetUrl, text, parsed.channels.length);
+        if (targetSource.mode === 'custom') saveRecentCustomEntry(targetUrl, parsed.channels.length);
         applyParsedPlaylist(text, parsed, { fromCache: false, fetchedAt: Date.now() });
         probeLogoHosts(parsed.channels);
       } catch (err) {
@@ -3849,6 +4003,14 @@
     document.addEventListener('keydown', unlockSoundOnGesture, { passive: true });
 
     (() => {
+      (() => {
+        const raw = readJson(RECENT_CUSTOM_KEY, []);
+        if (Array.isArray(raw)) {
+          const cleaned = raw.filter(x => x && typeof x.url === 'string' && /^https?:\/\/\S+$/i.test(x.url.trim()) && (Number(x.count) || 0) > 0).slice(0, 3);
+          if (cleaned.length !== raw.length) writeJson(RECENT_CUSTOM_KEY, cleaned);
+        }
+      })();
+      renderRecentCustomList();
       if (loadRecentLocal().length) return;
       const store = readPlaylistCacheStore();
       const sec = store.secondary;
