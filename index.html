@@ -147,7 +147,7 @@
       align-items: center;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       position: relative;
     }
     .brand {
@@ -200,15 +200,28 @@
       display: flex;
       gap: 5px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
       position: relative;
     }
     .header-filters {
       display: flex;
       gap: 5px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex: 0 1 auto;
+      min-width: 0;
       position: relative;
+    }
+    .header-filters .group-dropdown {
+      width: 175px;
+      min-width: 130px;
+      flex: 0 1 175px;
+    }
+    .header-filters .search-box {
+      width: 165px;
+      min-width: 110px;
+      flex: 0 1 165px;
     }
     input, select, button {
       background: var(--bg);
@@ -762,6 +775,7 @@
       color: #fecaca;
     }
     .status-bar.hidden { opacity: 0; }
+    body:not(.hide-pip-button) .status-bar { right: 78px; }
     .pip-btn { position: absolute; z-index: 4; right: 9px; top: 9px; min-height: 29px; padding: 3px 8px; font-size: .72rem; background: rgba(22,32,51,.88); }
     .pip-btn:disabled { display: none; }
     body.hide-pip-button .pip-btn { display: none; }
@@ -1024,6 +1038,12 @@
     }
 
     /* Блок оформления: адаптив для экранов <= 768px — компактная шапка, сетки рядов 2–3, плеер сверху и скролл списка */
+    @media (max-width: 1180px) and (min-width: 769px) {
+      .build-ver { display: none; }
+      .playlist-main-btn { min-width: 96px; }
+      .header-filters .group-dropdown { width: 138px; min-width: 100px; }
+      .header-filters .search-box { width: 125px; min-width: 85px; }
+    }
     @media (max-width: 768px) {
       .group-option {
         min-height: var(--ctrl-h);
@@ -1032,7 +1052,7 @@
         font-size: 0.78rem;
       }
       :root { --ctrl-h: 31px; }
-      header { gap: 5px; padding: 6px 8px; }
+      header { flex-wrap: wrap; gap: 5px; padding: 6px 8px; }
       .brand { flex: 1 1 auto; width: auto; margin-right: 0; gap: 5px; }
       .brand h1 { font-size: .96rem; }
       .build-ver { font-size: .66rem; padding: 1px 5px; }
@@ -1048,8 +1068,22 @@
       }
       .header-actions > button,
       .header-actions .stream-actions-group > button,
-      .header-filters > button,
-      .header-filters .group-dropdown,
+      .header-filters > button {
+        height: var(--ctrl-h);
+        min-height: var(--ctrl-h);
+        max-height: var(--ctrl-h);
+        box-sizing: border-box;
+      }
+      .header-filters .group-dropdown {
+        width: 100%;
+        min-width: 0;
+        flex: none;
+      }
+      .header-filters .search-box {
+        width: 100%;
+        min-width: 0;
+        flex: none;
+      }
       .header-filters .group-trigger,
       .header-filters .search-box,
       .header-filters .search-box input,
@@ -1370,7 +1404,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '261226-1045';
+    const BUILD_VERSION = '261227-1827';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/main/AVBTV.m3u8' },
@@ -2044,7 +2078,6 @@
       catchupSlider.max = String(currentCatchupWindowSec);
       catchupSlider.value = String(clamped);
       catchupLiveBtn.classList.toggle('active', clamped === 0);
-      if (catchupBackBtn) catchupBackBtn.disabled = clamped === 0;
       catchupLabel.textContent = formatCatchupOffset(clamped);
       catchupBar.querySelectorAll('[data-catchup-step]').forEach(btn => {
         const stepSec = Math.abs(Number(btn.dataset.catchupStep) || 0);
@@ -3482,8 +3515,6 @@
       }
       return true;
     };
-    const catchupBackBtn = $('catchupBackBtn');
-    catchupBackBtn?.addEventListener('click', () => exitCatchupToLive(true));
     catchupLiveBtn.addEventListener('click', () => exitCatchupToLive(false));
     catchupBar.querySelectorAll('[data-catchup-step]').forEach(btn => {
       btn.addEventListener('click', () => {
