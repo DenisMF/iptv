@@ -3783,6 +3783,14 @@ https://bl.rutube.ru/livestream/4004c8f6817b9ae1bd0d418905ae2b02/index.m3u8?s=e6
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/a91d58870b9a0d23b2309d020ac4b354/index.m3u8?s=qFqb8XS3QzSzBDPF49_9Ow&e=2096203894&scheme=https
 
+#EXTINF:-1 group-title="Познавательные" tvg-id="id-xtra-eu" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-04/69/0c/690cbd1fad8f12549bc74f7d6fd5fbac.jpg?width=200",ID Xtra HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
+https://tvcdnpotok.com/htHk-OkVkZv5QdnuJs9Ckw/570/1798455475/index.m3u8
+
+#EXTINF:-1 group-title="Познавательные" tvg-id="id-xtra-eu" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-04/69/0c/690cbd1fad8f12549bc74f7d6fd5fbac.jpg?width=200",Investigation Discovery
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
+http://1.1usd.tv/ch434/mono.m3u8?token=1usdtv_klmnop.v2_vI1XzaR2iE_C-dtEwu4gKxvnf_hT88Z_LS82Mmvp5uQa_hEj-lubz4OAM0uS31TZ1n2FJekVuTZNTEanq_s
+
 #EXTINF:-1 group-title="Познавательные" tvg-id="travel-channel" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-04/a8/da/a8da9243c3eb734a62a1f59d758b7309.jpg?width=200",Travel Channel HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/4196566bc9c3b7b854074ad1a9a2db36/index.m3u8?s=srY7S8hIfmsqWHRhMny3bQ&e=2096218019&scheme=https
