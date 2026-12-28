@@ -1598,7 +1598,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '261228-1318';
+    const BUILD_VERSION = '261228-1350';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/main/AVBTV.m3u8' },
@@ -3154,55 +3154,85 @@
       }
     }
 
-    const PLAYLIST_CORS_PROXIES = [
-      (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
-      (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`
-    ];
+    // Выполняет fetch с таймаутом и поддержкой внешнего AbortSignal (опционально с таймаутом на чтение тела).
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+      const { bodyTimeout = false, signal: externalSignal, ...fetchOpts } = options || {};
+      const controller = new AbortController();
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        try { controller.abort(new DOMException('Timeout', 'TimeoutError')); } catch { controller.abort(); }
+      }, timeoutMs);
 
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
-      const outerSignal = options.signal;
-      if (outerSignal?.aborted) throw new DOMException('Aborted', 'AbortError');
-      const ctrl = new AbortController();
-      const onAbort = () => ctrl.abort();
-      outerSignal?.addEventListener('abort', onAbort, { once: true });
-      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      const onExternalAbort = () => {
+        try { controller.abort(externalSignal?.reason); } catch { controller.abort(); }
+      };
+      if (externalSignal) {
+        if (externalSignal.aborted) {
+          clearTimeout(timer);
+          throw externalSignal.reason || new DOMException('Aborted', 'AbortError');
+        }
+        externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+      }
+
       try {
-        const res = await fetch(url, { ...options, signal: ctrl.signal });
-        if (options && options.bodyTimeout) {
+        const res = await fetch(url, { ...fetchOpts, signal: controller.signal });
+        if (bodyTimeout && res && typeof res.text === 'function') {
           const origText = res.text.bind(res);
-          res.text = async () => {
-            const bodyTimer = setTimeout(() => ctrl.abort(), timeoutMs);
-            try { return await origText(); } finally { clearTimeout(bodyTimer); }
-          };
+          res.text = () => new Promise((resolve, reject) => {
+            let settled = false;
+            const bodyTimer = setTimeout(() => {
+              if (settled) return;
+              settled = true;
+              try { controller.abort(new DOMException('Body timeout', 'TimeoutError')); } catch {}
+              reject(new Error('Таймаут чтения ответа'));
+            }, timeoutMs);
+            origText().then(
+              (t) => { if (!settled) { settled = true; clearTimeout(bodyTimer); resolve(t); } },
+              (e) => { if (!settled) { settled = true; clearTimeout(bodyTimer); reject(e); } }
+            );
+          });
         }
         return res;
+      } catch (err) {
+        if (timedOut) {
+          throw new Error(`Таймаут ${Math.round(timeoutMs / 1000 * 10) / 10}с`);
+        }
+        throw err;
       } finally {
         clearTimeout(timer);
-        outerSignal?.removeEventListener('abort', onAbort);
+        if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
       }
     }
 
-    // Быстрая проверка, что ответ похож на M3U/M3U8, а не на HTML-страницу ошибки/капчи.
-    const isLikelyM3UContent = (text) => {
+    // Быстрая проверка, что текст похож на M3U/M3U8 плейлист (а не на HTML-страницу или ошибку).
+    function isLikelyM3UContent(text) {
       if (typeof text !== 'string') return false;
-      const t = text.trim();
-      if (!t || /^\s*<!doctype html|<html[\s>]/i.test(t)) return false;
-      return /#EXTM3U|#EXTINF:/i.test(t);
-    };
+      const trimmed = text.trim();
+      if (!trimmed) return false;
+      if (/^\s*<!doctype html|<html[\s>]/i.test(trimmed)) return false;
+      if (/#EXTM3U/i.test(trimmed)) return true;
+      if (/#EXTINF:/i.test(trimmed)) return true;
+      return false;
+    }
 
-    // Загружает плейлист напрямую (с cache-busting), а при CORS/HTTP-на-HTTPS пробует резервные прокси.
+    // Загружает плейлист напрямую (с cache-busting и проверкой http -> https для Mixed Content).
     async function fetchPlaylistTextWithFallback(targetUrl, signal, onProgress = null) {
       const cleanTarget = cleanUrl(targetUrl);
       const isHttpOnHttps = isHttpsPage() && /^http:\/\//i.test(cleanTarget);
+      const candidateUrls = isHttpOnHttps
+        ? [upgradeToHttps(cleanTarget), cleanTarget]
+        : [cleanTarget];
 
       let lastErr = null;
       let corsBlocked = false;
 
-      if (!isHttpOnHttps) {
-        // 1. Всегда пробуем напрямую первым (локальный запуск, file://, localhost или сайты с CORS)
+      for (const reqBase of candidateUrls) {
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        const isHttpsAttempt = /^https:\/\//i.test(reqBase);
         for (const useBust of [false, true]) {
-          const sep = cleanTarget.includes('?') ? '&' : '?';
-          const reqUrl = useBust ? `${cleanTarget}${sep}t=${Date.now()}` : cleanTarget;
+          const sep = reqBase.includes('?') ? '&' : '?';
+          const reqUrl = useBust ? `${reqBase}${sep}t=${Date.now()}` : reqBase;
           try {
             const res = await fetchWithTimeout(reqUrl, {
               cache: useBust ? 'no-store' : 'default',
@@ -3224,37 +3254,16 @@
             }
           }
         }
-      } else {
-        onProgress?.('HTTP-плейлист • пробую через прокси...');
-      }
-
-      // 2. Резервные CORS-прокси только если прямой запрос не удался (или HTTP на HTTPS)
-      const proxyErrors = [];
-      const proxyTimeoutMs = isHttpOnHttps ? 1800 : 2200;
-      for (const makeProxy of PLAYLIST_CORS_PROXIES) {
-        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-        const proxyUrl = makeProxy(cleanTarget);
-        try {
-          const res = await fetchWithTimeout(proxyUrl, { signal }, proxyTimeoutMs);
-          if (!res.ok) {
-            proxyErrors.push(`HTTP ${res.status}`);
-            continue;
-          }
-          const text = await res.text();
-          if (isLikelyM3UContent(text)) return { text, viaProxy: true };
-          proxyErrors.push('not-m3u');
-        } catch (err) {
-          if (signal?.aborted) throw err;
-          proxyErrors.push(err?.name === 'AbortError' ? 'timeout' : (err?.message || 'error'));
+        if (isHttpsAttempt && isHttpOnHttps && lastErr) {
+          onProgress?.('HTTPS-вариант не ответил, пробую исходный URL...');
         }
       }
 
       if (isHttpOnHttps) {
-        const pSummary = proxyErrors.length ? proxyErrors.join(', ') : 'нет ответа';
-        throw new Error(`прокси не отдали M3U (${pSummary}) + Mixed Content (HTTP на HTTPS)`);
+        throw new Error(lastErr?.message || 'Mixed Content (HTTP на HTTPS) / ошибка сети');
       }
-      const summary = proxyErrors.length ? `прокси недоступны (${proxyErrors.join(', ')})` : (lastErr?.message || 'Failed to fetch');
-      throw new Error(corsBlocked ? `CORS заблокирован сайтом, ${summary}` : summary);
+      const summary = lastErr?.message || 'Failed to fetch';
+      throw new Error(corsBlocked ? `CORS заблокирован сайтом (${summary})` : summary);
     }
 
     // Парсит локальный M3U-текст, сохраняет в кэш/недавние и запускает воспроизведение.
@@ -3358,10 +3367,15 @@
           const catchupSource = extractAttr(line, 'catchup-source');
           const commaIdx = line.indexOf(',');
           const rawName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : '';
+          const cleanExplicit = cleanUrl(explicitLogo);
+          const normExplicit = cleanExplicit ? (isHttpsPage() ? upgradeToHttps(cleanExplicit) : cleanExplicit) : '';
+          const piconFallback = tvgId ? buildPiconUrl(tvgId, '') : '';
           current = {
             name: rawName || 'Без названия',
             tvgId,
-            logo: buildPiconUrl(tvgId, explicitLogo),
+            hasExplicitLogo: Boolean(normExplicit),
+            logo: normExplicit,
+            piconFallback,
             group,
             catchup,
             catchupDays,
@@ -3461,10 +3475,11 @@
 
       if (settings.showLogos) {
         const logoImg = document.createElement('img');
-        const host = getLogoHost(ch.logo);
-        const ok = Boolean(ch.logo) && !deadLogoHosts.has(host);
+        const chosenLogo = ch.logo || (epgReadyForLogos ? (ch.piconFallback || '') : '');
+        const host = getLogoHost(chosenLogo);
+        const ok = Boolean(chosenLogo) && !deadLogoHosts.has(host);
         logoImg.className = `channel-logo${ok ? '' : ' is-fallback'}`;
-        logoImg.src = ok ? ch.logo : DEFAULT_LOGO_SVG;
+        logoImg.src = ok ? chosenLogo : DEFAULT_LOGO_SVG;
         logoImg.loading = 'lazy';
         logoImg.alt = '';
         if (ok) {
@@ -4428,6 +4443,13 @@
     let epgLoadedLabel = '';
     let epgAbortController = null;
     let epgLastError = '';
+    let epgReadyForLogos = false;
+
+    function enablePiconLogos() {
+      if (epgReadyForLogos) return;
+      epgReadyForLogos = true;
+      if (settings.showLogos) renderChannels();
+    }
 
     // В кэше памяти держим только EPG основного плейлиста.
     let primaryEpgMemoryCache = null;
@@ -4524,16 +4546,14 @@
         if (document.activeElement !== epgUrlInput) {
           epgUrlInput.value = effective;
         }
-        epgUrlInput.placeholder = epgPlaylistUrl
-          ? `По умолчанию из плейлиста: ${epgPlaylistUrl}`
-          : 'https://.../epg.xml[.gz] (опционально)';
+        epgUrlInput.placeholder = 'https://.../epg.xml[.gz] (опционально)';
       }
       if (!epgProgramMap.size) {
         const activeEpg = epgCustomUrl || epgPlaylistUrl;
         if (epgLastError) {
           setEpgStatusNote(`EPG: ${epgLastError}`);
         } else {
-          setEpgStatusNote(activeEpg ? `EPG по умолчанию из плейлиста: ${activeEpg}` : 'EPG: не загружен');
+          setEpgStatusNote('EPG: не загружен');
         }
       }
     }
@@ -4752,6 +4772,7 @@
         const b = first.value;
         const isGzMagic = b.byteLength >= 2 && b[0] === 0x1f && b[1] === 0x8b;
         gzipChecked = true;
+        appLog('info', 'EPG', `Поток получен: firstBytes=${b.byteLength}, magicGz=${isGzMagic}, urlGz=${isGzUrl}, DecompressionStream=${typeof DecompressionStream === 'function'}`);
         if ((isGzMagic || isGzUrl) && typeof DecompressionStream === 'function') {
           const ds = new DecompressionStream('gzip');
           const writer = ds.writable.getWriter();
@@ -4793,6 +4814,9 @@
           })();
           await Promise.allSettled([pumpWrite, readDec]);
         } else {
+          if ((isGzMagic || isGzUrl) && typeof DecompressionStream !== 'function') {
+            appLog('warn', 'EPG', 'Архив .gz не поддерживается DecompressionStream в этом браузере — пробуем как текст');
+          }
           processChunkText(decoder.decode(b, { stream: true }));
           while (true) {
             const { done, value } = await reader.read();
@@ -5133,6 +5157,7 @@
         setEpgStatusNote(`EPG: ${epgLoadedLabel} • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
         logUnmatchedEpgChannels({ source: cachedSlot.fromMemory ? 'memory' : 'cache', slot, url: target });
         refreshChannelEpgLabels();
+        enablePiconLogos();
         if (coverageOk) return;
       }
       if (epgAbortController) {
@@ -5145,26 +5170,21 @@
         let lastErr = 'нет ответа';
         const t0 = performance.now();
         let viaProxy = false;
-        try {
-          const res = await fetchWithTimeout(target, { cache: 'default', signal: epgAbortController.signal }, 20000);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          parsedMap = await streamParseXmltvResponse(res, target);
-        } catch (err) {
-          lastErr = err?.message || 'CORS/сеть';
-          for (const makeProxy of PLAYLIST_CORS_PROXIES) {
-            try {
-              const proxyUrl = makeProxy(target);
-              const res = await fetchWithTimeout(proxyUrl, { signal: epgAbortController.signal }, 12000);
-              if (!res.ok) {
-                lastErr = `прокси HTTP ${res.status}`;
-                continue;
-              }
-              parsedMap = await streamParseXmltvResponse(res, target);
-              viaProxy = true;
-              break;
-            } catch (pErr) {
-              lastErr = pErr?.message || 'ошибка прокси';
-            }
+        const epgCandidates = (isHttpsPage() && /^http:\/\//i.test(target))
+          ? [upgradeToHttps(target), target]
+          : [target];
+        for (const epUrl of epgCandidates) {
+          try {
+            appLog('info', 'EPG', `Скачивание: ${maskSecretParams(epUrl)}`);
+            const res = await fetchWithTimeout(epUrl, { cache: 'default', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: epgAbortController.signal }, 25000);
+            appLog('info', 'EPG', `Ответ ${res.status} (${res.headers.get('content-type') || 'no-ct'}, len=${res.headers.get('content-length') || '?'}) для ${maskSecretParams(epUrl)}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            parsedMap = await streamParseXmltvResponse(res, epUrl);
+            target = epUrl;
+            break;
+          } catch (err) {
+            lastErr = err?.message || err?.name || 'CORS/сеть';
+            appLog('warn', 'EPG', `Ошибка скачивания ${maskSecretParams(epUrl)}: ${lastErr}`);
           }
         }
         const durationMs = Math.round(performance.now() - t0);
@@ -5188,6 +5208,7 @@
         setEpgStatusNote(`EPG: ${epgLoadedLabel} • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
         logUnmatchedEpgChannels({ source: viaProxy ? 'proxy' : 'network', slot, url: target, durationMs, force: true });
         refreshChannelEpgLabels();
+        enablePiconLogos();
         if (isManual) showStatus(`EPG обновлён (${epgLoadedLabel}, совпало ${matched})`);
       } catch (err) {
         markDeadEpgUrl(target);
@@ -5319,8 +5340,9 @@
         return;
       }
       (async () => {
+        const secEpgUrl = (isHttpsPage() && /^http:\/\//i.test(headerEpg)) ? upgradeToHttps(headerEpg) : headerEpg;
         try {
-          const res = await fetchWithTimeout(headerEpg, { cache: 'default' }, 12000);
+          const res = await fetchWithTimeout(secEpgUrl, { cache: 'default' }, 12000);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const parsedMap = await streamParseXmltvResponse(res, headerEpg);
           if (parsedMap && parsedMap.size) {
@@ -5346,7 +5368,9 @@
     loadPlaylist();
     const startBackgroundEpg = () => {
       if (epgEnabled && !epgProgramMap.size) {
-        loadEpgSource(epgCustomUrl || epgPlaylistUrl || DEFAULT_EPG_URL);
+        loadEpgSource(epgCustomUrl || epgPlaylistUrl || DEFAULT_EPG_URL).finally(() => enablePiconLogos());
+      } else {
+        enablePiconLogos();
       }
     };
     if (typeof requestIdleCallback === 'function') {
