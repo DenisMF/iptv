@@ -928,12 +928,24 @@
       line-height: 1;
       vertical-align: middle;
     }
+    .icon-btn,
+    .extra-toggle-btn,
+    .search-clear-btn,
+    .modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      vertical-align: middle;
+    }
     .icon-btn .ico,
     .playlist-main-btn .ico,
     .custom-url-box .ico,
     .opt-title .ico,
     .extra-toggle-btn .ico {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex: 0 0 15px;
       width: 15px;
       min-width: 15px;
@@ -942,6 +954,17 @@
       min-height: 15px;
       max-height: 15px;
       margin: 0;
+      line-height: 0;
+    }
+    .icon-btn .ico svg,
+    .playlist-main-btn .ico svg,
+    .custom-url-box .ico svg,
+    .opt-title .ico svg,
+    .extra-toggle-btn .ico svg,
+    .inline-ico svg {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
     .channel-nav-btn,
     #sortBtn,
@@ -1332,7 +1355,7 @@
 
     <!-- Ряд 1 (справа): только настройки и справка/правовая информация -->
     <div class="top-utility-actions" aria-label="Настройки и справка">
-      <button id="settingsBtn" class="icon-btn" title="Настройки: воспроизведение, обновление, EPG и интерфейс" aria-label="Настройки">⚙</button>
+      <button id="settingsBtn" class="icon-btn" title="Настройки: воспроизведение, обновление, EPG и интерфейс" aria-label="Настройки"><span class="ico" data-ico="settings" data-ico-size="15" aria-hidden="true"></span></button>
       <button id="legalBtn" class="icon-btn" title="Правовая информация и контакты" aria-label="Правовая информация">
         <span class="ico" data-ico="help" data-ico-size="15" aria-hidden="true"></span>
       </button>
@@ -1352,7 +1375,7 @@
           <span class="ico" data-ico="copy" data-ico-size="15" aria-hidden="true"></span>
         </button>
       </span>
-      <button id="downloadBtn" class="icon-btn" title="Скачать активный плейлист файлом .m3u" aria-label="Скачать плейлист">⬇</button>
+      <button id="downloadBtn" class="icon-btn" title="Скачать активный плейлист файлом .m3u" aria-label="Скачать плейлист"><span class="ico" data-ico="download" data-ico-size="15" aria-hidden="true">⬇</span></button>
 
       <!-- Выпадающее меню выбора плейлиста: основной список, свой URL и раскрытие сторонних источников -->
       <div class="playlist-menu" id="playlistMenu" role="menu">
@@ -1393,9 +1416,9 @@
       </div>
       <select id="groupFilterSelect" aria-hidden="true" tabindex="-1" style="display:none"><option value="">Все категории</option></select>
       <div class="search-box"><input type="text" id="searchInput" placeholder="Поиск... ( / )"><button type="button" id="clearSearchBtn" class="search-clear-btn" title="Очистить поиск" aria-label="Очистить поиск">✕</button></div>
-      <button id="prevChannelBtn" class="icon-btn channel-nav-btn" title="Предыдущий канал (↑)" aria-label="Предыдущий канал">‹</button>
-      <button id="nextChannelBtn" class="icon-btn channel-nav-btn" title="Следующий канал (↓)" aria-label="Следующий канал">›</button>
-      <button id="sortBtn" class="icon-btn" title="Порядок каналов: как в плейлисте / по алфавиту" aria-label="Сортировка каналов" aria-pressed="false">⇅</button>
+      <button id="prevChannelBtn" class="icon-btn channel-nav-btn" title="Предыдущий канал (↑)" aria-label="Предыдущий канал"><span class="ico" aria-hidden="true">‹</span></button>
+      <button id="nextChannelBtn" class="icon-btn channel-nav-btn" title="Следующий канал (↓)" aria-label="Следующий канал"><span class="ico" aria-hidden="true">›</span></button>
+      <button id="sortBtn" class="icon-btn" title="Порядок каналов: как в плейлисте / по алфавиту" aria-label="Сортировка каналов" aria-pressed="false"><span class="ico" aria-hidden="true">⇅</span></button>
       <button id="refreshBtn" class="icon-btn" title="Обновить плейлист из сети и сбросить кэш логотипов" aria-label="Обновить плейлист">
         <span class="ico refresh-ico" data-ico="refresh" data-ico-size="14" aria-hidden="true"></span>
       </button>
@@ -1575,7 +1598,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '261228-0125';
+    const BUILD_VERSION = '261228-0813';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/main/AVBTV.m3u8' },
@@ -1658,6 +1681,13 @@
         strokeWidth: '2.2',
         body: '<path d="M5 12.5 10 17.5 19.5 7"/>'
       },
+      settings: {
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: '1.75',
+        body: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
+      },
       close: {
         viewBox: '0 0 24 24',
         fill: 'none',
@@ -1715,8 +1745,38 @@
       } catch { return fallback; }
     };
     // Безопасно сериализует и записывает значение в localStorage (игнорирует квоты/приватный режим).
-    const writeJson = (key, value) => {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    const writeJson = (key, value, { allowTrim = true } = {}) => {
+      const payload = JSON.stringify(value);
+      try {
+        localStorage.setItem(key, payload);
+        return true;
+      } catch (err) {
+        const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
+        if (!isQuota || !allowTrim) return false;
+        // Fallback 1: remove recentLocal to free space
+        try {
+          const rec = localStorage.getItem(RECENT_LOCAL_KEY);
+          if (rec && key !== RECENT_LOCAL_KEY) {
+            localStorage.removeItem(RECENT_LOCAL_KEY);
+            localStorage.setItem(key, payload);
+            return true;
+          }
+        } catch {}
+        // Fallback 2: drop secondary EPG cache
+        try {
+          const rawEpg = localStorage.getItem(EPG_CACHE_KEY);
+          if (rawEpg && key !== EPG_CACHE_KEY) {
+            const parsedEpg = JSON.parse(rawEpg);
+            if (parsedEpg && typeof parsedEpg === 'object' && parsedEpg.secondary) {
+              delete parsedEpg.secondary;
+              localStorage.setItem(EPG_CACHE_KEY, JSON.stringify(parsedEpg));
+              localStorage.setItem(key, payload);
+              return true;
+            }
+          }
+        } catch {}
+        return false;
+      }
     };
     // Загружает список избранных каналов: отдельно для текущего плейлиста или общим списком.
     const getFavoritesScopeKey = (src = activeSource || playlistSource) => {
@@ -1893,6 +1953,21 @@
 
     }
     // Единый ключ канала и проверка избранного (с поддержкой старых записей по url).
+    const normalizeUrlForDedup = (url) => {
+      const u = cleanUrl(url);
+      if (!u) return '';
+      try {
+        const p = new URL(u);
+        const host = p.hostname.toLowerCase();
+        const proto = p.protocol.toLowerCase() === 'http:' ? 'https:' : p.protocol.toLowerCase();
+        const path = p.pathname.replace(/\/+$/, '') || '/';
+        const params = [...p.searchParams.entries()].sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+        const qs = params.length ? '?' + params.map(([k, v]) => `${k}=${v}`).join('&') : '';
+        return `${proto}//${host}${path}${qs}`;
+      } catch {
+        return u.replace(/^http:\/\//i, 'https://').replace(/\/+$/, '').toLowerCase();
+      }
+    };
     const getChannelKey = (ch) => (ch ? (ch.rawUrl || ch.url || '') : '');
     const isFavoriteChannel = (ch) => {
       if (!ch) return false;
@@ -2466,12 +2541,13 @@
           return clean;
         }
       })();
+      const normClean = normalizeUrlForDedup(clean);
       const next = [{
         url: clean,
         label,
         count: numCount,
         savedAt: Date.now()
-      }, ...loadRecentCustom().filter(x => cleanUrl(x.url) !== clean && (Number(x.count) || 0) > 0)].slice(0, 3);
+      }, ...loadRecentCustom().filter(x => normalizeUrlForDedup(x.url) !== normClean && (Number(x.count) || 0) > 0)].slice(0, 3);
       writeJson(RECENT_CUSTOM_KEY, next);
       renderRecentCustomList();
     };
@@ -2526,10 +2602,19 @@
       return Array.isArray(arr) ? arr.filter(x => x && typeof x.name === 'string' && typeof x.text === 'string').slice(0, 3) : [];
     };
     // Сохраняет локальный плейлист в список недавних (до 3 записей) и перерисовывает меню.
+    const RECENT_LOCAL_MAX_CHARS = 1200000;
     const saveRecentLocalEntry = (name, text, count) => {
       const cleanName = String(name || 'локальный').trim() || 'локальный';
-      const next = [{ name: cleanName, text, count: Number(count) || 0, savedAt: Date.now() }, ...loadRecentLocal().filter(x => x.name !== cleanName)].slice(0, 3);
-      writeJson(RECENT_LOCAL_KEY, next);
+      const rawText = typeof text === 'string' ? text : '';
+      if (rawText.length > RECENT_LOCAL_MAX_CHARS) {
+        showStatus('Локальный плейлист слишком большой для кэша localStorage — открыт только в памяти');
+        return;
+      }
+      const next = [{ name: cleanName, text: rawText, count: Number(count) || 0, savedAt: Date.now() }, ...loadRecentLocal().filter(x => x.name !== cleanName)].slice(0, 3);
+      const ok = writeJson(RECENT_LOCAL_KEY, next);
+      if (!ok) {
+        showStatus('Не хватило места в localStorage для сохранения локального плейлиста');
+      }
       renderRecentLocalList();
     };
     // Отрисовывает блок «Недавние локальные» внутри выпадающего меню плейлистов.
@@ -2632,9 +2717,13 @@
       if (recentLocalMeta) recentLocalMeta.textContent = recentLocal.length ? `${recentLocal.length} списков` : 'пусто';
       const epgCached = readJson(EPG_CACHE_KEY, null);
       if (epgMeta) {
-        if (epgProgramMap.size) epgMeta.textContent = `${epgLoadedLabel || 'загружен'} • ключей: ${epgProgramMap.size}`;
-        else if (epgCached && epgCached.savedAt) epgMeta.textContent = formatCacheAge({ fetchedAt: epgCached.savedAt, channelCount: Array.isArray(epgCached.entries) ? epgCached.entries.length : 0 });
-        else epgMeta.textContent = 'пусто';
+        const pCnt = epgSlotMemory.primary?.map?.size || epgCached?.primary?.entries?.length || 0;
+        const sCnt = epgSlotMemory.secondary?.map?.size || epgCached?.secondary?.entries?.length || 0;
+        if (epgProgramMap.size || pCnt || sCnt) {
+          epgMeta.textContent = `активно: ${epgProgramMap.size} • осн: ${pCnt} • доп: ${sCnt}`;
+        } else {
+          epgMeta.textContent = 'пусто';
+        }
       }
     };
     settingsBtn.addEventListener('click', () => {
@@ -2680,15 +2769,18 @@
       showStatus('Локальные списки каналов очищены');
     });
     $('clearEpgCacheBtn')?.addEventListener('click', () => {
-      try { localStorage.removeItem(EPG_CACHE_KEY); } catch {}
-      try { localStorage.removeItem(EPG_DEAD_URLS_KEY); } catch {}
+      const slot = getEpgSlotKey();
+      clearEpgSlotCache(slot);
+      if (slot === 'primary') {
+        try { localStorage.removeItem(EPG_DEAD_URLS_KEY); } catch {}
+      }
       epgProgramMap = new Map();
       epgLoadedLabel = '';
       epgLastError = '';
       refreshChannelEpgLabels();
-      setEpgStatusNote('EPG: кэш очищен');
+      setEpgStatusNote(`EPG (${slot}): кэш очищен`);
       updateCacheSummary();
-      showStatus('Кэш EPG-программы очищен');
+      showStatus(`Кэш EPG (${slot}) очищен`);
     });
     closeSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
     settingsModal.addEventListener('click', e => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
@@ -2886,10 +2978,11 @@
     function findDuplicateUrls(list) {
       const map = new Map();
       list.forEach((ch, i) => {
-        const key = getChannelKey(ch);
+        const rawKey = getChannelKey(ch);
+        const key = normalizeUrlForDedup(rawKey);
         if (!key) return;
         const arr = map.get(key) || [];
-        arr.push({ index: i + 1, name: ch.name, group: ch.group, url: key });
+        arr.push({ index: i + 1, name: ch.name, group: ch.group, url: rawKey });
         map.set(key, arr);
       });
       return [...map.values()].filter(items => items.length > 1);
@@ -2957,15 +3050,28 @@
         let rememberedKey = '';
         if (!resetCurrent && settings.rememberChannel && !prevCurrent) rememberedKey = readJson(LAST_CHANNEL_KEY, '');
         const prevKey = getChannelKey(prevCurrent);
+        const findChannelByKey = (targetKey, refCh = null) => {
+          if (!targetKey) return null;
+          const matches = channels.filter(c => getChannelKey(c) === targetKey);
+          if (!matches.length) return null;
+          if (refCh) {
+            const exact = matches.find(c => c.group === refCh.group && c.name === refCh.name);
+            if (exact) return exact;
+          }
+          return matches[0];
+        };
         currentChannel = resetCurrent
           ? null
           : (prevCurrent
-              ? channels.find(c => getChannelKey(c) === prevKey) || null
-              : (rememberedKey ? channels.find(c => getChannelKey(c) === rememberedKey) || null : null));
+              ? findChannelByKey(prevKey, prevCurrent)
+              : (rememberedKey ? findChannelByKey(rememberedKey) : null));
         currentCatchupOffsetSec = 0;
         syncCatchupBar();
         populateGroups(allGroups);
         renderChannels();
+        if (typeof syncEpgForActivePlaylist === 'function') {
+          syncEpgForActivePlaylist(targetSource, parsed);
+        }
 
         const dupes = findDuplicateUrls(channels);
         const timeStr = new Date(fetchedAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
@@ -3196,6 +3302,9 @@
       syncCatchupBar();
       populateGroups(allGroups);
       renderChannels();
+      if (typeof syncEpgForActivePlaylist === 'function') {
+        syncEpgForActivePlaylist(activeSource, parsed);
+      }
       probeLogoHosts(channels);
       showStatus(`${displayLabel} • Каналов: ${channels.length}`, { holdBannerMs: PLAYLIST_BANNER_MS, icon: 'folder' });
       if (channels.length > 0 && settings.autoPlay) {
@@ -3303,11 +3412,8 @@
       if (nextUrlTvg && typeof saveEpgState === 'function') {
         epgPlaylistUrl = nextUrlTvg;
         saveEpgState();
-        syncEpgSettingsUI();
-        if (epgEnabled && !epgCustomUrl) {
-          setTimeout(() => loadEpgSource(epgPlaylistUrl), 250);
-        }
-      } else if (typeof syncEpgSettingsUI === 'function') {
+      }
+      if (typeof syncEpgSettingsUI === 'function') {
         syncEpgSettingsUI();
       }
       return { valid: true, channels: parsed, groups, urlTvg: headerUrlTvg };
@@ -3994,17 +4100,11 @@
       showStatus(sortAlphabetical ? 'Сортировка: по алфавиту' : 'Сортировка: как в плейлисте');
     });
 
-    // Ручное обновление текущего плейлиста.
+    // Ручное обновление текущего плейлиста (EPG синхронизируется после применения нового списка).
     refreshBtn.addEventListener('click', () => {
       deadLogoHosts.clear();
       cancelLogoProbes();
       loadPlaylist({ isManual: true });
-      if (epgEnabled) {
-        const epgTarget = epgPlaylistUrl || epgCustomUrl;
-        if (epgTarget) {
-          loadEpgSource(epgTarget, { isManual: true });
-        }
-      }
     });
 
     // Скачивание текущего плейлиста в виде файла playlist.m3u (из памяти или повторным fetch).
@@ -4326,11 +4426,14 @@
       }
     })();
 
-    // Блок EPG (XMLTV): gzip/XML, TTL-кэш ошибок, улучшенный матчинг каналов и автообновление подписей
+    // Блок EPG (XMLTV): 2 слота (primary / secondary), кэш в памяти + localStorage, автообновление при смене плейлиста
     const EPG_STATE_KEY = 'denismf_iptv_epg_state_v1';
     const EPG_DEAD_TTL_MS = 20 * 60 * 1000;
     const DEFAULT_EPG_URL = 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz';
     const savedEpgState = readJson(EPG_STATE_KEY, { enabled: true, customUrl: DEFAULT_EPG_URL, playlistUrl: '' });
+    if (savedEpgState && savedEpgState.customUrl === 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/epg.xml') {
+      savedEpgState.customUrl = DEFAULT_EPG_URL;
+    }
     let epgEnabled = typeof savedEpgState.enabled === 'boolean' ? savedEpgState.enabled : true;
     let epgCustomUrl = cleanUrl(savedEpgState.customUrl || DEFAULT_EPG_URL);
     let epgPlaylistUrl = cleanUrl(savedEpgState.playlistUrl || '');
@@ -4338,6 +4441,101 @@
     let epgLoadedLabel = '';
     let epgAbortController = null;
     let epgLastError = '';
+
+    const epgSlotMemory = { primary: null, secondary: null };
+    const getEpgSlotKey = (src = activeSource || playlistSource) => (isPrimarySource(src) ? 'primary' : 'secondary');
+
+    function cloneProgramMap(srcMap) {
+      const out = new Map();
+      if (!srcMap || typeof srcMap.entries !== 'function') return out;
+      for (const [k, v] of srcMap.entries()) {
+        if (k && Array.isArray(v)) out.set(k, v.slice());
+      }
+      return out;
+    }
+
+    function saveEpgSlotCache(slot, { url = '', playlistKey = '', label = '', map = epgProgramMap, savedAt = Date.now() } = {}) {
+      const targetSlot = slot === 'primary' ? 'primary' : 'secondary';
+      epgSlotMemory[targetSlot] = {
+        slot: targetSlot,
+        url: cleanUrl(url),
+        playlistKey: String(playlistKey || ''),
+        label: String(label || ''),
+        savedAt: Number(savedAt) || Date.now(),
+        map: cloneProgramMap(map)
+      };
+      try {
+        const compactEntries = [];
+        for (const [k, arr] of map.entries()) {
+          if (Array.isArray(arr) && arr.length) compactEntries.push([k, arr.slice(0, 24)]);
+        }
+        const store = readJson(EPG_CACHE_KEY, {});
+        const safeStore = (store && typeof store === 'object' && !Array.isArray(store)) ? store : {};
+        safeStore[targetSlot] = {
+          url: cleanUrl(url),
+          playlistKey: String(playlistKey || ''),
+          label: String(label || ''),
+          savedAt: Number(savedAt) || Date.now(),
+          ttlMs: EPG_TTL_MS,
+          entries: compactEntries
+        };
+        const json = JSON.stringify(safeStore);
+        if (json.length <= 2.5 * 1024 * 1024) {
+          localStorage.setItem(EPG_CACHE_KEY, json);
+        }
+      } catch {}
+    }
+
+    function loadEpgSlotCache(slot, expectedUrl = '', expectedPlaylistKey = '', allowExpired = false) {
+      const targetSlot = slot === 'primary' ? 'primary' : 'secondary';
+      const normExpected = cleanUrl(expectedUrl);
+      const mem = epgSlotMemory[targetSlot];
+      if (mem && mem.map && mem.map.size) {
+        const urlOk = !normExpected || !mem.url || mem.url === normExpected;
+        const plOk = targetSlot === 'primary' || !expectedPlaylistKey || !mem.playlistKey || mem.playlistKey === expectedPlaylistKey;
+        const fresh = (Date.now() - (mem.savedAt || 0)) < EPG_TTL_MS;
+        if (urlOk && plOk && (fresh || allowExpired)) {
+          return { ...mem, map: cloneProgramMap(mem.map), fromMemory: true };
+        }
+      }
+      const raw = readJson(EPG_CACHE_KEY, null);
+      if (!raw || typeof raw !== 'object') return null;
+      const entry = raw[targetSlot] || (targetSlot === 'primary' && Array.isArray(raw.entries) ? raw : null);
+      if (!entry || !Array.isArray(entry.entries)) return null;
+      const entryUrl = cleanUrl(entry.url || '');
+      if (normExpected && entryUrl && entryUrl !== normExpected) return null;
+      if (targetSlot === 'secondary' && expectedPlaylistKey && entry.playlistKey && entry.playlistKey !== expectedPlaylistKey) return null;
+      const fresh = (Date.now() - (entry.savedAt || 0)) < EPG_TTL_MS;
+      if (!fresh && !allowExpired) return null;
+      const m = new Map();
+      for (const [k, arr] of entry.entries) {
+        if (typeof k === 'string' && Array.isArray(arr)) m.set(k, arr);
+      }
+      if (!m.size) return null;
+      const loaded = {
+        slot: targetSlot,
+        url: entryUrl,
+        playlistKey: String(entry.playlistKey || ''),
+        label: String(entry.label || 'из кэша'),
+        savedAt: Number(entry.savedAt) || 0,
+        map: m,
+        fromMemory: false
+      };
+      epgSlotMemory[targetSlot] = { ...loaded, map: cloneProgramMap(m) };
+      return loaded;
+    }
+
+    function clearEpgSlotCache(slot) {
+      const targetSlot = slot === 'primary' ? 'primary' : 'secondary';
+      epgSlotMemory[targetSlot] = null;
+      try {
+        const raw = readJson(EPG_CACHE_KEY, null);
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          delete raw[targetSlot];
+          localStorage.setItem(EPG_CACHE_KEY, JSON.stringify(raw));
+        }
+      } catch {}
+    }
 
     function saveEpgState() {
       writeJson(EPG_STATE_KEY, {
@@ -4369,14 +4567,10 @@
       }
     }
 
-    const normalizeEpgKey = (str) => {
-      if (!str) return '';
-      let s = String(str).toLowerCase().replace(/ё/g, 'е');
-      s = s.replace(/\.[a-z]{2,4}$/i, ' ');
-      s = s.replace(/[\[\(].*?[\]\)]/g, ' ');
-      s = s.replace(/\+\s*(?:[0-9]|1[0-2])\b/g, ' ');
-      s = s.replace(/(?:^|[^a-zа-я0-9])(hd|fhd|uhd|fullhd|4k|sd|hevc|avc|h264|h265|orig|original|raw|msk|мск|spb|спб|sib|сиб|ural|урал|dv|дв|ru|рф|tv|тв|телеканал|канал|каналтв|plus|плюс|extra|live|онлайн|эфир|резерв|backup|alt)(?=$|[^a-zа-я0-9])/gi, ' ');
-      return s.replace(/[^a-zа-я0-9]+/gi, '').trim();
+    const EPG_HOMOGLYPHS = {
+      'a': 'а', 'b': 'в', 'c': 'с', 'e': 'е', 'h': 'н',
+      'k': 'к', 'm': 'м', 'o': 'о', 'p': 'р', 't': 'т',
+      'x': 'х', 'y': 'у'
     };
 
     const RU_TO_LAT_MAP = {
@@ -4384,45 +4578,64 @@
       'к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f',
       'х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'
     };
+
+    const unifyEpgChars = (s) => String(s || '')
+      .toLowerCase()
+      .replace(/ё/g, 'е')
+      .replace(/[abcehkmoptxy]/g, ch => EPG_HOMOGLYPHS[ch] || ch);
+
     const translitRu = (s) => String(s || '').toLowerCase().replace(/[а-яё]/g, ch => RU_TO_LAT_MAP[ch] ?? ch);
+
+    const normalizeEpgKey = (str) => {
+      if (!str) return '';
+      let s = String(str).toLowerCase().replace(/ё/g, 'е');
+      s = s.replace(/\.[a-z]{2,4}$/i, ' ');
+      s = s.replace(/[\(\[].*?[\)\]]/g, ' ');
+      s = s.replace(/\+\s*(?:[0-9]|1[0-2])\b/g, ' ');
+      s = s.replace(/(?:^|[^a-zа-я0-9])(hd|fhd|uhd|fullhd|4k|8k|sd|hq|hevc|avc|h\.?26[45]|50fps|50|orig|original|raw|msk|мск|spb|спб|sib|сиб|ural|урал|dv|дв|ru|rus|рф|tv|тв|телеканал|канал|channel|plus|плюс|extra|live|онлайн|эфир|резерв|backup|alt)(?=$|[^a-zа-я0-9])/gi, ' ');
+      return unifyEpgChars(s).replace(/[^a-zа-я0-9]+/gi, '').trim();
+    };
 
     const getEpgAliases = (raw) => {
       const out = new Set();
       const s = String(raw || '').trim();
       if (!s) return [];
-      const low = s.toLowerCase();
+      const low = s.toLowerCase().replace(/ё/g, 'е');
       out.add(low);
-      const norm = normalizeEpgKey(s);
-      if (norm) {
-        out.add(norm);
-        const tr = translitRu(norm).replace(/[^a-z0-9]+/g, '');
-        if (tr) out.add(tr);
-      }
-      const bare = low.replace(/ё/g, 'е').replace(/\.[a-z]{2,4}$/i, '').replace(/[\[\(].*?[\]\)]/g, '').replace(/[^a-zа-я0-9]+/gi, '');
-      if (bare) {
-        out.add(bare);
-        const btr = translitRu(bare).replace(/[^a-z0-9]+/g, '');
-        if (btr) out.add(btr);
-      }
-      if (['5','5канал','пятый','pyatyy','5kanal'].includes(norm)) {
-        ['пятый','пятыйканал','5канал','5kanal','5tv','pyatyykanal'].forEach(k => out.add(k));
-      } else if (['твцентр','твц','tvc','tvcenter','tvcentr'].includes(norm)) {
-        ['твц','твцентр','tvc','tvcenter','tvcentr'].forEach(k => out.add(k));
-      } else if (['первый','1','1канал','pervy','pervyy','1tv'].includes(norm)) {
-        ['первый','первыйканал','1tv','pervyy','1kanal'].forEach(k => out.add(k));
-      } else if (['нтв','ntv'].includes(norm)) {
-        ['нтв','ntv'].forEach(k => out.add(k));
-      } else if (['отр','otr'].includes(norm)) {
-        ['отр','otr'].forEach(k => out.add(k));
-      } else if (['стс','sts','ctc'].includes(norm)) {
-        ['стс','sts','ctc'].forEach(k => out.add(k));
-      } else if (['рен','рентв','ren','rentv'].includes(norm)) {
-        ['рен','рентв','ren','rentv'].forEach(k => out.add(k));
-      } else if (['спас','spas'].includes(norm)) {
-        ['спас','spas'].forEach(k => out.add(k));
-      } else if (['матч','match'].includes(norm)) {
-        ['матч','match','matchtv'].forEach(k => out.add(k));
-      }
+
+      // 1. Точный ID без домена (.ru, .tv, .com и т.п.)
+      const idClean = low.replace(/\.(ru|tv|com|net|org|by|kz|ua)$/i, '').trim();
+      if (idClean) out.add(idClean);
+
+      // 2. Очистка тегов качества, скобок, часовых поясов
+      const base = low
+        .replace(/\.[a-z]{2,4}$/i, ' ')
+        .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
+        .replace(/(?:^|[^a-zа-я0-9])(uhd|fhd|fullhd|hd|sd|hq|4k|8k|hevc|avc|h\.?26[45]|50fps|50|orig|original|raw|ru|rus|рф|msk|мск|spb|спб|sib|сиб|ural|урал|dv|дв|live|онлайн|эфир|резерв|backup|alt)(?=$|[^a-zа-я0-9])/gi, ' ')
+        .replace(/[+-]\s*\d+/g, ' ')
+        .replace(/&/g, ' and ');
+
+      const compactUnified = (str) => unifyEpgChars(str).replace(/[^a-zа-я0-9]+/gi, '');
+      const k1 = compactUnified(base);
+      if (k1) out.add(k1);
+
+      // 3. Без суффиксов/префиксов "тв"/"tv"/"канал"
+      const withoutTv = base.replace(/(?:^|[^a-zа-я0-9])(тв|tv|канал|channel|телеканал)(?=$|[^a-zа-я0-9])/gi, ' ');
+      const k2 = compactUnified(withoutTv);
+      if (k2 && k2.length >= 2) out.add(k2);
+
+      // 4. Транслитерация в латиницу (с "тв" и без)
+      const t1 = translitRu(base).replace(/[^a-z0-9]+/g, '');
+      if (t1 && t1.length >= 2) out.add(t1);
+      const t2 = translitRu(withoutTv).replace(/[^a-z0-9]+/g, '');
+      if (t2 && t2.length >= 2) out.add(t2);
+
+      // 5. Унифицированный "сырой" вариант (на случай коротких имён с символами: "Че!", "2x2")
+      const bare = compactUnified(idClean);
+      if (bare) out.add(bare);
+      const bareTr = translitRu(idClean).replace(/[^a-z0-9]+/g, '');
+      if (bareTr && bareTr.length >= 2) out.add(bareTr);
+
       return [...out].filter(Boolean);
     };
 
@@ -4506,8 +4719,8 @@
       const isGzUrl = /\.gz($|[?#])/i.test(fallbackUrl || res.url || '');
       let gzipChecked = false;
 
-      const primaryKeys = getPrimaryPlaylistKeysSet();
-      const filterByPrimary = primaryKeys.size > 0;
+      const playlistTvgIds = getPlaylistTvgIdSet();
+      const useTvgIdFilter = playlistTvgIds.size > 0;
       const chKeysById = new Map();
       const map = new Map();
       let progCount = 0;
@@ -4541,9 +4754,9 @@
               const t = decodeXmlEntities(m[1].replace(/<[^>]+>/g, '').trim());
               if (t) getEpgAliases(t).forEach(k => keys.add(k));
             }
-            const arr = [...keys].filter(Boolean);
-            if (!filterByPrimary || arr.some(k => primaryKeys.has(k))) {
-              chKeysById.set(id, arr);
+            const idLow = id.toLowerCase();
+            if (!useTvgIdFilter || playlistTvgIds.has(idLow)) {
+              chKeysById.set(id, [idLow, ...keys].filter(Boolean));
             }
           }
           chIdx = chEnd + 10;
@@ -4559,20 +4772,36 @@
           const block = data.slice(pIdx, pEnd + 12);
           const chMatch = block.match(/channel="([^"]+)"/i);
           const chId = chMatch ? chMatch[1].trim() : '';
+          const chIdLow = chId.toLowerCase();
           const mapped = chKeysById.get(chId);
-          const rawKeys = getEpgAliases(chId);
-          if (!filterByPrimary || mapped || rawKeys.some(k => primaryKeys.has(k))) {
+          const rawKeys = useTvgIdFilter ? (playlistTvgIds.has(chIdLow) ? [chIdLow] : []) : getEpgAliases(chId);
+          if (!useTvgIdFilter || mapped || rawKeys.length) {
             const startMatch = block.match(/start="([^"]+)"/i);
             const stopMatch = block.match(/stop="([^"]+)"/i);
             const start = parseXmltvDate(startMatch ? startMatch[1] : '');
             const stop = parseXmltvDate(stopMatch ? stopMatch[1] : '');
             if (!(stop && stop < minKeep) && !(!stop && start && start < minKeep - 4 * 3600 * 1000) && !(start && start > maxKeep)) {
-              const titleMatch = block.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-              const title = titleMatch ? decodeXmlEntities(titleMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
+              const titleMatches = [...block.matchAll(/<title([^>]*)>([\s\S]*?)<\/title>/gi)];
+              let pickedTitle = '';
+              let pickedLang = '';
+              for (const tm of titleMatches) {
+                const attrs = tm[1] || '';
+                const lm = attrs.match(/\blang="([^"]*)"/i);
+                const lang = lm ? lm[1].toLowerCase().trim() : '';
+                const text = decodeXmlEntities(tm[2].replace(/<[^>]+>/g, '').trim());
+                if (!text) continue;
+                const isRu = lang.startsWith('ru') || /[а-яё]/i.test(text);
+                if (!pickedTitle || (isRu && !(pickedLang.startsWith('ru') || /[а-яё]/i.test(pickedTitle)))) {
+                  pickedTitle = text;
+                  pickedLang = lang || (isRu ? 'ru' : '');
+                  if (isRu) break;
+                }
+              }
+              const title = pickedTitle;
               if (title) {
                 const keys = new Set(rawKeys);
                 if (mapped) mapped.forEach(k => keys.add(k));
-                const item = { start, stop, title };
+                const item = { start, stop, title, lang: pickedLang };
                 keys.forEach(k => {
                   if (!k) return;
                   const arr = map.get(k) || [];
@@ -4646,6 +4875,17 @@
       return map;
     }
 
+    function getPlaylistTvgIdSet() {
+      const ids = new Set();
+      if (Array.isArray(channels) && channels.length) {
+        for (const ch of channels) {
+          const id = String(ch?.tvgId || '').trim().toLowerCase();
+          if (id) ids.add(id);
+        }
+      }
+      return ids;
+    }
+
     function getPrimaryPlaylistKeysSet() {
       const keys = new Set();
       const addChannelKeys = (list) => {
@@ -4677,8 +4917,8 @@
       const doc = new DOMParser().parseFromString(cleanXml, 'application/xml');
       if (doc.querySelector('parsererror')) throw new Error('Ошибка разбора XML');
 
-      const primaryKeys = getPrimaryPlaylistKeysSet();
-      const filterByPrimary = primaryKeys.size > 0;
+      const playlistTvgIds = getPlaylistTvgIdSet();
+      const useTvgIdFilter = playlistTvgIds.size > 0;
 
       const chKeysById = new Map();
       doc.querySelectorAll('channel').forEach(chEl => {
@@ -4689,9 +4929,9 @@
           const t = (dn.textContent || '').trim();
           if (t) getEpgAliases(t).forEach(k => keys.add(k));
         });
-        const arr = [...keys].filter(Boolean);
-        if (!filterByPrimary || arr.some(k => primaryKeys.has(k))) {
-          chKeysById.set(id, arr);
+        const idLow = id.toLowerCase();
+        if (!useTvgIdFilter || playlistTvgIds.has(idLow)) {
+          chKeysById.set(id, [idLow, ...keys].filter(Boolean));
         }
       });
 
@@ -4702,20 +4942,34 @@
       let progCount = 0;
       doc.querySelectorAll('programme').forEach(pEl => {
         const chId = (pEl.getAttribute('channel') || '').trim();
+        const chIdLow = chId.toLowerCase();
         const mapped = chKeysById.get(chId);
-        const rawKeys = [normalizeEpgKey(chId), chId.toLowerCase()].filter(Boolean);
-        if (filterByPrimary && !mapped && !rawKeys.some(k => primaryKeys.has(k))) return;
+        const rawKeys = useTvgIdFilter ? (playlistTvgIds.has(chIdLow) ? [chIdLow] : []) : [normalizeEpgKey(chId), chIdLow].filter(Boolean);
+        if (useTvgIdFilter && !mapped && !rawKeys.length) return;
 
         const start = parseXmltvDate(pEl.getAttribute('start'));
         const stop = parseXmltvDate(pEl.getAttribute('stop'));
         if (stop && stop < minKeep) return;
         if (!stop && start && start < minKeep - 4 * 3600 * 1000) return;
         if (start && start > maxKeep) return;
-        const title = (pEl.querySelector('title')?.textContent || '').trim();
+        const titleEls = [...pEl.querySelectorAll('title')];
+        let title = '';
+        let lang = '';
+        for (const tEl of titleEls) {
+          const text = (tEl.textContent || '').trim();
+          if (!text) continue;
+          const tLang = (tEl.getAttribute('lang') || '').toLowerCase().trim();
+          const isRu = tLang.startsWith('ru') || /[а-яё]/i.test(text);
+          if (!title || (isRu && !(lang.startsWith('ru') || /[а-яё]/i.test(title)))) {
+            title = text;
+            lang = tLang || (isRu ? 'ru' : '');
+            if (isRu) break;
+          }
+        }
         if (!title) return;
         const keys = new Set(rawKeys);
         if (mapped) mapped.forEach(k => keys.add(k));
-        const item = { start, stop, title };
+        const item = { start, stop, title, lang };
         keys.forEach(k => {
           if (!k) return;
           const arr = map.get(k) || [];
@@ -4728,20 +4982,55 @@
       return map;
     }
 
-    function getCurrentEpgTitle(ch) {
-      if (!epgEnabled || !epgProgramMap.size || !ch) return '';
-      const candidates = [...new Set([
-        ...getEpgAliases(ch.tvgId),
-        ...getEpgAliases(ch.name)
-      ])];
+    function getCurrentEpgInfo(ch) {
+      if (!epgEnabled || !epgProgramMap.size || !ch) return null;
+      const rawTvgId = String(ch.tvgId || '').toLowerCase().trim();
+      const candidates = rawTvgId
+        ? [rawTvgId, ...getEpgAliases(rawTvgId)]
+        : [...new Set(getEpgAliases(ch.name))];
       const now = Date.now();
+      let bestActive = null;
+      let bestNext = null;
       for (const key of candidates) {
         const list = epgProgramMap.get(key);
         if (!list || !list.length) continue;
-        const hit = list.find(p => (!p.start || p.start <= now) && (!p.stop || p.stop >= now));
-        if (hit) return hit.title;
+        const active = list
+          .filter(p => (!p.start || p.start <= now) && (!p.stop || p.stop > now))
+          .sort((a, b) => (b.start || 0) - (a.start || 0));
+        if (active.length) {
+          const ruHit = active.find(p => (p.lang || '').startsWith('ru') || /[а-яё]/i.test(p.title || ''));
+          const chosen = ruHit || active[0];
+          if (!bestActive || ((ruHit && !((bestActive.lang || '').startsWith('ru') || /[а-яё]/i.test(bestActive.title || ''))))) {
+            bestActive = chosen;
+          }
+          if (ruHit) break;
+        }
+        if (!bestActive) {
+          const upcoming = list
+            .filter(p => p.start && p.start > now)
+            .sort((a, b) => a.start - b.start);
+          if (upcoming.length && (!bestNext || upcoming[0].start < bestNext.start)) {
+            bestNext = upcoming[0];
+          }
+        }
       }
-      return '';
+      if (bestActive) return { title: bestActive.title, isNext: false };
+      if (bestNext) return { title: bestNext.title, isNext: true };
+      return null;
+    }
+
+    function getCurrentEpgTitle(ch) {
+      const info = getCurrentEpgInfo(ch);
+      return info ? info.title : '';
+    }
+
+    function logUnmatchedEpgChannels() {
+      if (!channels.length || !epgProgramMap.size) return;
+      const unmatched = channels
+        .filter(ch => !getCurrentEpgInfo(ch))
+        .map(ch => ({ name: ch.name, tvgId: ch.tvgId, group: ch.group }));
+      window.__iptvEpgUnmatched = unmatched;
+      appLog('warn', 'EPG', `Не совпало каналов: ${unmatched.length}/${channels.length}. Примеры:`, unmatched.slice(0, 25));
     }
 
     function refreshChannelEpgLabels() {
@@ -4766,7 +5055,8 @@
           return;
         }
 
-        const title = epgProgramMap.size ? getCurrentEpgTitle(ch) : '';
+        const epgInfo = epgProgramMap.size ? getCurrentEpgInfo(ch) : null;
+        const title = epgInfo ? epgInfo.title : '';
         if (!title) {
           el.classList.remove('has-epg');
           if (epgEl) epgEl.remove();
@@ -4786,7 +5076,7 @@
           epgEl.className = 'channel-epg';
           infoEl.appendChild(epgEl);
         }
-        const nextText = `Сейчас: ${title}`;
+        const nextText = `${epgInfo && epgInfo.isNext ? 'Далее' : 'Сейчас'}: ${title}`;
         if (epgEl.textContent !== nextText) epgEl.textContent = nextText;
       });
     }
@@ -4798,7 +5088,8 @@
           epgProgramMap = parseXmltvText(rawXml);
           epgLoadedLabel = label || 'Локальный XMLTV';
           epgLastError = '';
-          const matched = channels.filter(c => Boolean(getCurrentEpgTitle(c))).length;
+          const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
+        logUnmatchedEpgChannels();
           setEpgStatusNote(`EPG: ${epgLoadedLabel} • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
           refreshChannelEpgLabels();
           showStatus(`EPG загружен (${epgLoadedLabel}, совпало ${matched})`);
@@ -4821,27 +5112,17 @@
         setEpgStatusNote(`EPG: пауза ${minsLeft} мин после сбоя (нажмите EPG для повтора)`);
         return;
       }
-      const cached = readJson(EPG_CACHE_KEY, null);
-      if (!isManual && cached && cached.url === target && (Date.now() - (cached.savedAt || 0)) < EPG_TTL_MS) {
-        try {
-          if (Array.isArray(cached.entries)) {
-            const m = new Map();
-            for (const [k, arr] of cached.entries) {
-              if (typeof k === 'string' && Array.isArray(arr)) m.set(k, arr);
-            }
-            if (m.size) epgProgramMap = m;
-          } else if (typeof cached.xml === 'string') {
-            epgProgramMap = parseXmltvText(cached.xml);
-          }
-          if (epgProgramMap.size) {
-            epgLoadedLabel = 'из кэша';
-            epgLastError = '';
-            const matched = channels.filter(c => Boolean(getCurrentEpgTitle(c))).length;
-            setEpgStatusNote(`EPG: из кэша • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
-            refreshChannelEpgLabels();
-            return;
-          }
-        } catch {}
+      const slot = getEpgSlotKey();
+      const playlistKey = getPlaylistCacheKey(activeSource || playlistSource);
+      const cachedSlot = !isManual ? loadEpgSlotCache(slot, target, playlistKey, false) : null;
+      if (cachedSlot && cachedSlot.map && cachedSlot.map.size) {
+        epgProgramMap = cachedSlot.map;
+        epgLoadedLabel = cachedSlot.fromMemory ? `${slot} (память)` : `${slot} (кэш)`;
+        epgLastError = '';
+        const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
+        setEpgStatusNote(`EPG: ${epgLoadedLabel} • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
+        refreshChannelEpgLabels();
+        return;
       }
       if (epgAbortController) {
         try { epgAbortController.abort(); } catch {}
@@ -4877,17 +5158,14 @@
         epgLoadedLabel = new URL(target).hostname;
         epgLastError = '';
         clearDeadEpgUrl(target);
-        try {
-          const compactEntries = [];
-          for (const [k, arr] of epgProgramMap.entries()) {
-            if (Array.isArray(arr) && arr.length) compactEntries.push([k, arr.slice(0, 24)]);
-          }
-          const compactJson = JSON.stringify({ url: target, savedAt: Date.now(), ttlMs: EPG_TTL_MS, entries: compactEntries });
-          if (compactJson.length <= 2 * 1024 * 1024) {
-            localStorage.setItem(EPG_CACHE_KEY, compactJson);
-          }
-        } catch {}
-        const matched = channels.filter(c => Boolean(getCurrentEpgTitle(c))).length;
+        saveEpgSlotCache(slot, {
+          url: target,
+          playlistKey,
+          label: epgLoadedLabel,
+          map: epgProgramMap,
+          savedAt: Date.now()
+        });
+        const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
         setEpgStatusNote(`EPG: ${epgLoadedLabel} • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
         refreshChannelEpgLabels();
         if (isManual) showStatus(`EPG обновлён (${epgLoadedLabel}, совпало ${matched})`);
@@ -4962,6 +5240,46 @@
       }
       loadEpgSource('', { isManual: true, rawXml: text, label: file.name });
     });
+
+    function syncEpgForActivePlaylist(src, parsed) {
+      if (!epgEnabled) {
+        refreshChannelEpgLabels();
+        return;
+      }
+      const slot = getEpgSlotKey(src);
+      const playlistKey = getPlaylistCacheKey(src);
+      const headerEpg = cleanUrl(parsed?.urlTvg || '');
+      const targetUrl = headerEpg || (slot === 'primary' ? (epgCustomUrl || DEFAULT_EPG_URL) : '');
+
+      // 1. Сначала проверяем кэш текущего слота (включая просроченный для мгновенного показа без холостого запроса)
+      const hit = loadEpgSlotCache(slot, targetUrl, playlistKey, true);
+      if (hit && hit.map && hit.map.size) {
+        epgProgramMap = hit.map;
+        epgLoadedLabel = `${slot} • ${hit.label || 'кэш'}`;
+        epgLastError = '';
+        refreshChannelEpgLabels();
+        const fresh = (Date.now() - (hit.savedAt || 0)) < EPG_TTL_MS;
+        if (fresh) return;
+      } else if (slot === 'secondary' && epgSlotMemory.primary?.map?.size) {
+        // Для доп./локального списка без своего EPG используем уже распарсенный primary-кэш в памяти, не качая чужой XMLTV
+        epgProgramMap = cloneProgramMap(epgSlotMemory.primary.map);
+        epgLoadedLabel = 'из основного EPG';
+        epgLastError = '';
+        refreshChannelEpgLabels();
+        return;
+      } else if (!targetUrl) {
+        epgProgramMap = new Map();
+        epgLoadedLabel = '';
+        refreshChannelEpgLabels();
+        return;
+      }
+
+      // 2. Качаем EPG только если есть явный URL для слота и в плейлисте есть tvg-id
+      const hasTvgIds = Array.isArray(parsed?.channels) && parsed.channels.some(c => String(c?.tvgId || '').trim());
+      if (targetUrl && (slot === 'primary' || hasTvgIds)) {
+        loadEpgSource(targetUrl);
+      }
+    }
 
     syncEpgSettingsUI();
     setInterval(() => {
