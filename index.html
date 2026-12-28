@@ -1,59 +1,8 @@
 <!--
   ============================================================================
-  IPTV Плеер • DenisMF
-  ============================================================================
-  Однофайловый веб-плеер на HTML/CSS/JS с подключением HLS.js, mpegts.js и
-  Shaka Player. Не требует бэкенда; данные хранятся в localStorage.
-
-  КЛЮЧИ LOCALSTORAGE:
-  - denismf_iptv_favorites_v1 - массив URL/ключей избранных каналов.
-  - denismf_iptv_playlist_source_v1 - объект { mode, customUrl, localLabel } с выбранным
-    пресетом, адресом своего плейлиста или меткой локального списка.
-  - denismf_iptv_settings_v1 - настройки воспроизведения и интерфейса.
-  - denismf_iptv_last_channel_v1 - ключ последнего открытого канала.
-  - denismf_iptv_muted_v1 - сохранённое состояние звука (false = звук включён).
-  - denismf_iptv_playlist_cache_v1 - кэш плейлистов: { primary, secondary } (основной и последний сторонний/свой/локальный).
-  - denismf_iptv_recent_custom_v1 - до 3 недавних своих URL (только с count > 0).
-  - denismf_iptv_recent_local_v1 - до 3 недавних локальных плейлистов.
-  - denismf_iptv_favorites_by_playlist_v1 - избранное по ключам плейлистов (если включено).
-  - denismf_iptv_epg_state_v1 / denismf_iptv_epg_cache_v1 / denismf_iptv_epg_dead_v1 - состояние, кэш и TTL-пауза EPG.
-
-  ОСНОВНЫЕ БЛОКИ И ФУНКЦИИ:
-  - Константы, иконки и настройки: BUILD_VERSION, PLAYLIST_PRESETS, DEFAULT_PRESET,
-    PICON_TEMPLATE, ICONS/iconHtml/hydrateIcons, CATCHUP_ARCHIVE_GROUP, ключи
-    хранилища и таймауты автоскрытия/диагностики/запуска.
-  - Хранилище, кэш и URL: readJson, writeJson, loadFavorites,
-    readPlaylistCacheStore, loadPlaylistCache, savePlaylistCache,
-    loadPlaylistSource, cleanUrl, upgradeToHttps, isHttpsPage, isIpv4Literal,
-    getStreamCandidates, maskSecretParams, buildPiconUrl, getChannelKey,
-    isFavoriteChannel, buildCatchupUrl.
-  - Диагностика: appLog (стилизованный вывод в консоль) и logDiag
-    (дедуплицированный и троттлинговый вывод с маскированием секретов).
-  - Состояние и DOM: переменные состояния, deadLogoHosts, контроллеры
-    загрузки/пробников, ссылки на элементы, настройки и счётчики
-    playSessionId / playlistLoadId.
-  - Статус и буфер обмена: scheduleStatusTimer, showStatus (с поддержкой
-    иконок через html: true), copyTextSafe, getSourceShortLabel,
-    getSourceUrl, getActivePlaylistUrl, shouldShowClearCustomButton.
-  - Меню плейлистов: syncPlaylistMenuUI, positionPlaylistMenu, closePlaylistMenu,
-    selectSourceAndLoad, clearCustomPlaylist, applyCustomPlaylist,
-    applyLocalPlaylistText, loadRecentLocal, saveRecentLocalEntry,
-    renderRecentLocalList (доп. источники и недавние локальные списки внутри
-    #extraPlaylists по кнопке ▾).
-  - Настройки и бэкап: applySettings, saveSettings, updateCacheSummary, экспорт/импорт JSON,
-    построчная очистка кэша, сброс настроек и скрытая по умолчанию
-    панель плейлиста и действий.
-  - Модальные окна: «О плеере» (по тапу на DenisMF), «Правовая информация»
-    и «Настройки плеера».
-  - Загрузка и парсинг M3U: toggleFavorite, findDuplicateUrls, loadPlaylist, fetchWithTimeout, isLikelyM3UContent, fetchPlaylistTextWithFallback, applyLocalPlaylistText, extractAttr, parseM3U (с catchup*, #EXTVLCOPT и url-tvg/x-tvg-url).
-  - Архив и таймлайн: hasCatchup, formatCatchupOffset, getCatchupMaxSec,
-    syncCatchupBar, seekCatchupOffset, exitCatchupToLive, buildCatchupUrl
-    (шаги от -1ч до -14д, скрытие кнопок сверх catchup-days и возврат в эфир).
-  - Список каналов: populateGroups (включая «Избранное» и «Архивы»),
-    createChannelElement, renderChannels (поиск, категории, сортировка).
-  - Воспроизведение: destroyPlayers, detectStreamInfo, playChannel (HLS.js,
-    mpegts.js, Shaka Player или Native <video>, авто-mute при блокировке
-    автозапуска, разблокировка звука по жесту, защита preserveStatus).
+  IPTV Плеер • DenisMF (unified)
+  - Воспроизведение: HLS.js, mpegts.js, Shaka Player и нативный <video>,
+    авто-mute при блокировке автозапуска, разблокировка звука по жесту.
   - Управление и горячие клавиши: stepChannel, PiP, кнопки действий,
     visibilitychange (пауза в фоне), volumechange и keydown (Esc, /, ↑/↓, F, M).
   ============================================================================
@@ -1338,6 +1287,29 @@
       :root { --ctrl-h: 29px; }
       .brand-badge { font-size: .62rem; padding: 1px 6px; }
     }
+  
+    .recent-delete-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      min-width: 24px;
+      height: 24px;
+      min-height: 24px;
+      padding: 0;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      z-index: 3;
+    }
+    .recent-delete-btn:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
   </style>
 </head>
 <body>
@@ -1400,8 +1372,7 @@
           <button type="button" class="playlist-option" data-preset="loganet"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> LoganetTV</span> <small data-preset-url="loganet"></small></button>
           <button type="button" class="playlist-option" data-preset="ngrch"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> Ngrch IPTV</span> <small data-preset-url="ngrch"></small></button>
           <button type="button" class="playlist-option" data-preset="usd1tv"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> Плейлист 1usdTV</span> <small data-preset-url="usd1tv"></small></button>
-          <div class="recent-custom-list" id="recentCustomList" aria-hidden="true"></div>
-          <div class="recent-local-list" id="recentLocalList" aria-hidden="true"></div>
+          <div class="recent-custom-list" id="recentList" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -1472,7 +1443,7 @@
       <ul>
         <li><b>Эфир без лишних хлопот:</b> подбирает движок (HLS.js, mpegts.js, Shaka Player или нативный <code>&lt;video&gt;</code>), пробует запасные ссылки и при блокировке автозапуска мягко запускает звук по первому жесту.</li>
         <li><b>Телепрограмма (EPG):</b> подхватывает <code>url-tvg</code> / <code>x-tvg-url</code> из M3U, умеет грузить свой XMLTV или <code>.xml.gz</code> по ссылке или файлу и подписывает, что сейчас в эфире.</li>
-        <li><b>Списки и кэш:</b> основной плейлист, дополнительные источники, недавние URL и локальные файлы (<code>.m3u</code>, <code>.m3u8</code>) с раздельным хранением, автообновлением и построчной очисткой.</li>
+        <li><b>Списки:</b> основной плейлист, дополнительные источники и единый список <b>Недавние</b> (URL и локальные файлы <code>.m3u</code>, <code>.m3u8</code>) с удалением по корзине и автообновлением.</li>
         <li><b>Избранное и фильтры:</b> категории, поиск по названию, сортировка, звёздочки <code>★</code> (общие или отдельно для каждого плейлиста), запоминание последнего канала и раздел <b>Архивы</b>.</li>
         <li><b>Архив передач:</b> шкала отката под видео (до 14 дней, если поддерживает канал) и быстрый возврат в прямой эфир.</li>
         <li><b>Управление и бэкап:</b> плавающее окно PiP, отправка ссылки во внешний плеер, горячие клавиши (<code>/</code>, <code>↑</code>/<code>↓</code>, <code>F</code>, <code>M</code>, цифры каналов, <code>Esc</code>) и экспорт/импорт настроек в JSON.</li>
@@ -1550,45 +1521,6 @@
           <input type="file" id="importBackupFileInput" accept=".json,application/json" style="display:none">
         </div>
       </div>
-
-      <label class="setting-row"><span><b>Управление кэшем</b><small>Построчная очистка кэша каналов, URL, локальных списков и EPG</small></span><input type="checkbox" id="showCacheCleanupSetting"></label>
-      <div class="cache-cleanup-list" id="cacheCleanupList">
-        <div class="cache-cleanup-row">
-          <div class="cache-cleanup-meta">
-            <b>Очистка кэша каналов</b>
-            <small id="cachePrimaryMeta">пусто</small>
-          </div>
-          <button type="button" class="cache-cleanup-btn" id="clearPrimaryCacheBtn">Очистить</button>
-        </div>
-        <div class="cache-cleanup-row">
-          <div class="cache-cleanup-meta">
-            <b>Очистка кэша доп./локального плейлиста</b>
-            <small id="cacheSecondaryMeta">пусто</small>
-          </div>
-          <button type="button" class="cache-cleanup-btn" id="clearSecondaryCacheBtn">Очистить</button>
-        </div>
-        <div class="cache-cleanup-row">
-          <div class="cache-cleanup-meta">
-            <b>Очистка URL каналов</b>
-            <small id="cacheRecentCustomMeta">пусто</small>
-          </div>
-          <button type="button" class="cache-cleanup-btn" id="clearRecentCustomBtn">Очистить</button>
-        </div>
-        <div class="cache-cleanup-row">
-          <div class="cache-cleanup-meta">
-            <b>Очистка локальных каналов</b>
-            <small id="cacheRecentLocalMeta">пусто</small>
-          </div>
-          <button type="button" class="cache-cleanup-btn" id="clearRecentLocalBtn">Очистить</button>
-        </div>
-        <div class="cache-cleanup-row">
-          <div class="cache-cleanup-meta">
-            <b>Очистка EPG-программы</b>
-            <small id="cacheEpgMeta">пусто</small>
-          </div>
-          <button type="button" class="cache-cleanup-btn" id="clearEpgCacheBtn">Очистить</button>
-        </div>
-      </div>
       <div class="settings-footer">
         <button type="button" id="resetSettingsBtn">Настройки по умолчанию</button>
         <button type="button" id="okSettingsBtn" class="btn-primary">ОК</button>
@@ -1598,7 +1530,7 @@
 
   <script>
     // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
-    const BUILD_VERSION = '261228-1615';
+    const BUILD_VERSION = '261228-1930';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
       avb2055: { shortLabel: 'AVB2055 IPTV', label: 'AVB2055 IPTV', url: 'https://raw.githubusercontent.com/AVB2055/IPTV1/main/AVBTV.m3u8' },
@@ -2113,7 +2045,6 @@
       pauseOnHidden: true,
       perPlaylistFavorites: true,
       showBackupControls: false,
-      showCacheCleanup: false
     };
     let settings = { ...defaultSettings, ...readJson(SETTINGS_KEY, {}) };
     // Нормализация флагов настроек на случай повреждённого localStorage.
@@ -2127,9 +2058,7 @@
     if (typeof settings.showLogos !== 'boolean') settings.showLogos = true;
     if (typeof settings.pauseOnHidden !== 'boolean') settings.pauseOnHidden = true;
     if (typeof settings.perPlaylistFavorites !== 'boolean') settings.perPlaylistFavorites = true;
-    if (typeof settings.showBackupControls !== 'boolean') settings.showBackupControls = false;
-    if (typeof settings.showCacheCleanup !== 'boolean') settings.showCacheCleanup = false;
-    let sortAlphabetical = false;
+    if (typeof settings.showBackupControls !== 'boolean') settings.showBackupControls = false;    let sortAlphabetical = false;
     let rawPlaylistText = '';
     let localPlaylistLabel = playlistSource.localLabel || '';
     let channels = [];
@@ -2551,11 +2480,22 @@
 
     // Блок настроек плеера: применение флагов к DOM и сохранение в localStorage
     // Проставляет CSS-классы на body, синхронизирует чекбоксы и обновляет плотность строк списка.
+    const recentListEl = $('recentList') || $('recentCustomList');
     const loadRecentCustom = () => {
       const arr = readJson(RECENT_CUSTOM_KEY, []);
       return Array.isArray(arr)
         ? arr.filter(x => x && typeof x.url === 'string' && /^https?:\/\/\S+$/i.test(x.url.trim()) && (Number(x.count) || 0) > 0).slice(0, RECENT_ITEMS_LIMIT)
         : [];
+    };
+    const formatNetworkShortUrl = (rawUrl) => {
+      try {
+        const u = new URL(rawUrl);
+        const parts = u.pathname.split('/').filter(Boolean);
+        const file = parts.pop() || u.hostname;
+        return `https://.../${decodeURIComponent(file)}`;
+      } catch {
+        return rawUrl;
+      }
     };
     const saveRecentCustomEntry = (url, count = 0) => {
       const clean = cleanUrl(url);
@@ -2579,64 +2519,17 @@
         savedAt: Date.now()
       }, ...loadRecentCustom().filter(x => normalizeUrlForDedup(x.url) !== normClean && (Number(x.count) || 0) > 0)].slice(0, RECENT_ITEMS_LIMIT);
       writeJson(RECENT_CUSTOM_KEY, next);
-      renderRecentCustomList();
+      renderRecentList();
     };
-    function renderRecentCustomList() {
-      if (!recentCustomList) return;
-      const list = loadRecentCustom();
-      recentCustomList.innerHTML = '';
-      if (!list.length) {
-        recentCustomList.classList.remove('open');
-        recentCustomList.setAttribute('aria-hidden', 'true');
-        return;
-      }
-      const title = document.createElement('div');
-      title.className = 'menu-heading';
-      title.textContent = 'Недавние свои URL';
-      recentCustomList.appendChild(title);
-      list.forEach(item => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const isCurrent = activeSource.mode === 'custom' && cleanUrl(playlistSource.customUrl) === cleanUrl(item.url);
-        btn.className = `playlist-option recent-item${isCurrent ? ' active' : ''}`;
-        const titleRow = document.createElement('span');
-        titleRow.className = 'opt-title recent-item-title';
-        titleRow.innerHTML = `<span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span>`;
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'recent-item-name';
-        nameSpan.textContent = item.label || item.url;
-        const cntSpan = document.createElement('span');
-        cntSpan.className = 'recent-item-count';
-        cntSpan.textContent = item.count ? `${item.count} кан.` : 'URL';
-        titleRow.appendChild(nameSpan);
-        titleRow.appendChild(cntSpan);
-        const subSmall = document.createElement('small');
-        subSmall.className = 'recent-item-sub';
-        subSmall.textContent = item.url;
-        btn.appendChild(titleRow);
-        btn.appendChild(subSmall);
-        btn.addEventListener('click', () => {
-          playlistSource = { ...playlistSource, customUrl: item.url, localLabel: '' };
-          customPlaylistInput.value = item.url;
-          writeJson(PLAYLIST_STATE_KEY, playlistSource);
-          selectSourceAndLoad({ mode: 'custom', customUrl: item.url, localLabel: '' });
-        });
-        recentCustomList.appendChild(btn);
-      });
-      hydrateIcons(recentCustomList);
-      recentCustomList.classList.add('open');
-      recentCustomList.setAttribute('aria-hidden', 'false');
-    }
     const loadRecentLocal = () => {
       const arr = readJson(RECENT_LOCAL_KEY, []);
       return Array.isArray(arr) ? arr.filter(x => x && typeof x.name === 'string' && typeof x.text === 'string').slice(0, RECENT_ITEMS_LIMIT) : [];
     };
-    // Сохраняет локальный плейлист в список недавних (до 3 записей) и перерисовывает меню.
     const saveRecentLocalEntry = (name, text, count) => {
       const cleanName = String(name || 'локальный').trim() || 'локальный';
       const rawText = typeof text === 'string' ? text : '';
       if (rawText.length > RECENT_LOCAL_MAX_CHARS) {
-        showStatus('Локальный плейлист слишком большой для кэша localStorage - открыт только в памяти');
+        showStatus('Локальный плейлист слишком большой для localStorage - открыт только в памяти');
         return;
       }
       const next = [{ name: cleanName, text: rawText, count: Number(count) || 0, savedAt: Date.now() }, ...loadRecentLocal().filter(x => x.name !== cleanName)].slice(0, RECENT_ITEMS_LIMIT);
@@ -2644,52 +2537,103 @@
       if (!ok) {
         showStatus('Не хватило места в localStorage для сохранения локального плейлиста');
       }
-      renderRecentLocalList();
+      renderRecentList();
     };
-    // Отрисовывает блок «Недавние локальные» внутри выпадающего меню плейлистов.
-    function renderRecentLocalList() {
-      if (!recentLocalList) return;
-      const list = loadRecentLocal();
-      recentLocalList.innerHTML = '';
-      if (!list.length) {
-        recentLocalList.classList.remove('open');
-        recentLocalList.setAttribute('aria-hidden', 'true');
+    function renderRecentList() {
+      if (!recentListEl) return;
+      const customItems = loadRecentCustom().map(x => ({ kind: 'url', item: x, ts: Number(x.savedAt) || 0 }));
+      const localItems = loadRecentLocal().map(x => ({ kind: 'local', item: x, ts: Number(x.savedAt) || 0 }));
+      const combined = [...customItems, ...localItems].sort((a, b) => b.ts - a.ts);
+      recentListEl.innerHTML = '';
+      if (!combined.length) {
+        recentListEl.classList.remove('open');
+        recentListEl.setAttribute('aria-hidden', 'true');
         return;
       }
       const title = document.createElement('div');
       title.className = 'menu-heading';
-      title.textContent = 'Недавние локальные';
-      recentLocalList.appendChild(title);
-      list.forEach(item => {
+      title.textContent = 'Недавние';
+      recentListEl.appendChild(title);
+      combined.forEach(({ kind, item }) => {
+        const wrap = document.createElement('div');
+        wrap.style.position = 'relative';
         const btn = document.createElement('button');
         btn.type = 'button';
-        const isCurrent = activeSource.mode === 'local' && localPlaylistLabel && localPlaylistLabel.startsWith(item.name);
-        btn.className = `playlist-option recent-item${isCurrent ? ' active' : ''}`;
-        const titleRow = document.createElement('span');
-        titleRow.className = 'opt-title recent-item-title';
-        titleRow.innerHTML = `<span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"></span>`;
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'recent-item-name';
-        nameSpan.textContent = item.name;
-        const cntSpan = document.createElement('span');
-        cntSpan.className = 'recent-item-count';
-        cntSpan.textContent = `${item.count || 0} кан.`;
-        titleRow.appendChild(nameSpan);
-        titleRow.appendChild(cntSpan);
-        const subSmall = document.createElement('small');
-        subSmall.className = 'recent-item-sub';
-        subSmall.textContent = 'Локальный файл';
-        btn.appendChild(titleRow);
-        btn.appendChild(subSmall);
-        btn.addEventListener('click', () => {
-          closePlaylistMenu();
-          applyLocalPlaylistText(item.text, item.name);
+        btn.style.paddingRight = '34px';
+        if (kind === 'url') {
+          const isCurrent = activeSource.mode === 'custom' && cleanUrl(playlistSource.customUrl) === cleanUrl(item.url);
+          btn.className = `playlist-option recent-item${isCurrent ? ' active' : ''}`;
+          const titleRow = document.createElement('span');
+          titleRow.className = 'opt-title recent-item-title';
+          titleRow.innerHTML = `<span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span>`;
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'recent-item-name';
+          nameSpan.textContent = item.label || item.url;
+          const cntSpan = document.createElement('span');
+          cntSpan.className = 'recent-item-count';
+          cntSpan.textContent = item.count ? `${item.count} кан.` : 'URL';
+          titleRow.appendChild(nameSpan);
+          titleRow.appendChild(cntSpan);
+          const subSmall = document.createElement('small');
+          subSmall.className = 'recent-item-sub';
+          subSmall.textContent = formatNetworkShortUrl(item.url);
+          btn.appendChild(titleRow);
+          btn.appendChild(subSmall);
+          btn.addEventListener('click', () => {
+            playlistSource = { ...playlistSource, customUrl: item.url, localLabel: '' };
+            customPlaylistInput.value = item.url;
+            writeJson(PLAYLIST_STATE_KEY, playlistSource);
+            selectSourceAndLoad({ mode: 'custom', customUrl: item.url, localLabel: '' });
+          });
+        } else {
+          const isCurrent = activeSource.mode === 'local' && localPlaylistLabel && localPlaylistLabel.startsWith(item.name);
+          btn.className = `playlist-option recent-item${isCurrent ? ' active' : ''}`;
+          const titleRow = document.createElement('span');
+          titleRow.className = 'opt-title recent-item-title';
+          titleRow.innerHTML = `<span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"></span>`;
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'recent-item-name';
+          nameSpan.textContent = item.name;
+          const cntSpan = document.createElement('span');
+          cntSpan.className = 'recent-item-count';
+          cntSpan.textContent = `${item.count || 0} кан.`;
+          titleRow.appendChild(nameSpan);
+          titleRow.appendChild(cntSpan);
+          const subSmall = document.createElement('small');
+          subSmall.className = 'recent-item-sub';
+          subSmall.textContent = 'Локальный файл';
+          btn.appendChild(titleRow);
+          btn.appendChild(subSmall);
+          btn.addEventListener('click', () => {
+            closePlaylistMenu();
+            applyLocalPlaylistText(item.text, item.name);
+          });
+        }
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'recent-delete-btn';
+        delBtn.title = 'Удалить из недавних';
+        delBtn.setAttribute('aria-label', 'Удалить из недавних');
+        delBtn.innerHTML = iconHtml('close', { size: 13, className: 'ico' });
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (kind === 'url') {
+            const norm = normalizeUrlForDedup(item.url);
+            const filtered = loadRecentCustom().filter(x => normalizeUrlForDedup(x.url) !== norm);
+            writeJson(RECENT_CUSTOM_KEY, filtered);
+          } else {
+            const filtered = loadRecentLocal().filter(x => x.name !== item.name);
+            writeJson(RECENT_LOCAL_KEY, filtered);
+          }
+          renderRecentList();
         });
-        recentLocalList.appendChild(btn);
+        wrap.appendChild(btn);
+        wrap.appendChild(delBtn);
+        recentListEl.appendChild(wrap);
       });
-      hydrateIcons(recentLocalList);
-      recentLocalList.classList.add('open');
-      recentLocalList.setAttribute('aria-hidden', 'false');
+      hydrateIcons(recentListEl);
+      recentListEl.classList.add('open');
+      recentListEl.setAttribute('aria-hidden', 'false');
     }
 
         function applySettings() {
@@ -2787,13 +2731,13 @@
     });
     $('clearRecentCustomBtn')?.addEventListener('click', () => {
       try { localStorage.removeItem(RECENT_CUSTOM_KEY); } catch {}
-      renderRecentCustomList();
+      renderRecentList();
       updateCacheSummary();
       showStatus('Недавние URL каналов очищены');
     });
     $('clearRecentLocalBtn')?.addEventListener('click', () => {
       try { localStorage.removeItem(RECENT_LOCAL_KEY); } catch {}
-      renderRecentLocalList();
+      renderRecentList();
       updateCacheSummary();
       showStatus('Локальные списки каналов очищены');
     });
@@ -2835,32 +2779,36 @@
     });
     pauseOnHiddenSetting.addEventListener('change', () => { settings.pauseOnHidden = pauseOnHiddenSetting.checked; saveSettings(); });
 
-
-
     $('exportBackupBtn')?.addEventListener('click', () => {
-      const favByPlaylist = readJson(FAVORITES_BY_PLAYLIST_KEY, {});
-      const payload = {
-        app: 'denismf-iptv-player',
-        version: BUILD_VERSION,
-        exportedAt: new Date().toISOString(),
-        settings,
-        favorites: Array.from(favorites),
-        favoritesByPlaylist: (favByPlaylist && typeof favByPlaylist === 'object') ? favByPlaylist : {},
-        playlistSource,
-        playlistCache: readPlaylistCacheStore(),
-        recentCustom: loadRecentCustom(),
-        recentLocal: loadRecentLocal()
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `iptv-backup-${BUILD_VERSION}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), BLOB_REVOKE_DELAY_MS);
-      showStatus('Резервная копия JSON сохранена');
+      try {
+        const favByPlaylist = readJson(FAVORITES_BY_PLAYLIST_KEY, {});
+        const epgState = readJson(EPG_STATE_KEY, { enabled: false, customUrl: '', playlistUrl: '' });
+        const payload = {
+          app: 'denismf-iptv-player',
+          version: BUILD_VERSION,
+          exportedAt: new Date().toISOString(),
+          settings,
+          favorites: Array.from(favorites),
+          favoritesByPlaylist: (favByPlaylist && typeof favByPlaylist === 'object') ? favByPlaylist : {},
+          playlistSource,
+          playlistCache: readPlaylistCacheStore(),
+          recentCustom: loadRecentCustom(),
+          recentLocal: loadRecentLocal(),
+          epgState: (epgState && typeof epgState === 'object') ? epgState : { enabled: false, customUrl: '', playlistUrl: '' }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `iptv-backup-${BUILD_VERSION}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), BLOB_REVOKE_DELAY_MS);
+        showStatus('Резервная копия JSON сохранена');
+      } catch (err) {
+        showStatus('Ошибка экспорта: ' + (err?.message || err), { isError: true });
+      }
     });
     const importBackupFileInput = $('importBackupFileInput');
     $('importBackupBtn')?.addEventListener('click', () => importBackupFileInput?.click());
@@ -2868,9 +2816,13 @@
       const file = importBackupFileInput.files?.[0];
       importBackupFileInput.value = '';
       if (!file) return;
+      if (file.size > 20 * 1024 * 1024) {
+        showStatus('Ошибка импорта: файл слишком большой (>20 МБ)', { isError: true });
+        return;
+      }
       try {
         const data = JSON.parse(await file.text());
-        if (!data || typeof data !== 'object') throw new Error('Некорректный JSON');
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Некорректный JSON');
         if (data.app && data.app !== 'denismf-iptv-player') {
           throw new Error('Файл создан другим приложением');
         }
@@ -2914,15 +2866,23 @@
                   ? { primary: legacy, secondary: null }
                   : { primary: null, secondary: legacy });
           }
+          primaryKeysCache = null;
           writeJson(PLAYLIST_CACHE_KEY, normalizedCache);
         }
         if (Array.isArray(data.recentCustom)) {
           writeJson(RECENT_CUSTOM_KEY, data.recentCustom.filter(x => x && typeof x.url === 'string' && /^https?:\/\/\S+$/i.test(x.url.trim()) && (Number(x.count) || 0) > 0).slice(0, RECENT_ITEMS_LIMIT));
-          renderRecentCustomList();
+          renderRecentList();
         }
         if (Array.isArray(data.recentLocal)) {
           writeJson(RECENT_LOCAL_KEY, data.recentLocal.filter(x => x && typeof x.name === 'string' && typeof x.text === 'string').slice(0, RECENT_ITEMS_LIMIT));
-          renderRecentLocalList();
+          renderRecentList();
+        }
+        if (data.epgState && typeof data.epgState === 'object') {
+          if (typeof data.epgState.enabled === 'boolean') epgEnabled = data.epgState.enabled;
+          if (typeof data.epgState.customUrl === 'string') epgCustomUrl = cleanUrl(data.epgState.customUrl);
+          if (typeof data.epgState.playlistUrl === 'string') epgPlaylistUrl = cleanUrl(data.epgState.playlistUrl);
+          saveEpgState();
+          if (typeof syncEpgSettingsUI === 'function') syncEpgSettingsUI();
         }
         if (data.playlistSource && typeof data.playlistSource === 'object') {
           const rawMode = data.playlistSource.mode;
@@ -2939,6 +2899,7 @@
           syncPlaylistMenuUI();
         }
         favorites = loadFavorites();
+        updateCacheSummary();
         settingsModal.classList.remove('open');
         showStatus('Резервная копия импортирована');
         loadPlaylist({ isManual: false, targetSource: playlistSource });
@@ -2970,8 +2931,8 @@
       localPlaylistLabel = '';
       extraOpen = false;
       customPlaylistInput.value = '';
-      renderRecentCustomList();
-      renderRecentLocalList();
+      renderRecentList();
+      renderRecentList();
       syncPlaylistMenuUI();
       settingsModal.classList.remove('open');
       renderChannels();
@@ -3175,7 +3136,7 @@
         if (!isLatestRequest()) return;
         const isHttpOnHttps = isHttpsPage() && /^http:\/\//i.test(targetUrl);
         const reasonText = err?.message || (isHttpOnHttps
-          ? 'прокси не отдали M3U + Mixed Content (HTTP на HTTPS)'
+          ? 'Mixed Content (HTTP на HTTPS)'
           : 'CORS / ошибка сети или прокси');
         appLog('error', 'Плейлист', `Не удалось загрузить (${maskSecretParams(targetUrl)}): ${reasonText}`);
         if (cached && !isHttpOnHttps) {
@@ -4380,8 +4341,6 @@
         pushTvDigit(key);
       }
     });
-
-    let previousChannel = null;
     let tvDigitBuffer = '';
     let tvDigitTimer = null;
 
@@ -4395,7 +4354,6 @@
         tvDigitBuffer = '';
         if (visibleChannels[idx]) {
           if (currentChannel && getChannelKey(currentChannel) !== getChannelKey(visibleChannels[idx])) {
-            previousChannel = currentChannel;
           }
           playChannel(visibleChannels[idx]);
         }
@@ -4463,7 +4421,7 @@
           if (cleaned.length !== raw.length) writeJson(RECENT_CUSTOM_KEY, cleaned);
         }
       })();
-      renderRecentCustomList();
+      renderRecentList();
       if (loadRecentLocal().length) return;
       const store = readPlaylistCacheStore();
       const sec = store.secondary;
@@ -4634,7 +4592,6 @@
       return { title: pickedTitle, lang: pickedLang };
     };
 
-
     const loadDeadEpgMap = () => {
       const raw = readJson(EPG_DEAD_URLS_KEY, {});
       const now = Date.now();
@@ -4720,7 +4677,7 @@
       setEpgStatusNote(`EPG: разбор ${(xmlText.length / (1024 * 1024)).toFixed(1)} МБ...`);
       return parseXmltvText(xmlText);
 
-      // --- ниже оставлен старый потоковый путь (недостижим) на случай отката ---
+      
       const body = res.body;
       const reader = body.getReader();
       const isGzUrl = /\.gz($|[?#])/i.test(fallbackUrl || res.url || '');
@@ -5229,7 +5186,7 @@
           epgLastError = '';
           const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
         logUnmatchedEpgChannels();
-          setEpgStatusNote(`EPG: ${epgLoadedLabel} • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
+          setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • каналов: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
           refreshChannelEpgLabels();
           showStatus(`EPG загружен (${epgLoadedLabel}, совпало ${matched})`);
         } catch (err) {
@@ -5262,7 +5219,7 @@
         epgLoadedLabel = cachedSlot.fromMemory ? `${slot} (память)` : `${slot} (кэш)`;
         epgLastError = '';
         const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
-        setEpgStatusNote(`EPG: ${epgLoadedLabel} • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
+        setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • каналов: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
         logUnmatchedEpgChannels({ source: cachedSlot.fromMemory ? 'memory' : 'cache', slot, url: target });
         refreshChannelEpgLabels();
         enablePiconLogos();
@@ -5309,7 +5266,7 @@
         } else {
           epgProgramMap = parsedMap;
         }
-        epgLoadedLabel = new URL(target).hostname;
+        epgLoadedLabel = formatNetworkShortUrl(target);
         epgLastError = '';
         clearDeadEpgUrl(target);
         saveEpgSlotCache(slot, {
@@ -5320,7 +5277,7 @@
           savedAt: Date.now()
         });
         const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
-        setEpgStatusNote(`EPG: ${epgLoadedLabel} • ключей: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
+        setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • каналов: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
         logUnmatchedEpgChannels({ source: viaProxy ? 'proxy' : 'network', slot, url: target, durationMs, force: true });
         refreshChannelEpgLabels();
         enablePiconLogos();
@@ -5487,7 +5444,7 @@
           const parsedMap = await streamParseXmltvResponse(res, headerEpg);
           if (parsedMap && parsedMap.size) {
             epgProgramMap = parsedMap;
-            epgLoadedLabel = new URL(secEpgUrl).hostname;
+            epgLoadedLabel = formatNetworkShortUrl(secEpgUrl);
             epgLastError = '';
             saveEpgSlotCache('secondary', {
               url: secEpgUrl,
