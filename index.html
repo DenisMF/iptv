@@ -1,28 +1,13 @@
-<!--
-  ============================================================================
-  IPTV Плеер • DenisMF (unified)
-  - Воспроизведение: HLS.js, mpegts.js, Shaka Player и нативный <video>,
-    авто-mute при блокировке автозапуска, разблокировка звука по жесту.
-  - Управление и горячие клавиши: stepChannel, PiP, кнопки действий,
-    visibilitychange (пауза в фоне), volumechange и keydown (Esc, /, ↑/↓, F, M).
-  ============================================================================
--->
-<!DOCTYPE html>
-<html lang="ru">
-<head>
+<!DOCTYPE html><html lang="ru"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <!-- Запрещаем отправку Referer на внешние потоки и логотипы (снижает риск блокировок по хосту). -->
   <meta name="referrer" content="no-referrer">
   <title>IPTV Плеер • DenisMF</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%233b82f6' stroke-opacity='0.65' stroke-width='2'/%3E%3Cpath d='M25 20.5 45.5 32 25 43.5z' fill='%23f8fafc'/%3E%3Cpath d='M48 15a22 22 0 0 1 0 34' fill='none' stroke='%2360a5fa' stroke-width='3.5' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E">
-  <!-- Подключение движков воспроизведения: HLS (.m3u8), MPEG-TS (.ts) и DASH (.mpd). -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/shaka-player@4/dist/shaka-player.compiled.js"></script>
   <style>
-    /* Блок оформления: цветовые переменные, базовый сброс и каркас страницы */
-    /* Тёмная тема и базовые токены: фон, поверхности, акценты, границы и единая высота контролов. */
     :root {
       color-scheme: dark;
       --bg: #0b1120;
@@ -49,7 +34,6 @@
       display: flex;
       flex-direction: column;
     }
-    /* Единый контейнер иконок (SVG/inline): фиксирует квадратный бокс, чтобы иконки не сжимались в flex/grid. */
     .ico {
       width: 15px;
       min-width: 15px;
@@ -89,7 +73,6 @@
       aspect-ratio: 1 / 1;
     }
 
-    /* Блок оформления: верхняя панель - бренд, настройки/справка, панель плейлиста и фильтры */
     header {
       background: var(--surface);
       padding: 7px 10px;
@@ -139,7 +122,6 @@
       align-items: center;
       flex-shrink: 0;
     }
-    /* По умолчанию второй ряд («Панель плейлиста и потока») скрыт через настройки. */
     body:not(.playlist-bar-enabled) .header-actions {
       display: none;
     }
@@ -200,7 +182,6 @@
       border-color: var(--accent);
       color: #bfdbfe;
     }
-    /* Гасим залипшую подсветку при клике мышью, но сохраняем видимый фокус для клавиатуры. */
     button:focus:not(:focus-visible) {
       background: var(--surface-2);
       border-color: var(--border);
@@ -210,6 +191,14 @@
       border-color: var(--accent);
     }
     button:disabled { opacity: 0.38; cursor: default; background: var(--bg); border-color: var(--border); }
+    button:active:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: translateY(1px);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    button:active:not(:disabled) svg { transform: scale(0.9); }
     @media (hover: hover) {
       button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
       .brand-badge:hover { background: rgba(59, 130, 246, 0.28); border-color: var(--accent); color: #dbeafe; }
@@ -233,7 +222,6 @@
       flex-shrink: 0;
     }
 
-    /* Выпадающее меню плейлистов: fixed-позиционирование через positionPlaylistMenu(), пресеты, свой URL и доп. списки. */
     .playlist-menu {
       position: fixed;
       top: 54px;
@@ -356,6 +344,15 @@
       border-radius: 7px;
       flex-shrink: 0;
     }
+    #epgClearBtn[hidden] {
+      display: none;
+    }
+    #epgLoadBtn.is-busy .ico svg {
+      animation: epgSpin 0.9s linear infinite;
+    }
+    @keyframes epgSpin {
+      to { transform: rotate(360deg); }
+    }
     .custom-url-box .ico {
       width: 15px;
       min-width: 15px;
@@ -397,7 +394,6 @@
         box-shadow: -8px 0 24px -12px rgba(2, 6, 23, 0.9);
       }
     }
-    /* Кастомный выпадающий список категорий (дублирует скрытый <select id="groupFilter"> для единого стиля и скролла). */
     .group-dropdown { position: relative; min-width: 0; width: 100%; }
     .group-trigger {
       width: 100%;
@@ -460,7 +456,6 @@
     }
     .search-box input { background: var(--surface-2); border-color: var(--border); color: var(--text); }
 
-    /* Блок оформления: основная рабочая область - боковой список каналов, карточки и видеоплеер */
     .playlist-main-btn { min-width: 122px; justify-content: flex-start; align-items: center; gap: 6px; font-weight: 650; }
     .main {
       display: flex;
@@ -498,7 +493,6 @@
       border-left: 3px solid var(--accent);
       padding-left: 8px;
     }
-    /* Заметная рамка фокуса только для клавиатуры и пульта Android TV (:focus-visible не мешает мыши и тачу). */
     .channel-item:focus-visible,
     button:focus-visible,
     select:focus-visible,
@@ -517,7 +511,6 @@
       padding-top: 10px;
       padding-bottom: 10px;
     }
-    /* Логотип канала (object-fit: contain) и приглушённый вид заглушки is-fallback при ошибке загрузки. */
     .channel-logo {
       width: 34px;
       height: 34px;
@@ -549,7 +542,6 @@
       text-overflow: ellipsis;
       margin-top: 1px;
     }
-    /* Бейдж поддержки архива (catchup) и зелёный индикатор «В эфире» у активного канала. */
     .catchup-pill {
       display: inline-block;
       margin-left: 6px;
@@ -624,7 +616,6 @@
       background: #000;
     }
 
-    /* Панель таймлайна архива (catchup) под видео: единый ритм со строкой канала и режимом компактный/обычный */
     .catchup-bar {
       display: none;
       align-items: center;
@@ -698,7 +689,6 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    /* Поверх видео: плашка статуса/ошибок с автоскрытием и кнопка Picture-in-Picture. */
     .status-bar {
       position: absolute;
       top: 8px;
@@ -742,7 +732,6 @@
     .pip-btn:disabled { display: none; }
     body.hide-pip-button .pip-btn { display: none; }
 
-    /* Блок оформления: модальные окна - затемнённый фон, карточки, списки настроек и кнопки бэкапа */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -930,7 +919,6 @@
       padding-bottom: 1px;
     }
 
-    /* Поле поиска с кнопкой очистки, плотность списков локальных файлов и состояние пустого списка. */
     .search-box {
       position: relative;
       display: flex;
@@ -1026,52 +1014,6 @@
     .backup-controls-box.open {
       display: block;
     }
-    .cache-cleanup-list {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .cache-cleanup-list.open {
-      display: flex;
-    }
-    .cache-cleanup-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-    .cache-cleanup-row:last-child {
-      border-bottom: none;
-    }
-    .cache-cleanup-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-    .cache-cleanup-meta b {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .cache-cleanup-meta small {
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cache-cleanup-btn {
-      flex-shrink: 0;
-      min-height: 28px;
-      height: 28px;
-      padding: 0 10px;
-      font-size: 0.76rem;
-    }
     .backup-actions-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1097,9 +1039,6 @@
       }
     }
 
-    /* Строка текущей телепередачи (EPG) под названием канала:
-       - в обычном списке: название -> категория -> телепрограмма (если есть)
-       - в компактном списке: название -> телепрограмма, а при её отсутствии - категория (нет телепрограммы) */
     .channel-epg {
       display: none;
       font-size: 0.69rem;
@@ -1126,7 +1065,6 @@
       font-size: 0.86rem;
     }
 
-    /* Блок оформления: адаптив для экранов <= 768px - компактная шапка, сетки рядов 2-3, плеер сверху и скролл списка */
     @media (max-width: 1180px) and (min-width: 769px) {
       .build-ver { display: none; }
       .playlist-main-btn { min-width: 96px; }
@@ -1147,7 +1085,6 @@
       .build-ver { font-size: .66rem; padding: 1px 5px; }
       .brand-badge { font-size: .66rem; padding: 1px 7px; }
       .top-utility-actions { margin-left: auto; gap: 4px; }
-      /* Ряд 2: укороченный плейлист + 4 равноразмерных кнопки (внешний, напрямую, копия, скачать) */
       body.playlist-bar-enabled .header-actions {
         width: 100%;
         display: grid;
@@ -1207,7 +1144,6 @@
         min-height: var(--ctrl-h);
         padding: 0;
       }
-      /* Ряд 3: фильтры, навигация, сортировка и обновление плейлиста */
       .header-filters {
         width: 100%;
         display: grid;
@@ -1287,7 +1223,7 @@
       :root { --ctrl-h: 29px; }
       .brand-badge { font-size: .62rem; padding: 1px 6px; }
     }
-  
+
     .recent-delete-btn {
       position: absolute;
       right: 6px;
@@ -1312,54 +1248,48 @@
 
   </style>
 </head>
-<body>
-  <!-- Блок разметки: ряд 1 - бренд, настройки и справка; ряд 2 - плейлист и действия; ряд 3 - фильтры -->
+<body class="hide-pip-button compact-list">
   <header>
     <div class="brand">
       <h1>
-        <span class="ico brand-ico" data-ico="tv" data-ico-size="18" aria-hidden="true"></span>
+        <span class="ico brand-ico" data-ico="tv" data-ico-size="18" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"></rect><path d="M10 9.2 15.2 11.5 10 13.8z" fill="currentColor" stroke="none"></path><path d="M8.5 21h7"></path></svg></span>
         IPTV Плеер
       </h1>
-      <!-- Версия заполняется из BUILD_VERSION при старте скрипта, чтобы не дублировать вручную. -->
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода"></span>
+      <span class="build-ver" id="buildVersion" title="Версия сборки кода">261228-1930</span>
       <button type="button" class="brand-badge" id="aboutBtn" title="О плеере: возможности, управление и версия" aria-label="О плеере">DenisMF</button>
     </div>
 
-    <!-- Ряд 1 (справа): только настройки и справка/правовая информация -->
     <div class="top-utility-actions" aria-label="Настройки и справка">
-      <button id="settingsBtn" class="icon-btn" title="Настройки: воспроизведение, обновление, EPG и интерфейс" aria-label="Настройки"><span class="ico" data-ico="settings" data-ico-size="15" aria-hidden="true"></span></button>
+      <button id="settingsBtn" class="icon-btn" title="Настройки: воспроизведение, обновление, EPG, интерфейс, кэш и резервная копия" aria-label="Настройки"><span class="ico" data-ico="settings" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></button>
       <button id="legalBtn" class="icon-btn" title="Правовая информация и контакты" aria-label="Правовая информация">
-        <span class="ico" data-ico="help" data-ico-size="15" aria-hidden="true"></span>
+        <span class="ico" data-ico="help" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4"></path><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"></circle></svg></span>
       </button>
     </div>
 
-    <!-- Ряд 2: «Панель плейлиста и потока» (по умолчанию скрыта через настройки) -->
     <div class="header-actions" aria-label="Панель плейлиста и потока">
-      <button id="playlistBtn" class="playlist-main-btn" title="Выбор плейлиста: основной, свой URL, файл или доп. источники" aria-label="Выбрать плейлист" aria-expanded="false"><span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"></span> <span id="activePlaylistLabel">Основной</span> ▾</button>
+      <button id="playlistBtn" class="playlist-main-btn" title="Выбор плейлиста: основной, свой URL, файл или доп. источники" aria-label="Выбрать плейлист" aria-expanded="false"><span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span> <span id="activePlaylistLabel">Основной</span> ▾</button>
       <span class="stream-actions-group" id="streamActionsGroup">
-        <button id="externalPlayerBtn" class="icon-btn stream-action-btn" disabled title="Открыть во внешнем плеере (на ПК/iOS - копирует ссылку)" aria-label="Открыть во внешнем плеере">
-          <span class="ico" data-ico="play" data-ico-size="15" aria-hidden="true"></span>
+        <button id="externalPlayerBtn" class="icon-btn stream-action-btn" disabled="" title="Открыть во внешнем плеере (на ПК/iOS - копирует ссылку)" aria-label="Открыть во внешнем плеере">
+          <span class="ico" data-ico="play" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
         </button>
-        <button id="openDirectBtn" class="icon-btn stream-action-btn" disabled title="Открыть поток в новой вкладке браузера" aria-label="Открыть поток в новой вкладке">
-          <span class="ico" data-ico="external_link" data-ico-size="15" aria-hidden="true"></span>
+        <button id="openDirectBtn" class="icon-btn stream-action-btn" disabled="" title="Открыть поток в новой вкладке браузера" aria-label="Открыть поток в новой вкладке">
+          <span class="ico" data-ico="external_link" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span>
         </button>
-        <button id="copyBtn" class="icon-btn stream-action-btn" disabled title="Скопировать ссылку текущего потока в буфер обмена" aria-label="Скопировать ссылку потока">
-          <span class="ico" data-ico="copy" data-ico-size="15" aria-hidden="true"></span>
+        <button id="copyBtn" class="icon-btn stream-action-btn" disabled="" title="Скопировать ссылку текущего потока в буфер обмена" aria-label="Скопировать ссылку потока">
+          <span class="ico" data-ico="copy" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span>
         </button>
       </span>
-      <button id="downloadBtn" class="icon-btn" title="Скачать активный плейлист файлом .m3u" aria-label="Скачать плейлист"><span class="ico" data-ico="download" data-ico-size="15" aria-hidden="true">⬇</span></button>
+      <button id="downloadBtn" class="icon-btn" title="Скачать активный плейлист файлом .m3u" aria-label="Скачать плейлист"><span class="ico" data-ico="download" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span></button>
 
-      <!-- Выпадающее меню выбора плейлиста: основной список, свой URL и раскрытие сторонних источников -->
       <div class="playlist-menu" id="playlistMenu" role="menu">
         <div class="menu-heading">Плейлист</div>
-        <!-- Реальные URL подставляются из PLAYLIST_PRESETS в syncPlaylistMenuUI(). -->
-        <button type="button" class="playlist-option active" data-preset="denismf"><span class="opt-title"><span class="ico" data-ico="tv" data-ico-size="15" aria-hidden="true"></span> Основной плейлист</span> <small data-preset-url="denismf"></small></button>
+        <button type="button" class="playlist-option active" data-preset="denismf"><span class="opt-title"><span class="ico" data-ico="tv" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"></rect><path d="M10 9.2 15.2 11.5 10 13.8z" fill="currentColor" stroke="none"></path><path d="M8.5 21h7"></path></svg></span> Основной плейлист</span> <small data-preset-url="denismf">https://denismf.github.io/iptv/iptvrch.m3u</small></button>
         <div class="custom-section">
-          <div class="custom-info" id="customPlaylistInfo">Свой плейлист: не задан</div>
-          
+          <div class="custom-info" id="customPlaylistInfo">Свой плейлист не задан</div>
+
           <div class="custom-url-box">
             <input type="url" id="customPlaylistInput" placeholder="https://.../playlist.m3u">
-            <button type="button" id="customFileBtn" class="extra-toggle-btn" title="Открыть файл плейлиста (.m3u / .m3u8)" aria-label="Открыть файл плейлиста"><span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"></span></button>
+            <button type="button" id="customFileBtn" class="extra-toggle-btn" title="Открыть файл плейлиста (.m3u / .m3u8)" aria-label="Открыть файл плейлиста"><span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span></button>
             <button type="button" id="customActionBtn" title="Применить свой плейлист" aria-label="Применить свой плейлист">ОК</button>
             <button type="button" id="extraToggleBtn" class="extra-toggle-btn" title="Показать дополнительные плейлисты" aria-label="Показать дополнительные плейлисты" aria-expanded="false">▾</button>
           </div>
@@ -1367,17 +1297,16 @@
         </div>
         <div class="extra-playlists" id="extraPlaylists" aria-hidden="true">
           <div class="menu-heading">Дополнительные источники</div>
-          <button type="button" class="playlist-option" data-preset="avb2055"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> AVB2055 IPTV</span> <small data-preset-url="avb2055"></small></button>
-          <button type="button" class="playlist-option" data-preset="dimonovich"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> Dimonovich</span> <small data-preset-url="dimonovich"></small></button>
-          <button type="button" class="playlist-option" data-preset="loganet"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> LoganetTV</span> <small data-preset-url="loganet"></small></button>
-          <button type="button" class="playlist-option" data-preset="ngrch"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> Ngrch IPTV</span> <small data-preset-url="ngrch"></small></button>
-          <button type="button" class="playlist-option" data-preset="usd1tv"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"></span> Плейлист 1usdTV</span> <small data-preset-url="usd1tv"></small></button>
+          <button type="button" class="playlist-option" data-preset="avb2055"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg></span> AVB2055 IPTV</span> <small data-preset-url="avb2055">https://raw.githubusercontent.com/AVB2055/IPTV1/main/AVBTV.m3u8</small></button>
+          <button type="button" class="playlist-option" data-preset="dimonovich"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg></span> Dimonovich</span> <small data-preset-url="dimonovich">https://dimonovich.github.io/TV/TV</small></button>
+          <button type="button" class="playlist-option" data-preset="loganet"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg></span> LoganetTV</span> <small data-preset-url="loganet">https://loganettv.github.io/playlists/all.m3u</small></button>
+          <button type="button" class="playlist-option" data-preset="ngrch"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg></span> Ngrch IPTV</span> <small data-preset-url="ngrch">https://ngrch.github.io/iptv/ru.m3u</small></button>
+          <button type="button" class="playlist-option" data-preset="usd1tv"><span class="opt-title"><span class="ico" data-ico="stream" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg></span> Плейлист 1usdTV</span> <small data-preset-url="usd1tv">https://denismf.github.io/iptv/old/1usdtv-playlist.m3u8</small></button>
           <div class="recent-custom-list" id="recentList" aria-hidden="true"></div>
         </div>
       </div>
     </div>
 
-    <!-- Ряд 3: категория, поиск и навигация -->
     <div class="header-filters">
       <div class="group-dropdown" id="groupDropdown">
         <button type="button" class="group-trigger" id="groupTriggerBtn" aria-haspopup="listbox" aria-expanded="false">
@@ -1391,18 +1320,17 @@
       <button id="nextChannelBtn" class="icon-btn channel-nav-btn" title="Следующий канал (↓)" aria-label="Следующий канал"><span class="ico" aria-hidden="true">›</span></button>
       <button id="sortBtn" class="icon-btn" title="Порядок каналов: как в плейлисте / по алфавиту" aria-label="Сортировка каналов" aria-pressed="false"><span class="ico" aria-hidden="true">⇅</span></button>
       <button id="refreshBtn" class="icon-btn" title="Обновить плейлист из сети и сбросить кэш логотипов" aria-label="Обновить плейлист">
-        <span class="ico refresh-ico" data-ico="refresh" data-ico-size="14" aria-hidden="true"></span>
+        <span class="ico refresh-ico" data-ico="refresh" data-ico-size="14" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 12a7.2 7.2 0 1 1-1.95-4.92"></path><path d="M19.5 4.5v3.8h-3.8"></path></svg></span>
       </button>
     </div>
   </header>
 
-  <!-- Блок разметки: видеоплеер, строка статуса, таймлайн архива, кнопка PiP и список каналов -->
   <div class="main">
     <div class="player-area" id="playerArea">
       <div class="video-stage">
-        <div class="status-bar" id="statusBar">Загрузка плейлиста...</div>
+        <div class="status-bar" id="statusBar">Основной • Загрузка...</div>
         <button type="button" id="pipBtn" class="pip-btn" title="Режим «Картинка в картинке» (PiP)" aria-label="Картинка в картинке">▣ PiP</button>
-        <video id="video" controls autoplay playsinline></video>
+        <video id="video" controls="" autoplay="" playsinline=""></video>
       </div>
       <div class="catchup-bar" id="catchupBar" aria-label="Таймлайн архива">
         <div class="catchup-steps">
@@ -1423,10 +1351,9 @@
         </div>
       </div>
     </div>
-    <div class="sidebar" id="channelList"></div>
+    <div class="sidebar" id="channelList"><div class="empty-list">Каналы не найдены.</div></div>
   </div>
 
-  <!-- Блок разметки: модальное окно «О плеере» (открывается по тапу на DenisMF) -->
   <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -1435,7 +1362,7 @@
       </div>
       <div class="about-meta">
         <span>Автор: <b>DenisMF</b></span>
-        <span>Версия: <code id="aboutBuildVersion"></code></span>
+        <span>Версия: <code id="aboutBuildVersion">261228-1930</code></span>
         <span>Хранение настроек: <code>localStorage</code></span>
       </div>
       <p>Простой плеер для телеканалов прямо в браузере. Ничего устанавливать и регистрировать не нужно - избранное, настройки и сохранённые списки остаются только на вашем устройстве.</p>
@@ -1460,7 +1387,6 @@
     </div>
   </div>
 
-  <!-- Блок разметки: модальное окно правовой информации -->
   <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -1477,7 +1403,6 @@
     </div>
   </div>
 
-  <!-- Блок разметки: модальное окно настроек плеера -->
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-card settings-card">
       <div class="modal-header">
@@ -1490,21 +1415,22 @@
       <label class="setting-row"><span><b>Пауза при сворачивании</b><small>Приглушает эфир на паузу, когда вкладка уходит в фон, чтобы не тратить трафик</small></span><input type="checkbox" id="pauseOnHiddenSetting"></label>
       <div class="settings-group-title">Обновление плейлиста</div>
       <label class="setting-row"><span><b>Автообновление плейлиста</b><small>Обновляет по заданному интервалу. Если выключено - грузит только вручную или при первом запуске</small></span><input type="checkbox" id="autoUpdatePlaylistSetting"></label>
-      <label class="setting-row"><span><b>Интервал автообновления</b><small>Все плейлисты хранятся отдельно. При сбое сети остаётся сохранённая копия в памяти.</small></span><select id="autoUpdateIntervalSetting" aria-label="Интервал автообновления"><option value="0">Вручную</option><option value="6">Раз в 6 ч</option><option value="24">Раз в 24 ч</option><option value="168">Раз в 7 д</option></select></label>
+      <label class="setting-row"><span><b>Интервал автообновления</b><small>Все плейлисты хранятся отдельно. При сбое сети остаётся сохранённая копия в памяти.</small></span><select id="autoUpdateIntervalSetting" aria-label="Интервал автообновления" disabled=""><option value="0">Вручную</option><option value="6">Раз в 6 ч</option><option value="24">Раз в 24 ч</option><option value="168">Раз в 7 д</option></select></label>
       <div class="settings-group-title">Интерфейс</div>
-      <label class="setting-row"><span><b>Панель плейлиста и действий</b><small>Скрыта по умолчанию: <span class="inline-ico" data-ico="folder" data-ico-size="13" aria-hidden="true"></span> плейлист,
-        <span class="inline-ico" data-ico="play" data-ico-size="13" aria-hidden="true"></span> внешний плеер,
-        <span class="inline-ico" data-ico="external_link" data-ico-size="13" aria-hidden="true"></span> в новой вкладке,
-        <span class="inline-ico" data-ico="copy" data-ico-size="13" aria-hidden="true"></span> копировать ссылку,
-        <span class="inline-ico" data-ico="download" data-ico-size="13" aria-hidden="true"></span> скачать .m3u</small></span><input type="checkbox" id="showPlaylistBarSetting"></label>
+      <label class="setting-row"><span><b>Панель плейлиста и действий</b><small>Скрыта по умолчанию: <span class="inline-ico" data-ico="folder" data-ico-size="13" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span> плейлист,
+        <span class="inline-ico" data-ico="play" data-ico-size="13" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span> внешний плеер,
+        <span class="inline-ico" data-ico="external_link" data-ico-size="13" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span> в новой вкладке,
+        <span class="inline-ico" data-ico="copy" data-ico-size="13" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span> копировать ссылку,
+        <span class="inline-ico" data-ico="download" data-ico-size="13" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span> скачать .m3u</small></span><input type="checkbox" id="showPlaylistBarSetting"></label>
       <label class="setting-row"><span><b>Кнопка PiP (картинка в картинке)</b><small>Показывает кнопку поверх видео - можно свернуть плеер в плавающее окно, если это разрешает браузер и поток</small></span><input type="checkbox" id="showPipButtonSetting"></label>
       <label class="setting-row"><span><b>Компактный список каналов</b><small>Поменьше отступы - на экране помещается больше каналов</small></span><input type="checkbox" id="compactListSetting"></label>
       <label class="setting-row"><span><b>Показывать EPG в списке каналов</b><small>В обычном режиме - категория и программа, в компактном - программа (при её отсутствии - категория)</small></span><input type="checkbox" id="showEpgSetting"></label>
       <div class="epg-controls-box" id="epgControlsBox">
         <div class="custom-url-box" style="margin:6px 0 4px;">
-          <input type="url" id="epgUrlInput" placeholder="https://.../epg.xml (опционально)">
-          <button type="button" id="epgFileBtn" class="extra-toggle-btn" title="Открыть локальный XMLTV-файл" aria-label="Открыть локальный XMLTV-файл"><span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"></span></button>
-          <button type="button" id="epgLoadBtn" title="Загрузить EPG сейчас">EPG</button>
+          <input type="url" id="epgUrlInput" placeholder="https://.../epg.xml[.gz] (опционально)">
+          <button type="button" id="epgClearBtn" class="extra-toggle-btn" title="Очистить адрес EPG и вернуть источник по умолчанию" aria-label="Очистить адрес EPG и вернуть источник по умолчанию"><span class="ico" data-ico="close" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></span></button>
+          <button type="button" id="epgFileBtn" class="extra-toggle-btn" title="Открыть локальный XMLTV-файл" aria-label="Открыть локальный XMLTV-файл"><span class="ico" data-ico="folder" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span></button>
+          <button type="button" id="epgLoadBtn" class="extra-toggle-btn" title="Загрузить телепрограмму сейчас" aria-label="Загрузить телепрограмму сейчас" aria-busy="false"><span class="ico" data-ico="refresh" data-ico-size="15" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 12a7.2 7.2 0 1 1-1.95-4.92"></path><path d="M19.5 4.5v3.8h-3.8"></path></svg></span></button>
         </div>
         <input type="file" id="epgFileInput" accept=".xml,.xmltv,.gz,application/gzip,text/xml,application/xml" style="display:none">
         <div class="settings-note" id="epgStatusNote">EPG: не загружен</div>
@@ -1513,7 +1439,7 @@
       <label class="setting-row"><span><b>Отдельное избранное для каждого плейлиста</b><small>Свои звёздочки для основного, дополнительных списков и локальных файлов</small></span><input type="checkbox" id="perPlaylistFavoritesSetting"></label>
 
       <div class="settings-group-title">Резервная копия и кэш</div>
-      <label class="setting-row"><span><b>Импорт и экспорт (JSON)</b><small>Сохранение и восстановление настроек, избранного, кэша и списков</small></span><input type="checkbox" id="showBackupControlsSetting"></label>
+      <label class="setting-row"><span><b>Импорт и экспорт (JSON)</b><small>Сохранение и восстановление настроек, избранного, кэша плейлистов, списков, последнего канала, настроек EPG и таблицы соответствия tvg-id и ID канала</small></span><input type="checkbox" id="showBackupControlsSetting"></label>
       <div class="backup-controls-box" id="backupControlsBox">
         <div class="backup-actions-row">
           <button type="button" id="exportBackupBtn">Экспорт JSON</button>
@@ -1529,7 +1455,6 @@
   </div>
 
   <script>
-    // Блок констант и настроек: единый источник версии сборки (yyyymmdd-hhmm), пресеты плейлистов и таймауты
     const BUILD_VERSION = '261228-1930';
     const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
@@ -1606,13 +1531,6 @@
         strokeWidth: '1.65',
         body: '<path d="M19.2 12a7.2 7.2 0 1 1-1.95-4.92"/><path d="M19.5 4.5v3.8h-3.8"/>'
       },
-      check: {
-        viewBox: '0 0 24 24',
-        fill: 'none',
-        stroke: 'currentColor',
-        strokeWidth: '2.2',
-        body: '<path d="M5 12.5 10 17.5 19.5 7"/>'
-      },
       settings: {
         viewBox: '0 0 24 24',
         fill: 'none',
@@ -1628,7 +1546,6 @@
         body: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
       }
     });
-    // Генерирует inline-SVG строку по имени иконки из ICONS.
     const iconHtml = (name, { size = 15, className = '' } = {}) => {
       const def = ICONS[name] || ICONS.folder;
       const strokeAttr = def.stroke && def.stroke !== 'none'
@@ -1637,7 +1554,6 @@
       const cls = className ? ` class="${className}"` : '';
       return `<svg${cls} width="${size}" height="${size}" viewBox="${def.viewBox}" fill="${def.fill}"${strokeAttr} aria-hidden="true">${def.body}</svg>`;
     };
-    // Подставляет SVG-иконки во все элементы с атрибутом data-ico внутри root.
     const hydrateIcons = (root = document) => {
       root.querySelectorAll('[data-ico]').forEach(el => {
         const name = el.getAttribute('data-ico');
@@ -1646,55 +1562,37 @@
       });
     };
     const CATCHUP_ARCHIVE_GROUP = '__CATCHUP__';
-    const EPG_CACHE_KEY = 'denismf_iptv_epg_cache_v1';
     const EPG_DEAD_URLS_KEY = 'denismf_iptv_epg_dead_v1';
-    const EPG_MAX_BYTES = 80 * 1024 * 1024; // Потоковый парсер XMLTV без DOMParser
+    const EPG_MAX_BYTES = 80 * 1024 * 1024;
     const EPG_TTL_MS = 3 * 3600 * 1000;
 
-    // --- Единый блок временных констант (все «магические» числа только здесь) ---
     const MS_PER_MINUTE = 60 * 1000;
     const MS_PER_HOUR   = 60 * MS_PER_MINUTE;
-    const MS_PER_DAY    = 24 * MS_PER_HOUR;
+    const EPG_WINDOW_PAST_MS          = 48 * MS_PER_HOUR;
+    const EPG_WINDOW_FUTURE_MS        = 24 * MS_PER_HOUR;
+    const EPG_NO_STOP_GRACE_MS        = 12 * MS_PER_HOUR;
+    const EPG_FILE_MAX_MULTIPLIER     = 3;
+    const EPG_ID_MAP_KEY              = 'denismf_iptv_epg_id_map_v1';
+    const EPG_ID_MAP_TTL_MS           = 7 * 24 * 3600 * 1000;
+    const EPG_ID_MAP_MIN_COVERAGE     = 0.5;
+    const EPG_STALE_GRACE_MS          = 30 * 60000;
+    const EPG_DEAD_MAX_ENTRIES        = 30;
+    const EPG_DEAD_TTL_MS             = 20 * MS_PER_MINUTE;
+    const EPG_FETCH_TIMEOUT_MS        = 60 * 1000;
+    const EPG_SECONDARY_FETCH_TIMEOUT_MS = 30 * 1000;
+    const EPG_TICK_MS                 = 60 * 1000;
+    const EPG_STARTUP_DELAY_MS        = 900;
+    const EPG_IDLE_TIMEOUT_MS         = 1500;
 
-    // EPG окно и парсинг
-    const EPG_WINDOW_PAST_MS          = 48 * MS_PER_HOUR;  // LITE-EPG часто отстаёт на полдня+
-    const EPG_WINDOW_FUTURE_MS        = 24 * MS_PER_HOUR;  // запас вперёд
-    const EPG_NO_STOP_GRACE_MS        = 12 * MS_PER_HOUR;  // grace для программ без stop
-    const EPG_STREAM_CARRY_MAX_BYTES  = 64 * 1024;         // хвост незакрытого XML-блока
-    const EPG_LOG_STEP_BYTES          = 2 * 1024 * 1024;   // шаг логов распаковки
-    const EPG_PARTIAL_OK_MIN_PROGRAMS = 1000;              // минимум передач для «частичного» успеха
-    const EPG_PARTIAL_OK_MIN_BYTES    = 500 * 1024;        // минимум байт для «частичного» успеха
-    const EPG_FILE_MAX_MULTIPLIER     = 3;                 // лимит локального файла = EPG_MAX_BYTES * N
-    const EPG_CACHE_COVERAGE_RATIO    = 0.85;              // 85 % tvg-id должно быть в кэше
-    const EPG_DEAD_MAX_ENTRIES        = 30;                // максимум «мёртвых» URL EPG
-    const EPG_DEAD_TTL_MS             = 20 * MS_PER_MINUTE; // пауза после сбоя EPG URL
-    const EPG_FETCH_TIMEOUT_MS        = 60 * 1000;         // таймаут основной загрузки EPG
-    const EPG_SECONDARY_FETCH_TIMEOUT_MS = 30 * 1000;      // таймаут для вторичных плейлистов
-    const EPG_TICK_MS                 = 60 * 1000;         // интервал обновления лейблов EPG
-    const EPG_STARTUP_DELAY_MS        = 900;               // отложенный старт EPG (setTimeout)
-    const EPG_IDLE_TIMEOUT_MS         = 1500;              // requestIdleCallback timeout
-
-    // Сеть / плейлисты
     const PLAYLIST_FETCH_TIMEOUT_MS   = 2500;
-    const FETCH_DEFAULT_TIMEOUT_MS    = 10000;
-    const CDN_RETRY_DELAY_MS          = 150;
 
-    // Недавние / кэш
     const RECENT_ITEMS_LIMIT          = 3;
     const RECENT_LOCAL_MAX_CHARS      = 1_200_000;
 
-    // Catch-up
-    const CATCHUP_MIN_DAYS            = 1;
-    const CATCHUP_MAX_DAYS            = 14;
-    const CATCHUP_DEFAULT_DAYS        = 3;
-    const CATCHUP_DEFAULT_WINDOW_SEC  = 3600;
-
-    // TV-цифровой ввод и UI
     const TV_DIGIT_BUFFER_LEN         = 4;
     const TV_DIGIT_COMMIT_MS          = 900;
     const STATUS_DIGIT_BANNER_MS      = 1200;
     const BLOB_REVOKE_DELAY_MS        = 1000;
-    // --- конец блока временных констант ---
 
     const FAVORITES_KEY = 'denismf_iptv_favorites_v1';
     const FAVORITES_BY_PLAYLIST_KEY = 'denismf_iptv_favorites_by_playlist_v1';
@@ -1708,21 +1606,16 @@
     const STATUS_AUTOHIDE_MS = 3000;
     const PLAYLIST_BANNER_MS = 2000;
     const DIAG_THROTTLE_MS = 2500;
-    const NATIVE_TIMEOUT_MS = 2200;
-    // Ограничиваем ожидание HLS-манифеста: CDN может присылать бесконечные
-    // non-fatal ошибки (например, keyLoadError), не завершая загрузку явно.
-    const HLS_SESSION_TIMEOUT_MS = 3500;
-    // Ограничиваем зависание HLS.js на бесконечных non-fatal ошибках CDN, но даём запас на старт.
+    const NATIVE_TIMEOUT_MS = 1800;
+    const HLS_SESSION_TIMEOUT_MS = 2800;
+    const SHAKA_LOAD_TIMEOUT_MS = 8000;
 
-    // Блок работы с localStorage и нормализации URL: безопасное чтение/запись, ключи каналов и catchup
-    // Безопасно читает и парсит JSON из localStorage; при ошибке или отсутствии возвращает fallback.
     const readJson = (key, fallback) => {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
       } catch { return fallback; }
     };
-    // Безопасно сериализует и записывает значение в localStorage (игнорирует квоты/приватный режим).
     const writeJson = (key, value, { allowTrim = true } = {}) => {
       const payload = JSON.stringify(value);
       try {
@@ -1731,7 +1624,6 @@
       } catch (err) {
         const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
         if (!isQuota || !allowTrim) return false;
-        // Fallback 1: trim RECENT_LOCAL_KEY to 1 entry first, then remove if still full
         try {
           const recRaw = localStorage.getItem(RECENT_LOCAL_KEY);
           if (recRaw && key !== RECENT_LOCAL_KEY) {
@@ -1746,28 +1638,13 @@
             return true;
           }
         } catch {}
-        // Fallback 2: drop secondary EPG cache
-        try {
-          const rawEpg = localStorage.getItem(EPG_CACHE_KEY);
-          if (rawEpg && key !== EPG_CACHE_KEY) {
-            const parsedEpg = JSON.parse(rawEpg);
-            if (parsedEpg && typeof parsedEpg === 'object' && parsedEpg.secondary) {
-              delete parsedEpg.secondary;
-              localStorage.setItem(EPG_CACHE_KEY, JSON.stringify(parsedEpg));
-              localStorage.setItem(key, payload);
-              return true;
-            }
-          }
-        } catch {}
         return false;
       }
     };
-    // Загружает список избранных каналов: отдельно для текущего плейлиста или общим списком.
     const getFavoritesScopeKey = (src = activeSource || playlistSource) => {
       const k = getPlaylistCacheKey(src);
       return k || `preset:${DEFAULT_PRESET}`;
     };
-    // Загружает избранные каналы (с учётом режима perPlaylistFavorites и миграции старого списка).
     const loadFavorites = () => {
       const legacyParsed = readJson(FAVORITES_KEY, []);
       const legacyArr = Array.isArray(legacyParsed) ? legacyParsed.filter(v => typeof v === 'string' && v.trim()) : [];
@@ -1779,14 +1656,12 @@
       const scopeKey = getFavoritesScopeKey();
       let list = Array.isArray(store[scopeKey]) ? store[scopeKey] : null;
       if (!list && legacyArr.length && Object.keys(store).length === 0) {
-        // Однократная миграция старого общего списка в текущий скоуп без потери данных
         list = legacyArr;
         store[scopeKey] = legacyArr;
         writeJson(FAVORITES_BY_PLAYLIST_KEY, store);
       }
       return new Set(Array.isArray(list) ? list.filter(v => typeof v === 'string' && v.trim()) : []);
     };
-    // Сохраняет набор избранных каналов в общий или per-playlist ключ localStorage.
     const saveFavorites = (favSet) => {
       const arr = Array.from(favSet);
       if (!settings || settings.perPlaylistFavorites === false) {
@@ -1798,15 +1673,12 @@
       store[getFavoritesScopeKey()] = arr;
       writeJson(FAVORITES_BY_PLAYLIST_KEY, store);
     };
-    // Формирует строковый ключ кэша для конкретного источника (основного, доп. пресета или своего URL).
     const getPlaylistCacheKey = (src) => {
       if (!src) return '';
       if (src.mode === 'local') return `local:${String(src.localLabel || localPlaylistLabel || 'playlist').trim()}`;
       return src.mode === 'custom' ? `custom:${cleanUrl(src.customUrl)}` : `preset:${src.mode}`;
     };
-    // Определяет, является ли источник основным плейлистом по умолчанию.
     const isPrimarySource = (src) => Boolean(src && src.mode === DEFAULT_PRESET);
-    // Нормализует одну запись кэша (проверяет наличие текста и приводит типы полей).
     const normalizeCacheEntry = (entry) => {
       if (!entry || typeof entry !== 'object') return null;
       if (typeof entry.text !== 'string' || !entry.text.trim()) return null;
@@ -1818,7 +1690,6 @@
         channelCount: Number(entry.channelCount) || 0
       };
     };
-    // Читает объект кэша { primary, secondary } из localStorage (с поддержкой миграции старого плоского формата).
     const readPlaylistCacheStore = () => {
       const raw = readJson(PLAYLIST_CACHE_KEY, null);
       if (!raw || typeof raw !== 'object') return { primary: null, secondary: null };
@@ -1828,14 +1699,12 @@
           secondary: normalizeCacheEntry(raw.secondary)
         };
       }
-      // Миграция с предыдущей версии, где хранился один плоский объект.
       const legacy = normalizeCacheEntry(raw);
       if (!legacy) return { primary: null, secondary: null };
       return legacy.key === `preset:${DEFAULT_PRESET}`
         ? { primary: legacy, secondary: null }
         : { primary: null, secondary: legacy };
     };
-    // Читает кэш конкретного источника из слота primary (для основного) или secondary (для стороннего/своего).
     const loadPlaylistCache = (src, targetUrl) => {
       const store = readPlaylistCacheStore();
       const entry = isPrimarySource(src) ? store.primary : store.secondary;
@@ -1853,7 +1722,6 @@
       if (entry.key !== expectedKey || cleanUrl(entry.url) !== cleanUrl(targetUrl)) return null;
       return entry;
     };
-    // Сохраняет плейлист в слот primary или secondary: основной всегда остаётся в кэше, а второй хранит только последний выбранный сторонний/свой.
     const savePlaylistCache = (src, targetUrl, text, channelCount) => {
       const store = readPlaylistCacheStore();
       const nextEntry = {
@@ -1865,13 +1733,11 @@
       };
       if (isPrimarySource(src)) {
         store.primary = nextEntry;
-        primaryKeysCache = null;
       } else {
         store.secondary = nextEntry;
       }
       writeJson(PLAYLIST_CACHE_KEY, store);
     };
-        // Загружает сохранённый источник плейлиста и проверяет, что режим известен (пресет или 'custom').
     const loadPlaylistSource = () => {
       const p = readJson(PLAYLIST_STATE_KEY, null);
       if (!p || typeof p !== 'object') return { mode: DEFAULT_PRESET, customUrl: '', localLabel: '' };
@@ -1882,22 +1748,10 @@
         localLabel: typeof p.localLabel === 'string' ? p.localLabel.trim() : ''
       };
     };
-    // Нормализует строку URL (убирает пробелы по краям, для нестрок возвращает пустую строку).
     const cleanUrl = (url) => (typeof url === 'string' ? url.trim() : '');
-    // Переводит схему http:// на https:// для обхода Mixed Content на HTTPS-страницах.
     const upgradeToHttps = (url) => cleanUrl(url).replace(/^http:\/\//i, 'https://');
-    // Проверяет, открыта ли текущая страница по HTTPS.
     const isHttpsPage = () => typeof location !== 'undefined' && location.protocol === 'https:';
-    // Проверяет, является ли хост в URL прямым IPv4-адресом (часто не имеет валидного HTTPS-сертификата).
-    const isIpv4Literal = (url) => {
-      try {
-        const host = new URL(url).hostname;
-        return /^\d{1,3}(\.\d{1,3}){3}$/.test(host);
-      } catch {
-        return false;
-      }
-    };
-    // Формирует упорядоченный список кандидатов URL для воспроизведения с учётом протокола страницы и IPv4.
+;
     const getStreamCandidates = (url) => {
       const original = cleanUrl(url);
       if (!original) return [];
@@ -1905,24 +1759,19 @@
       const httpsUrl = upgradeToHttps(original);
       if (httpsUrl === original) return [original];
       if (isHttpsPage()) {
-        // На HTTPS прямой IPv4 почти всегда без валидного TLS - пробуем httpsUrl первым, а original оставляем только для честной диагностики Mixed Content.
         return [httpsUrl, original];
       }
       return [original, httpsUrl];
     };
-    // Маскирует значения секретных query-параметров перед выводом URL в диагностические логи.
     const maskSecretParams = (url) => (typeof url === 'string' ? url.replace(/([?&](token|key|auth|sig|sign|token_id)=)[^&]+/gi, '$1***') : url);
-    // Строит URL логотипа канала из явного tvg-logo или шаблона пиконов по tvg-id с учётом HTTPS.
     const buildPiconUrl = (tvgId, explicitLogo) => {
       const chosen = cleanUrl(explicitLogo) || (tvgId ? PICON_TEMPLATE.replace(/{id}/g, encodeURIComponent(tvgId.trim())) : '');
       if (!chosen) return '';
       return isHttpsPage() ? upgradeToHttps(chosen) : chosen;
     };
-    // Возвращает hostname логотипа в нижнем регистре или пустую строку.
     const getLogoHost = (url) => {
       try { return url ? new URL(url).hostname.toLowerCase() : ''; } catch { return ''; }
     };
-    // Единый ключ канала и проверка избранного (с поддержкой старых записей по url).
     const normalizeUrlForDedup = (url) => {
       const u = cleanUrl(url);
       if (!u) return '';
@@ -1949,12 +1798,6 @@
       return favorites.has(key) || (ch.url && favorites.has(ch.url));
     };
 
-    /**
-     * Собирает URL архивного потока (catchup) для канала по заданному смещению.
-     * @param {Object} channel - объект канала из parseM3U (url, catchup, catchupSource).
-     * @param {number} offsetSec - глубина архива в секундах (0 = прямой эфир).
-     * @returns {string} Итоговый URL потока или пустая строка.
-     */
     function buildCatchupUrl(channel, offsetSec) {
       const baseUrl = cleanUrl(channel?.url);
       if (!baseUrl || !offsetSec || offsetSec <= 0) return baseUrl;
@@ -1973,7 +1816,7 @@
         .replace(/\$\{timestamp\}|\$\{utc\}|\{utc\}/gi, String(startSec))
         .replace(/\$\{start\}|\{start\}/gi, String(startSec))
         .replace(/\$\{end\}|\{end\}/gi, String(endSec))
-        .replace(/\$\{lutc\}|\{lutc\}/gi, String(startSec))
+        .replace(/\$\{lutc\}|\{lutc\}/gi, String(nowSec))
         .replace(/\$\{iso_start\}|\{iso_start\}/gi, encodeURIComponent(isoStart))
         .replace(/\$\{iso_end\}|\{iso_end\}/gi, encodeURIComponent(isoEnd));
 
@@ -1994,16 +1837,12 @@
       return `${baseUrl}${sep}utc=${startSec}&lutc=${nowSec}`;
     }
 
-    // Блок диагностики и логирования в консоль: дедупликация и троттлинг повторяющихся событий
     const diagSeenAt = new Map();
-    // Выводит диагностику по каналу/движку не чаще раза в DIAG_THROTTLE_MS и чистит старые записи карты.
-    // Стилизованный вывод в консоль, чтобы логи плеера визуально отличались от системных ошибок браузера.
     const LOG_STYLES = {
       info:  'background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35);border-radius:4px;padding:1px 5px;font-weight:600;',
       warn:  'background:rgba(245,158,11,.16);color:#fde68a;border:1px solid rgba(245,158,11,.35);border-radius:4px;padding:1px 5px;font-weight:600;',
       error: 'background:rgba(239,68,68,.18);color:#fecaca;border:1px solid rgba(239,68,68,.40);border-radius:4px;padding:1px 5px;font-weight:600;'
     };
-    // Стилизованный вывод логов плеера в консоль браузера (info / warn / error).
     const appLog = (level, tag, ...args) => {
       const style = LOG_STYLES[level] || LOG_STYLES.info;
       const fn = level === 'error' ? console.error : level === 'warn' ? console.warn : console.log;
@@ -2029,7 +1868,6 @@
       appLog(level, name, safePayload);
     };
 
-    // Блок состояния приложения и ссылок на DOM-элементы
     let playlistSource = loadPlaylistSource();
     let activeSource = { ...playlistSource };
     let extraOpen = false;
@@ -2047,7 +1885,6 @@
       showBackupControls: false,
     };
     let settings = { ...defaultSettings, ...readJson(SETTINGS_KEY, {}) };
-    // Нормализация флагов настроек на случай повреждённого localStorage.
     if (typeof settings.rememberChannel !== 'boolean') settings.rememberChannel = true;
     if (typeof settings.autoPlay !== 'boolean') settings.autoPlay = true;
     if (typeof settings.autoUpdatePlaylist !== 'boolean') settings.autoUpdatePlaylist = false;
@@ -2058,7 +1895,8 @@
     if (typeof settings.showLogos !== 'boolean') settings.showLogos = true;
     if (typeof settings.pauseOnHidden !== 'boolean') settings.pauseOnHidden = true;
     if (typeof settings.perPlaylistFavorites !== 'boolean') settings.perPlaylistFavorites = true;
-    if (typeof settings.showBackupControls !== 'boolean') settings.showBackupControls = false;    let sortAlphabetical = false;
+    if (typeof settings.showBackupControls !== 'boolean') settings.showBackupControls = false;
+    let sortAlphabetical = false;
     let rawPlaylistText = '';
     let localPlaylistLabel = playlistSource.localLabel || '';
     let channels = [];
@@ -2073,16 +1911,12 @@
     let currentCatchupWindowSec = 3600;
     let statusTimer = null;
     let playSessionId = 0;
-    // Номер последнего запроса плейлиста: старый fetch не должен перезаписать
-    // более новый источник, выбранный пользователем позднее.
     let playlistLoadId = 0;
     let playlistAbortController = null;
     let isAutoMuteFallback = false;
     let pendingUnmuteOnGesture = false;
-    // Кэш хостов иконок: false = хост отвалился; активные пробники можно мгновенно гасить при смене плейлиста.
     const deadLogoHosts = new Set();
 
-    // Короткий помощник получения DOM-элементов по id и привязка всех контролов интерфейса.
     const $ = (id) => document.getElementById(id);
     const buildVersionEl = $('buildVersion');
     const aboutBuildVersionEl = $('aboutBuildVersion');
@@ -2129,8 +1963,6 @@
     const perPlaylistFavoritesSetting = $('perPlaylistFavoritesSetting');
     const pauseOnHiddenSetting = $('pauseOnHiddenSetting');
     const clearSearchBtn = $('clearSearchBtn');
-    const recentCustomList = $('recentCustomList');
-    const recentLocalList = $('recentLocalList');
     const resetSettingsBtn = $('resetSettingsBtn');
     const okSettingsBtn = $('okSettingsBtn');
     const activePlaylistLabel = $('activePlaylistLabel');
@@ -2138,29 +1970,23 @@
     const nextChannelBtn = $('nextChannelBtn');
     hydrateIcons(document);
 
-    // Проставляем единую версию сборки в шапку и в окно «О плеере»; восстанавливаем свой URL.
     if (buildVersionEl) buildVersionEl.textContent = BUILD_VERSION;
     if (aboutBuildVersionEl) aboutBuildVersionEl.textContent = BUILD_VERSION;
     customPlaylistInput.value = playlistSource.mode === 'local' ? '' : playlistSource.customUrl;
-    // По умолчанию звук включён (false), а при наличии сохранённого выбора - восстанавливаем его.
     video.muted = Boolean(readJson(MUTE_STATE_KEY, false));
 
-    // Блок статусных уведомлений и буфера обмена
     const getSourceShortLabel = (src) => {
       if (src.mode === 'local') return localPlaylistLabel || 'Локальный';
       if (src.mode === 'custom') return 'Свой';
       return (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).shortLabel;
     };
-    // Возвращает URL плейлиста для переданного объекта источника (пресет или свой адрес).
     const getSourceUrl = (src) => {
       if (!src) return '';
       if (src.mode === 'local') return '';
       if (src.mode === 'custom') return cleanUrl(src.customUrl);
       return (PLAYLIST_PRESETS[src.mode] || PLAYLIST_PRESETS[DEFAULT_PRESET]).url;
     };
-    // Возвращает URL текущего активного плейлиста (используется при скачивании).
     const getActivePlaylistUrl = () => getSourceUrl(activeSource);
-    // Показывает крестик очистки «✕» только когда активен свой адрес и поле ввода не редактируется.
     const shouldShowClearCustomButton = () => Boolean(
       activeSource.mode !== 'local' &&
       playlistSource.customUrl &&
@@ -2173,7 +1999,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-    // Перезапускает таймер статусной строки, гарантируя сброс предыдущего таймаута.
     function scheduleStatusTimer(fn, delayMs) {
       if (statusTimer) {
         clearTimeout(statusTimer);
@@ -2185,7 +2010,6 @@
       }, delayMs);
     }
 
-    // Показывает текст в статусной строке плеера и планирует автоскрытие.
     function showStatus(text, options = {}) {
       const { holdBannerMs = 0, isError = false, html = false, icon = '' } = options;
       if (icon) {
@@ -2206,7 +2030,6 @@
       }, duration);
     }
 
-// Копирует текст через Clipboard API, а при недоступности - через временный textarea и execCommand.
         async function copyTextSafe(text, okMsg) {
       if (!text) {
         showStatus('Нет ссылки для копирования');
@@ -2238,9 +2061,7 @@
       showStatus('Не удалось скопировать ссылку');
     }
 
-    // Блок таймлайна архива (catchup): динамическое окно ползунка, шаги по catchup-days и адаптив на мобильных
     const hasCatchup = (ch) => Boolean(ch && (ch.catchup || ch.catchupSource));
-    // Форматирует смещение архива в читаемый вид (-1ч, -3ч, -1д, -3д и локальное время).
     function formatCatchupOffset(offsetSec) {
       if (!offsetSec || offsetSec <= 0) return 'Эфир';
       const targetDate = new Date(Date.now() - offsetSec * 1000);
@@ -2255,9 +2076,7 @@
       const remMins = mins % 60;
       return `-${hrs}ч${remMins ? ` ${remMins}м` : ''} (${timeStr})`;
     }
-    // Возвращает максимальную глубину архива канала в секундах (из catchup-days, по умолчанию 3 дня, до 14 дней по catchup-days).
     const getCatchupMaxSec = (ch) => Math.max(1, Math.min(14, parseInt(ch?.catchupDays, 10) || 3)) * 86400;
-    // Синхронизирует видимость таймлайна, масштаб ползунка под выбранное окно и кнопки шага (-1ч .. -14д).
     function syncCatchupBar() {
       const enabled = hasCatchup(currentChannel);
       catchupBar.classList.toggle('open', enabled);
@@ -2282,7 +2101,6 @@
         btn.classList.toggle('active', clamped > 0 && stepSec === currentCatchupWindowSec);
       });
     }
-    // Переключает текущий канал на заданную глубину архива (0 = прямой эфир) и при необходимости меняет масштаб ползунка.
     function seekCatchupOffset(offsetSec, windowSec = null) {
       if (!currentChannel || !hasCatchup(currentChannel)) return;
       const maxSec = getCatchupMaxSec(currentChannel);
@@ -2297,8 +2115,6 @@
       playChannel(currentChannel, null, { catchupOffsetSec: currentCatchupOffsetSec });
     }
 
-    // Блок вызова плейлиста: выпадающее меню, пресеты, дополнительные списки и свой URL
-    // Выравнивает меню под кнопкой #playlistBtn и ограничивает высоту по краям экрана.
     function positionPlaylistMenu() {
       if (!playlistMenu.classList.contains('open')) return;
       const pad = 8;
@@ -2327,7 +2143,6 @@
       playlistMenu.style.maxHeight = `${Math.max(180, window.innerHeight - top - pad)}px`;
     }
 
-    // Синхронизирует активный пункт меню, исходные URL списков, кнопку (OK / ✕) и раскрытие доп. списков.
     function syncPlaylistMenuUI() {
       const isCustomActive = activeSource.mode === 'custom' && Boolean(playlistSource.customUrl);
       if (activePlaylistLabel) activePlaylistLabel.textContent = getSourceShortLabel(activeSource);
@@ -2381,20 +2196,17 @@
       positionPlaylistMenu();
     }
 
-    // Закрывает выпадающее меню плейлистов и сбрасывает aria-expanded.
     const closePlaylistMenu = () => {
       playlistMenu.classList.remove('open');
       playlistBtn.setAttribute('aria-expanded', 'false');
     };
 
-    // Сбрасывает текущий поиск/канал и запускает загрузку выбранного источника плейлиста.
     const selectSourceAndLoad = (nextSource) => {
       closePlaylistMenu();
       searchInput.value = '';
       loadPlaylist({ isManual: true, targetSource: nextSource, resetCurrent: true, showPlaylistBanner: true });
     };
 
-    // Открытие/закрытие меню по кнопке и клик вне меню.
     function closeAllMenus(except = null) {
       if (except !== 'playlist') closePlaylistMenu();
       if (except !== 'group') closeGroupMenu();
@@ -2412,7 +2224,6 @@
     document.addEventListener('click', () => {
       if (playlistMenu.classList.contains('open')) closePlaylistMenu();
     });
-    // Пересчитываем позицию меню при ресайзе и скролле (включая внутренний скролл контейнеров).
     window.addEventListener('resize', positionPlaylistMenu);
     window.addEventListener('scroll', positionPlaylistMenu, true);
     extraToggleBtn.addEventListener('click', () => {
@@ -2423,7 +2234,6 @@
       btn.addEventListener('click', () => selectSourceAndLoad({ mode: btn.dataset.preset, customUrl: playlistSource.customUrl }));
     });
 
-    // Очищает сохранённый пользовательский URL и возвращает плеер к основному плейлисту.
     function clearCustomPlaylist() {
       const nextSource = { mode: DEFAULT_PRESET, customUrl: '', localLabel: '' };
       playlistSource = { ...nextSource };
@@ -2436,7 +2246,6 @@
       }
     }
 
-    // Проверяет синтаксис введённого URL и применяет пользовательский плейлист.
     function applyCustomPlaylist() {
       const entered = customPlaylistInput.value.trim();
       if (!entered || !/^https?:\/\/\S+$/i.test(entered)) {
@@ -2452,7 +2261,6 @@
       selectSourceAndLoad({ mode: 'custom', customUrl: entered, localLabel: '' });
     }
 
-    // Кнопка OK/✕, открытие ссылки в браузере и Enter в поле своего плейлиста.
     customActionBtn.addEventListener('click', () => (shouldShowClearCustomButton() ? clearCustomPlaylist() : applyCustomPlaylist()));
     const customFileBtn = $('customFileBtn');
     const customPlaylistFileInput = $('customPlaylistFileInput');
@@ -2478,9 +2286,7 @@
     });
     syncPlaylistMenuUI();
 
-    // Блок настроек плеера: применение флагов к DOM и сохранение в localStorage
-    // Проставляет CSS-классы на body, синхронизирует чекбоксы и обновляет плотность строк списка.
-    const recentListEl = $('recentList') || $('recentCustomList');
+    const recentListEl = $('recentList');
     const loadRecentCustom = () => {
       const arr = readJson(RECENT_CUSTOM_KEY, []);
       return Array.isArray(arr)
@@ -2656,52 +2462,13 @@
       const backupBox = $('backupControlsBox');
       if (showBackupCb) showBackupCb.checked = Boolean(settings.showBackupControls);
       if (backupBox) backupBox.classList.toggle('open', Boolean(settings.showBackupControls));
-      const showCacheCb = $('showCacheCleanupSetting');
-      const cacheList = $('cacheCleanupList');
-      if (showCacheCb) showCacheCb.checked = Boolean(settings.showCacheCleanup);
-      if (cacheList) cacheList.classList.toggle('open', Boolean(settings.showCacheCleanup));
       channelList.querySelectorAll('.channel-item').forEach(el => el.classList.toggle('compact', settings.compactList));
       if (!settings.showPlaylistBar) closePlaylistMenu();
     }
-    // Сохраняет текущие настройки в localStorage и сразу применяет их.
     function saveSettings() { writeJson(SETTINGS_KEY, settings); applySettings(); }
 
-    // Модальное окно настроек и обработчики переключателей.
-    const formatCacheAge = (entry) => {
-      if (!entry || !entry.fetchedAt) return 'пусто';
-      const mins = Math.max(1, Math.round((Date.now() - entry.fetchedAt) / 60000));
-      if (mins < 60) return `${mins} мин назад (${entry.channelCount || 0} кан.)`;
-      const hrs = Math.round(mins / 60);
-      if (hrs < 48) return `${hrs} ч назад (${entry.channelCount || 0} кан.)`;
-      return `${Math.round(hrs / 24)} д назад (${entry.channelCount || 0} кан.)`;
-    };
-    const updateCacheSummary = () => {
-      const store = readPlaylistCacheStore();
-      const primaryMeta = $('cachePrimaryMeta');
-      const secondaryMeta = $('cacheSecondaryMeta');
-      const recentCustomMeta = $('cacheRecentCustomMeta');
-      const recentLocalMeta = $('cacheRecentLocalMeta');
-      const epgMeta = $('cacheEpgMeta');
-      if (primaryMeta) primaryMeta.textContent = formatCacheAge(store.primary);
-      if (secondaryMeta) secondaryMeta.textContent = formatCacheAge(store.secondary);
-      const recentCustom = loadRecentCustom();
-      if (recentCustomMeta) recentCustomMeta.textContent = recentCustom.length ? `${recentCustom.length} URL` : 'пусто';
-      const recentLocal = loadRecentLocal();
-      if (recentLocalMeta) recentLocalMeta.textContent = recentLocal.length ? `${recentLocal.length} списков` : 'пусто';
-      const epgCached = readJson(EPG_CACHE_KEY, null);
-      if (epgMeta) {
-        const pCnt = primaryEpgMemoryCache?.map?.size || epgCached?.primary?.entries?.length || 0;
-        const sCnt = epgCached?.secondary?.entries?.length || 0;
-        if (epgProgramMap.size || pCnt || sCnt) {
-          epgMeta.textContent = `активно: ${epgProgramMap.size} • осн: ${pCnt} • доп: ${sCnt}`;
-        } else {
-          epgMeta.textContent = 'пусто';
-        }
-      }
-    };
     settingsBtn.addEventListener('click', () => {
       closeAllMenus();
-      updateCacheSummary();
       syncEpgSettingsUI();
       settingsModal.classList.add('open');
       showStatus('Настройки: воспроизведение, кэш, EPG, бэкап и интерфейс');
@@ -2709,51 +2476,6 @@
     $('showBackupControlsSetting')?.addEventListener('change', (e) => {
       settings.showBackupControls = Boolean(e.target.checked);
       saveSettings();
-    });
-    $('showCacheCleanupSetting')?.addEventListener('change', (e) => {
-      settings.showCacheCleanup = Boolean(e.target.checked);
-      saveSettings();
-      if (settings.showCacheCleanup) updateCacheSummary();
-    });
-    $('clearPrimaryCacheBtn')?.addEventListener('click', () => {
-      const store = readPlaylistCacheStore();
-      store.primary = null;
-      writeJson(PLAYLIST_CACHE_KEY, store);
-      updateCacheSummary();
-      showStatus('Кэш каналов (основной) очищен');
-    });
-    $('clearSecondaryCacheBtn')?.addEventListener('click', () => {
-      const store = readPlaylistCacheStore();
-      store.secondary = null;
-      writeJson(PLAYLIST_CACHE_KEY, store);
-      updateCacheSummary();
-      showStatus('Кэш доп./локального плейлиста очищен');
-    });
-    $('clearRecentCustomBtn')?.addEventListener('click', () => {
-      try { localStorage.removeItem(RECENT_CUSTOM_KEY); } catch {}
-      renderRecentList();
-      updateCacheSummary();
-      showStatus('Недавние URL каналов очищены');
-    });
-    $('clearRecentLocalBtn')?.addEventListener('click', () => {
-      try { localStorage.removeItem(RECENT_LOCAL_KEY); } catch {}
-      renderRecentList();
-      updateCacheSummary();
-      showStatus('Локальные списки каналов очищены');
-    });
-    $('clearEpgCacheBtn')?.addEventListener('click', () => {
-      const slot = getEpgSlotKey();
-      clearEpgSlotCache(slot);
-      if (slot === 'primary') {
-        try { localStorage.removeItem(EPG_DEAD_URLS_KEY); } catch {}
-      }
-      epgProgramMap = new Map();
-      epgLoadedLabel = '';
-      epgLastError = '';
-      refreshChannelEpgLabels();
-      setEpgStatusNote(`EPG (${slot}): кэш очищен`);
-      updateCacheSummary();
-      showStatus(`Кэш EPG (${slot}) очищен`);
     });
     closeSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
     settingsModal.addEventListener('click', e => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
@@ -2794,7 +2516,9 @@
           playlistCache: readPlaylistCacheStore(),
           recentCustom: loadRecentCustom(),
           recentLocal: loadRecentLocal(),
-          epgState: (epgState && typeof epgState === 'object') ? epgState : { enabled: false, customUrl: '', playlistUrl: '' }
+          lastChannel: readJson(LAST_CHANNEL_KEY, ''),
+          epgState: (epgState && typeof epgState === 'object') ? epgState : { enabled: false, customUrl: '', playlistUrl: '' },
+          epgIdMap: readJson(EPG_ID_MAP_KEY, null)
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -2866,7 +2590,6 @@
                   ? { primary: legacy, secondary: null }
                   : { primary: null, secondary: legacy });
           }
-          primaryKeysCache = null;
           writeJson(PLAYLIST_CACHE_KEY, normalizedCache);
         }
         if (Array.isArray(data.recentCustom)) {
@@ -2877,12 +2600,35 @@
           writeJson(RECENT_LOCAL_KEY, data.recentLocal.filter(x => x && typeof x.name === 'string' && typeof x.text === 'string').slice(0, RECENT_ITEMS_LIMIT));
           renderRecentList();
         }
+        if (typeof data.lastChannel === 'string' && data.lastChannel.trim()) {
+          writeJson(LAST_CHANNEL_KEY, data.lastChannel.trim());
+        }
         if (data.epgState && typeof data.epgState === 'object') {
           if (typeof data.epgState.enabled === 'boolean') epgEnabled = data.epgState.enabled;
           if (typeof data.epgState.customUrl === 'string') epgCustomUrl = cleanUrl(data.epgState.customUrl);
           if (typeof data.epgState.playlistUrl === 'string') epgPlaylistUrl = cleanUrl(data.epgState.playlistUrl);
           saveEpgState();
           if (typeof syncEpgSettingsUI === 'function') syncEpgSettingsUI();
+        }
+        if (data.epgIdMap && typeof data.epgIdMap === 'object' && !Array.isArray(data.epgIdMap)
+            && data.epgIdMap.entries && typeof data.epgIdMap.entries === 'object' && !Array.isArray(data.epgIdMap.entries)) {
+          const entries = {};
+          let count = 0;
+          for (const [tvgRaw, epgRaw] of Object.entries(data.epgIdMap.entries)) {
+            if (count >= 20000) break;
+            const tvgId = normalizeTvgId(tvgRaw);
+            const epgId = String(epgRaw || '').trim();
+            if (!tvgId || !epgId || tvgId === epgId.toLowerCase()) continue;
+            entries[tvgId] = epgId;
+            count++;
+          }
+          if (count) {
+            writeJson(EPG_ID_MAP_KEY, {
+              url: cleanUrl(data.epgIdMap.url),
+              savedAt: Number(data.epgIdMap.savedAt) || Date.now(),
+              entries
+            });
+          }
         }
         if (data.playlistSource && typeof data.playlistSource === 'object') {
           const rawMode = data.playlistSource.mode;
@@ -2899,7 +2645,6 @@
           syncPlaylistMenuUI();
         }
         favorites = loadFavorites();
-        updateCacheSummary();
         settingsModal.classList.remove('open');
         showStatus('Резервная копия импортирована');
         loadPlaylist({ isManual: false, targetSource: playlistSource });
@@ -2917,7 +2662,6 @@
       try { localStorage.removeItem(LAST_CHANNEL_KEY); } catch {}
       try { localStorage.removeItem(FAVORITES_BY_PLAYLIST_KEY); } catch {}
       try { localStorage.removeItem(EPG_STATE_KEY); } catch {}
-      try { localStorage.removeItem(EPG_CACHE_KEY); } catch {}
       clearEpgSlotCache('primary');
       try { localStorage.removeItem(EPG_DEAD_URLS_KEY); } catch {}
       epgEnabled = false;
@@ -2942,7 +2686,6 @@
     okSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
     applySettings();
 
-    // Блок модальных окон «О плеере» и правовой информации: открытие и закрытие по кнопке, фону или Esc
     aboutBtn.addEventListener('click', () => {
       closeAllMenus();
       aboutModal.classList.add('open');
@@ -2963,8 +2706,6 @@
       if (e.target === legalModal) legalModal.classList.remove('open');
     });
 
-    // Блок обработки запроса: загрузка плейлиста, парсинг M3U (включая catchup и #EXTVLCOPT), дубликаты и избранное
-    // Переключает статус избранного для канала, сохраняет в localStorage и обновляет список.
     function toggleFavorite(key, event) {
       event.stopPropagation();
       if (favorites.has(key)) favorites.delete(key);
@@ -2974,7 +2715,6 @@
       renderChannels();
     }
 
-    // Ищет только 100% одинаковые URL каналов (с учётом схемы http/https).
     function findDuplicateUrls(list) {
       const map = new Map();
       list.forEach((ch, i) => {
@@ -2987,11 +2727,6 @@
       return [...map.values()].filter(items => items.length > 1);
     }
 
-    /**
-     * Загружает и парсит M3U-плейлист с cache-busting параметром, обновляет фильтры/список
-     * и при включённом autoPlay запускает выбранный или сохранённый канал.
-     * @param {Object} [options] - { isManual, targetSource, resetCurrent, showPlaylistBanner }.
-     */
     async function loadPlaylist(options = {}) {
       const requestId = ++playlistLoadId;
       const isLatestRequest = () => requestId === playlistLoadId;
@@ -3010,7 +2745,6 @@
                   return;
           }
         }
-        // Если локального кэша нет, откатываемся к сохранённому custom или основному пресету.
         targetSource = targetSource.customUrl
           ? { mode: 'custom', customUrl: targetSource.customUrl, localLabel: '' }
           : { mode: DEFAULT_PRESET, customUrl: '', localLabel: '' };
@@ -3022,16 +2756,13 @@
         return;
       }
 
-      // Проверяем, есть ли валидный кэш именно для выбранного плейлиста.
       const cached = loadPlaylistCache(targetSource, targetUrl);
       const intervalHours = Number(settings.autoUpdateIntervalHours) || 0;
       const ttlMs = intervalHours > 0 ? intervalHours * 3600 * 1000 : Infinity;
       const isCacheExpired = !cached || (Date.now() - cached.fetchedAt >= ttlMs);
       const shouldFetchNetwork = isManual || !cached || (settings.autoUpdatePlaylist && intervalHours > 0 && isCacheExpired);
 
-      // Общая функция применения уже распарсенного плейлиста к состоянию и интерфейсу.
       function applyParsedPlaylist(text, parsed, meta = {}) {
-        // Не применяем результат, если пользователь уже запросил другой плейлист.
         if (!isLatestRequest()) return;
         const { fromCache = false, fetchedAt = Date.now(), fallbackReason = '' } = meta;
         const prevCurrent = currentChannel;
@@ -3079,14 +2810,11 @@
         const playlistMsgPlain = dupes.length > 0
           ? `${sourceLabel} • Каналов: ${channels.length} • Дублей: ${dupes.length} • ${timeStr}${cacheTag}`
           : `${sourceLabel} • Каналов: ${channels.length} • ${timeStr}${cacheTag}`;
-        const folderIco = iconHtml('folder', { size: 14, className: 'ico' });
-        const playlistMsg = `${folderIco} ${escapeHtml(playlistMsgPlain)}`;
 
         if (channels.length > 0 && !currentChannel && settings.autoPlay) {
           showStatus(playlistMsgPlain, { holdBannerMs: showPlaylistBanner ? PLAYLIST_BANNER_MS : 0, icon: 'folder' });
           playChannel(channels[0], channelList.querySelector('.channel-item'), { allowAutoplayMuteFallback: true, preserveStatus: showPlaylistBanner });
         } else if (currentChannel && settings.autoPlay) {
-          // Ищем карточку в visibleChannels по ключу, чтобы при фильтре/поиске не зацепить чужой канал с тем же именем.
           const items = [...channelList.querySelectorAll('.channel-item')];
           const currentKey = getChannelKey(currentChannel);
           const visIdx = visibleChannels.findIndex(c => getChannelKey(c) === currentKey);
@@ -3099,7 +2827,6 @@
         }
       };
 
-      // Если обновлять из сети не требуется - сразу работаем из кэша без лишних запросов.
       if (!shouldFetchNetwork && cached) {
         const parsedCached = parseM3U(cached.text);
         if (parsedCached.valid) {
@@ -3121,23 +2848,22 @@
         if (!isLatestRequest()) return;
         const parsed = parseM3U(text);
         if (!parsed.valid) throw new Error(parsed.reason || 'Некорректный формат плейлиста');
-        if (parsed.urlTvg && typeof saveEpgState === 'function') {
-          epgPlaylistUrl = parsed.urlTvg;
+        const headerEpgUrl = cleanUrl(parsed.urlTvg || '');
+        if (headerEpgUrl && headerEpgUrl !== LEGACY_EPG_URL && typeof saveEpgState === 'function') {
+          epgPlaylistUrl = headerEpgUrl;
           saveEpgState();
           if (typeof syncEpgSettingsUI === 'function') syncEpgSettingsUI();
         }
 
-        // Сохраняем в кэш: основной всегда в слоте primary, а последний сторонний/свой - в слоте secondary.
         savePlaylistCache(targetSource, targetUrl, text, parsed.channels.length);
         if (targetSource.mode === 'custom') saveRecentCustomEntry(targetUrl, parsed.channels.length);
         applyParsedPlaylist(text, parsed, { fromCache: false, fetchedAt: Date.now() });
       } catch (err) {
-        // Ошибка устаревшего запроса не должна менять статус или подменять актуальный список.
         if (!isLatestRequest()) return;
         const isHttpOnHttps = isHttpsPage() && /^http:\/\//i.test(targetUrl);
         const reasonText = err?.message || (isHttpOnHttps
           ? 'Mixed Content (HTTP на HTTPS)'
-          : 'CORS / ошибка сети или прокси');
+          : 'CORS / ошибка сети');
         appLog('error', 'Плейлист', `Не удалось загрузить (${maskSecretParams(targetUrl)}): ${reasonText}`);
         if (cached && !isHttpOnHttps) {
           const parsedCached = parseM3U(cached.text);
@@ -3159,7 +2885,6 @@
       }
     }
 
-    // Выполняет fetch с таймаутом и поддержкой внешнего AbortSignal (опционально с таймаутом на чтение тела).
     async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
       const { bodyTimeout = false, signal: externalSignal, ...fetchOpts } = options || {};
       const controller = new AbortController();
@@ -3210,7 +2935,6 @@
       }
     }
 
-    // Быстрая проверка, что текст похож на M3U/M3U8 плейлист (а не на HTML-страницу или ошибку).
     function isLikelyM3UContent(text) {
       if (typeof text !== 'string') return false;
       const trimmed = text.trim();
@@ -3221,7 +2945,6 @@
       return false;
     }
 
-    // Загружает плейлист напрямую (с cache-busting и проверкой http -> https для Mixed Content).
     async function fetchPlaylistTextWithFallback(targetUrl, signal, onProgress = null) {
       const cleanTarget = cleanUrl(targetUrl);
       const isHttpOnHttps = isHttpsPage() && /^http:\/\//i.test(cleanTarget);
@@ -3248,7 +2971,7 @@
             }, PLAYLIST_FETCH_TIMEOUT_MS);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const text = await res.text();
-            if (isLikelyM3UContent(text)) return { text, viaProxy: false };
+            if (isLikelyM3UContent(text)) return { text };
             lastErr = new Error('не M3U');
           } catch (err) {
             if (signal?.aborted) throw err;
@@ -3271,7 +2994,6 @@
       throw new Error(corsBlocked ? `CORS заблокирован сайтом (${summary})` : summary);
     }
 
-    // Парсит локальный M3U-текст, сохраняет в кэш/недавние и запускает воспроизведение.
     function applyLocalPlaylistText(text, fileName = 'Локальный файл') {
       const parsed = parseM3U(text);
       if (!parsed.valid) {
@@ -3289,7 +3011,6 @@
       playlistSource = { mode: 'local', customUrl: playlistSource.customUrl, localLabel: displayLabel };
       writeJson(PLAYLIST_STATE_KEY, playlistSource);
 
-      // Записываем локальный плейлист в кэш (слот secondary, чтобы не затирать основной), с ключом local:<name>
       const store = readPlaylistCacheStore();
       store.secondary = {
         key: `local:${baseName}`,
@@ -3314,8 +3035,9 @@
       syncCatchupBar();
       populateGroups(allGroups);
       renderChannels();
-      if (parsed.urlTvg && typeof saveEpgState === 'function') {
-        epgPlaylistUrl = parsed.urlTvg;
+      const headerEpgUrl = cleanUrl(parsed.urlTvg || '');
+      if (headerEpgUrl && headerEpgUrl !== LEGACY_EPG_URL && typeof saveEpgState === 'function') {
+        epgPlaylistUrl = headerEpgUrl;
         saveEpgState();
         if (typeof syncEpgSettingsUI === 'function') syncEpgSettingsUI();
       }
@@ -3330,18 +3052,15 @@
       }
     }
 
-    // Извлекает значение атрибута attrName="..." из строки #EXTINF.
     function extractAttr(line, attrName) {
-      const m = line.match(new RegExp(`${attrName}="([^"]*)"`, 'i'));
-      return m ? m[1].trim() : '';
+      const name = attrName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const quoted = line.match(new RegExp(`${name}\\s*=\\s*"([^"]*)"`, 'i'))
+        || line.match(new RegExp(`${name}\\s*=\\s*'([^']*)'`, 'i'));
+      if (quoted) return quoted[1].trim();
+      const bare = line.match(new RegExp(`${name}\\s*=\\s*([^\\s,]+)`, 'i'));
+      return bare ? bare[1].trim() : '';
     }
 
-    /**
-     * Парсит M3U/M3U8 плейлист: проверяет заголовки, извлекает атрибуты #EXTINF,
-     * теги catchup* и #EXTVLCOPT:http-user-agent, формирует списки каналов и групп.
-     * @param {string} data - сырой текст плейлиста.
-     * @returns {{valid: boolean, channels?: Array, groups?: Array<string>, reason?: string}}
-     */
     function parseM3U(data) {
       if (typeof data !== 'string') return { valid: false, reason: 'Пустой ответ' };
       const trimmed = data.trim();
@@ -3432,8 +3151,6 @@
       return { valid: true, channels: parsed, groups, urlTvg: cleanUrl(headerUrlTvg || '') };
     }
 
-    // Блок отрисовки списка каналов
-    // Пересобирает категории: «Все категории», «Избранное», группы из M3U и в конце - «Архивы».
     function populateGroups(groups) {
       const prevVal = groupFilter.value;
       groupFilter.innerHTML = '';
@@ -3468,7 +3185,6 @@
       syncGroupDropdownUI();
     }
 
-    // Создаёт DOM-карточку канала с ленивым логотипом, названием, группой, кнопкой ★ и кликом запуска.
     function createChannelElement(ch) {
       const favKey = getChannelKey(ch);
       const isFav = isFavoriteChannel(ch);
@@ -3540,7 +3256,6 @@
       return el;
     }
 
-    // Фильтрует каналы по поиску и категории, сортирует при необходимости и отрисовывает боковую панель.
     function renderChannels() {
       const query = searchInput.value.toLowerCase().trim();
       const selectedGroup = groupFilter.value;
@@ -3578,8 +3293,6 @@
       }
     }
 
-    // Блок воспроизведения потоков: уничтожение движков, определение формата и fallback-цепочки
-    // Аккуратно уничтожает активные экземпляры HLS.js, mpegts.js и Shaka и сбрасывает <video>.
     function destroyPlayers() {
       try { video.pause(); } catch {}
       if (hls) {
@@ -3606,7 +3319,6 @@
       try { video.load(); } catch {}
     }
 
-    // Определяет тип потока по пути URL и выбирает хосты, которым предпочтителен нативный HLS.
     function detectStreamInfo(streamUrl) {
       const parsedUrl = (() => {
         try { return new URL(streamUrl); } catch { return null; }
@@ -3622,18 +3334,10 @@
       return { isDash, isTs, isDirectVideo, streamType, preferNativeHls };
     }
 
-    /**
-     * Запускает воспроизведение канала с защитой от гонок (playSessionId),
-     * выбором движка (Shaka / HLS.js / mpegts.js / Native) и fallback по схемам HTTP/HTTPS.
-     * @param {Object} channel - объект канала.
-     * @param {HTMLElement|null} [element] - карточка канала для подсветки.
-     * @param {Object} [options] - { allowAutoplayMuteFallback, preserveStatus, catchupOffsetSec, keepCatchup }.
-     */
     async function playChannel(channel, element = null, options = {}) {
       const { allowAutoplayMuteFallback = false, preserveStatus = false, catchupOffsetSec = 0 } = options;
       const sessionId = ++playSessionId;
       const isActive = () => sessionId === playSessionId;
-      // Срочно гасим предыдущую сессию (HLS/mpegts/Shaka/<video>), чтобы не тащить гонку и трафик.
       destroyPlayers();
 
       const isSameChannel = currentChannel && getChannelKey(currentChannel) === getChannelKey(channel);
@@ -3646,7 +3350,6 @@
       copyBtn.disabled = false;
       openDirectBtn.disabled = false;
 
-      // Подсветка выбранного канала и доскролл к нему при переключении с клавиатуры/кнопок.
       document.querySelectorAll('.channel-item').forEach(i => i.classList.remove('active'));
       let activeEl = null;
       if (element) {
@@ -3691,7 +3394,6 @@
         showStatus(initParts.join(' • '), { icon: 'play' });
       }
 
-      // Обновляет статус движка с учётом удержания баннера плейлиста и гасит старый таймер во избежание «тика».
       const setChannelEngineStatus = (text, isError = false, isHtml = false) => {
         if (!isActive()) return;
         if (!isError && preserveStatus && statusTimer) {
@@ -3703,14 +3405,12 @@
         showStatus(text, { html: isHtml });
       };
 
-      // Пробует запустить один URL-кандидат через подходящий движок с цепочкой fallback.
       const trySingleUrl = async (streamUrl, isSchemeRetry) => {
         if (!isActive()) return false;
         destroyPlayers();
         const { isDash, isTs, isDirectVideo, streamType, preferNativeHls } = detectStreamInfo(streamUrl);
         const schemeTag = `${isSchemeRetry ? ' (резерв)' : ''}${catchupTag}`;
 
-        // Вспомогательный запуск video.play() с авто-mute fallback при блокировке автозапуска.
         const tryPlay = async (engine, label, isFallback = false) => {
           if (!isActive()) return { ok: false, unsupported: false };
           const formatStatus = () => {
@@ -3730,6 +3430,7 @@
             return { ok: true, unsupported: false };
           } catch (err) {
             if (!isActive()) return { ok: false, unsupported: false };
+            if (err?.name === 'AbortError') return { ok: false, unsupported: false };
             logDiag(channel.name, { event: 'play-rejected', streamType, engine, label, url: streamUrl, errorName: err?.name, errorMessage: err?.message });
             if (allowAutoplayMuteFallback && !video.muted && err?.name !== 'NotSupportedError') {
               const userWantsSound = !Boolean(readJson(MUTE_STATE_KEY, false));
@@ -3750,9 +3451,8 @@
                 formatStatus();
                 return { ok: true, unsupported: false };
               } catch (mutedErr) {
-                logDiag(channel.name, { event: 'autoplay-muted-fallback-failed', streamType, engine, label, url: streamUrl, errorName: mutedErr?.name, errorMessage: mutedErr?.message });
+                if (mutedErr?.name !== 'AbortError') logDiag(channel.name, { event: 'autoplay-muted-fallback-failed', streamType, engine, label, url: streamUrl, errorName: mutedErr?.name, errorMessage: mutedErr?.message });
               } finally {
-                // Сбрасываем флаг с микрозадержкой, чтобы асинхронное событие volumechange от авто-mute не перезаписало выбор пользователя.
                 setTimeout(() => { isAutoMuteFallback = false; }, 0);
               }
             }
@@ -3760,7 +3460,6 @@
           }
         };
 
-        // Ветка DASH (.mpd) через Shaka Player.
         if (isDash) {
           if (!(window.shaka && shaka.Player.isBrowserSupported())) {
             logDiag(channel.name, { event: 'engine-unsupported', streamType, engine: 'Shaka Player', url: streamUrl });
@@ -3775,7 +3474,7 @@
               player.destroy().catch(() => {});
               return false;
             }
-            player.configure({ streaming: { retryParameters: { maxAttempts: 2, baseDelay: 250, backoffFactor: 1.5, fuzzFactor: 0.25, timeout: NATIVE_TIMEOUT_MS } } });
+            player.configure({ streaming: { retryParameters: { maxAttempts: 1, baseDelay: 250, backoffFactor: 1.5, fuzzFactor: 0.25, timeout: SHAKA_LOAD_TIMEOUT_MS } } });
             let fatalShaka = false;
             player.addEventListener('error', (ev) => {
               if (!isActive()) return;
@@ -3795,7 +3494,8 @@
           }
         }
 
-        // Резервная попытка запуска через нативный <video> с таймаутом и обработкой mediaError.
+        const canNativeHls = Boolean(video.canPlayType('application/vnd.apple.mpegurl') || video.canPlayType('application/x-mpegURL'));
+
         const runNativeAttempt = (label, fromEngine = null) => {
           if (fromEngine) {
             logDiag(channel.name, { event: 'engine-error-fallback', streamType, fromEngine, toEngine: 'Native <video>', url: streamUrl });
@@ -3823,7 +3523,6 @@
               logDiag(channel.name, { event: 'fallback-failed', streamType, engine: 'Native <video>', url: streamUrl, mediaErrorCode: video.error?.code });
               done(false);
             };
-            // Таймаут снимает оба обработчика, чтобы они не срабатывали уже на следующем канале.
             const timer = setTimeout(() => done(false), NATIVE_TIMEOUT_MS);
             video.addEventListener('playing', onPlaying, { once: true });
             video.addEventListener('error', onError, { once: true });
@@ -3836,7 +3535,6 @@
           });
         };
 
-        // Создаёт сессию HLS.js с ограниченными ретраями и fallback на Native <video> при фатальной ошибке или таймауте.
         const startHlsSession = (isFallback, onDone) => {
           if (!(window.Hls && Hls.isSupported())) return false;
           let resolved = false;
@@ -3864,7 +3562,6 @@
             fragLoadingMaxRetry: 1
           });
           hls = hlsInstance;
-          // Если MANIFEST_PARSED не приходит за отведённое время, освобождаем экземпляр и пробуем Native <video>.
           startupTimer = setTimeout(() => {
             if (resolved) return;
             if (!isActive() || hls !== hlsInstance) {
@@ -3872,7 +3569,7 @@
               return done(false);
             }
             cleanupInstance(hlsInstance);
-            if (isFallback) return done(false);
+            if (isFallback || !canNativeHls) return done(false);
             runNativeAttempt(`Нативный${schemeTag}`, 'HLS.js (таймаут)').then(done);
           }, HLS_SESSION_TIMEOUT_MS);
           hlsInstance.loadSource(streamUrl);
@@ -3905,7 +3602,7 @@
             });
             if (!data.fatal) return;
             cleanupInstance(hlsInstance);
-            if (isFallback) {
+            if (isFallback || !canNativeHls) {
               return done(false);
             }
             runNativeAttempt(`Нативный${schemeTag}`, 'HLS.js').then(done);
@@ -3913,9 +3610,8 @@
           return true;
         };
 
-        // Запускает HLS с учётом preferNativeHls (сначала нативный <video>, затем HLS.js при сбое/таймауте).
         const runHlsWithNativeFallback = () => {
-          if (preferNativeHls) {
+          if (preferNativeHls && canNativeHls) {
             logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'Native HLS', url: streamUrl });
             return new Promise((resolve) => {
               let settled = false;
@@ -3960,13 +3656,11 @@
           return runNativeAttempt(`Нативный${schemeTag}`);
         };
 
-        // Прямые видеофайлы (.mp4, .webm и т.п.) сразу запускаем через нативный <video>.
         if (isDirectVideo) {
           logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'Native <video>', url: streamUrl });
           return await runNativeAttempt(`Нативный${schemeTag}`);
         }
 
-        // Ветка MPEG-TS (.ts) через mpegts.js с откатом на нативный <video> при ошибке.
         if (isTs) {
           if (window.mpegts && mpegts.isSupported()) {
             logDiag(channel.name, { event: 'engine-selected', streamType, engine: 'mpegts.js', url: streamUrl });
@@ -4018,21 +3712,13 @@
         return await runHlsWithNativeFallback();
       };
 
-      // Быстрый проход по кандидатам + 1 повторный круг для нестабильных CDN (например, rutube), без 20+ сек ожидания.
-      const maxRounds = candidates.some(u => /bl\.rutube\.ru/i.test(u)) ? 2 : 1;
-      for (let round = 0; round < maxRounds; round++) {
-        for (let i = 0; i < candidates.length; i++) {
-          if (!isActive()) return;
-          const ok = await trySingleUrl(candidates[i], i > 0 || round > 0);
-          if (!isActive()) return;
-          if (ok) return;
-        }
-        if (round + 1 < maxRounds) {
-          await new Promise(r => setTimeout(r, CDN_RETRY_DELAY_MS));
-        }
+      for (let i = 0; i < candidates.length; i++) {
+        if (!isActive()) return;
+        const ok = await trySingleUrl(candidates[i], i > 0);
+        if (!isActive()) return;
+        if (ok) return;
       }
 
-      // Итоговое сообщение при неудаче всех попыток (с отдельной подсказкой по Mixed Content и внешнему плееру).
       if (isActive()) {
         const hasHttpCandidate = candidates.some((u) => /^http:\/\//i.test(u));
         const blockedByMixedContent = isHttpsPage() && hasHttpCandidate;
@@ -4051,7 +3737,6 @@
       }
     }
 
-    // Блок обработчиков кнопок, таймлайна архива, PiP, сортировки, фильтров и горячих клавиш
     const exitCatchupToLive = (focusBackToList = false) => {
       if (!currentChannel || !hasCatchup(currentChannel)) return false;
       if (currentCatchupOffsetSec <= 0) return false;
@@ -4078,7 +3763,6 @@
       catchupLabel.textContent = formatCatchupOffset(rawVal);
     });
 
-    // Переключает канал на delta шагов по текущему видимому списку (с закольцовкой).
     function stepChannel(delta) {
       if (!visibleChannels.length) return;
       if (!currentChannel) {
@@ -4091,7 +3775,6 @@
       playChannel(visibleChannels[nextIdx]);
     }
 
-    // Проверка поддержки Picture-in-Picture и обработчик переключения PiP.
     const pipBtn = $('pipBtn');
     const pipSupported = Boolean(document.pictureInPictureEnabled && video.requestPictureInPicture);
     pipBtn.disabled = !pipSupported;
@@ -4105,7 +3788,6 @@
     prevChannelBtn.addEventListener('click', () => stepChannel(-1));
     nextChannelBtn.addEventListener('click', () => stepChannel(1));
 
-    // Переключение сортировки: по алфавиту или в исходном порядке плейлиста.
     sortBtn.addEventListener('click', () => {
       sortAlphabetical = !sortAlphabetical;
       sortBtn.classList.toggle('sort-active', sortAlphabetical);
@@ -4114,13 +3796,11 @@
       showStatus(sortAlphabetical ? 'Сортировка: по алфавиту' : 'Сортировка: как в плейлисте');
     });
 
-    // Ручное обновление текущего плейлиста (EPG синхронизируется после применения нового списка).
     refreshBtn.addEventListener('click', () => {
       deadLogoHosts.clear();
       loadPlaylist({ isManual: true });
     });
 
-    // Скачивание текущего плейлиста в виде файла playlist.m3u (из памяти или повторным fetch).
     downloadBtn.addEventListener('click', async () => {
       const targetUrl = getActivePlaylistUrl();
       try {
@@ -4147,7 +3827,6 @@
       }
     });
 
-    // Открытие потока во внешнем плеере: на Android - intent:// с сохранением host/path/query, иначе копирование.
     externalPlayerBtn.addEventListener('click', () => {
       const urlToOpen = getActiveStreamUrl();
       if (!urlToOpen) return;
@@ -4168,21 +3847,18 @@
       copyTextSafe(urlToOpen, 'Ссылка скопирована для внешнего плеера');
     });
 
-    // Прямое открытие ссылки потока в новой вкладке.
     openDirectBtn.addEventListener('click', () => {
       if (!currentChannel) return;
       const urlToOpen = getActiveStreamUrl();
       window.open(urlToOpen, '_blank', 'noopener,noreferrer');
     });
 
-    // Копирование ссылки текущего канала в буфер обмена.
     copyBtn.addEventListener('click', () => {
       if (!currentChannel) return;
       const urlToCopy = getActiveStreamUrl();
       copyTextSafe(urlToCopy, 'Ссылка скопирована');
     });
 
-    // Живая фильтрация каналов при вводе текста и смене категории.
     const syncSearchClearBtn = () => clearSearchBtn?.classList.toggle('visible', Boolean(searchInput.value.trim()));
     searchInput.addEventListener('input', () => { syncSearchClearBtn(); renderChannels(); });
     clearSearchBtn?.addEventListener('click', () => {
@@ -4257,9 +3933,7 @@
     groupFilter.addEventListener('change', () => { syncGroupDropdownUI(); renderChannels(); });
     syncGroupDropdownUI();
 
-    // Глобальные горячие клавиши: Esc (закрытие окон/меню), / (фокус поиска), ↑/↓, F, M.
     document.addEventListener('keydown', (e) => {
-      // Помечаем режим навигации с пульта (D-pad / Android TV) для более заметного фокуса.
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'GoBack', 'BrowserBack'].includes(e.key) || [427, 428, 461].includes(e.keyCode)) {
         document.body.classList.add('tv-nav');
       }
@@ -4353,14 +4027,11 @@
         const idx = (parseInt(tvDigitBuffer, 10) || 1) - 1;
         tvDigitBuffer = '';
         if (visibleChannels[idx]) {
-          if (currentChannel && getChannelKey(currentChannel) !== getChannelKey(visibleChannels[idx])) {
-          }
           playChannel(visibleChannels[idx]);
         }
       }, TV_DIGIT_COMMIT_MS);
     }
 
-    // Диагностика обрыва уже запущенного потока (чтобы не оставлять ложный статус воспроизведения).
     video.addEventListener('error', () => {
       if (!currentChannel || !video.src) return;
       logDiag(currentChannel.name, {
@@ -4386,14 +4057,12 @@
       }
     });
 
-    // Сохраняем пользовательское переключение звука (клик по кнопке в плеере), не затирая его при временном авто-mute.
     video.addEventListener('volumechange', () => {
       if (isAutoMuteFallback) return;
       if (!video.muted) pendingUnmuteOnGesture = false;
       writeJson(MUTE_STATE_KEY, Boolean(video.muted));
     });
 
-    // Автоматически возвращаем звук при первом касании/клике/клавише, если браузер заблокировал автозапуск со звуком.
     const unlockSoundOnGesture = (ev) => {
       if (!pendingUnmuteOnGesture) return;
       if (ev && ev.type === 'keydown' && String(ev.key || '').toLowerCase() === 'm') return;
@@ -4430,17 +4099,14 @@
       }
     })();
 
-    // Блок EPG (XMLTV): кэш в памяти только для основного плейлиста; для остальных — временный разбор без долговременного сохранения
-    /** Ключ состояния EPG в localStorage. */
     const EPG_STATE_KEY = 'denismf_iptv_epg_state_v1';
-    /** Пауза (мс) перед повторной попыткой загрузки упавшего EPG URL. */
-    /** Источник EPG по умолчанию (компактный gzip-архив). */
-    const DEFAULT_EPG_URL = 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz';
+    const LEGACY_EPG_URL = 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz';
+    const DEFAULT_EPG_URL = 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/epg.xml';
     const savedEpgState = readJson(EPG_STATE_KEY, { enabled: false, customUrl: DEFAULT_EPG_URL, playlistUrl: '' });
     let epgEnabled = typeof savedEpgState.enabled === 'boolean' ? savedEpgState.enabled : false;
-    let epgCustomUrl = cleanUrl(savedEpgState.customUrl || DEFAULT_EPG_URL);
+    let epgCustomUrl = cleanUrl(!savedEpgState.customUrl || savedEpgState.customUrl === LEGACY_EPG_URL ? DEFAULT_EPG_URL : savedEpgState.customUrl);
     let epgPlaylistUrl = cleanUrl(savedEpgState.playlistUrl || '');
-    let epgProgramMap = new Map(); // normalizedChannelKey -> Array<{start, stop, title}>
+    let epgProgramMap = new Map();
     let epgLoadedLabel = '';
     let epgAbortController = null;
     let epgInFlightPromise = null;
@@ -4453,10 +4119,10 @@
       if (settings.showLogos) renderChannels();
     }
 
-    // In-memory EPG cache for primary and last secondary playlist (no localStorage bloat).
     let primaryEpgMemoryCache = null;
     let secondaryEpgMemoryCache = null;
     const getEpgSlotKey = (src = activeSource || playlistSource) => (isPrimarySource(src) ? 'primary' : 'secondary');
+    const epgSlotName = (slot) => (slot === 'secondary' ? 'дополнительный' : 'основной');
 
     function cloneProgramMap(srcMap) {
       const out = new Map();
@@ -4469,17 +4135,8 @@
         }
       }
       out.__progCount = Number(srcMap.__progCount) || progCount;
+      out.__maxStop = Number(srcMap.__maxStop) || 0;
       return out;
-    }
-
-    function collectMatchedTvgIds(map) {
-      const ids = getPlaylistTvgIdSet();
-      if (!ids.size || !map || typeof map.has !== 'function') return [];
-      const matched = [];
-      for (const id of ids) {
-        if (map.has(id)) matched.push(id);
-      }
-      return matched;
     }
 
     function mergeProgramMaps(baseMap, extraMap) {
@@ -4492,16 +4149,22 @@
         }
       }
       let totalProg = 0;
+      let maxStop = 0;
       for (const arr of out.values()) {
-        if (Array.isArray(arr)) totalProg += arr.length;
+        if (!Array.isArray(arr)) continue;
+        totalProg += arr.length;
+        for (const p of arr) {
+          const stopVal = Number(p && p.stop) || 0;
+          if (stopVal > maxStop) maxStop = stopVal;
+        }
       }
       out.__progCount = totalProg;
+      out.__maxStop = maxStop;
       return out;
     }
 
-    function saveEpgSlotCache(slot, { url = '', playlistKey = '', label = '', map = epgProgramMap, savedAt = Date.now() } = {}) {
+    function saveEpgSlotCache(slot, { url = '', playlistKey = '', label = '', map = epgProgramMap, savedAt = Date.now(), matchedCount = 0 } = {}) {
       if (slot !== 'primary' && slot !== 'secondary') return;
-      const coveredTvgIds = collectMatchedTvgIds(map);
       const progCount = Number(map?.__progCount) || Array.from(map.values()).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
       const entry = {
         slot,
@@ -4509,7 +4172,7 @@
         playlistKey: String(playlistKey || ''),
         label: String(label || ''),
         savedAt: Number(savedAt) || Date.now(),
-        tvgIds: coveredTvgIds,
+        matchedCount: Number(matchedCount) || 0,
         progCount,
         map: cloneProgramMap(map)
       };
@@ -4522,15 +4185,15 @@
       const normExpected = cleanUrl(expectedUrl);
       const mem = slot === 'primary' ? primaryEpgMemoryCache : secondaryEpgMemoryCache;
       if (!mem || !mem.map || !mem.map.size) return null;
-      // For secondary also check playlistKey when provided
       if (expectedPlaylistKey && mem.playlistKey && mem.playlistKey !== expectedPlaylistKey) return null;
       const urlOk = !normExpected || !mem.url || mem.url === normExpected;
-      const fresh = (Date.now() - (mem.savedAt || 0)) < EPG_TTL_MS;
-      if (!urlOk || (!fresh && !allowExpired)) return null;
+      const now = Date.now();
+      const fresh = (now - (mem.savedAt || 0)) < EPG_TTL_MS;
+      const coversNow = (Number(mem.map.__maxStop) || 0) > now;
+      if (!urlOk || !coversNow || (!fresh && !allowExpired)) return null;
       const cloned = cloneProgramMap(mem.map);
       const progCount = Number(mem.progCount) || Number(cloned.__progCount) || 0;
-      const tvgIds = Array.isArray(mem.tvgIds) ? mem.tvgIds.slice() : collectMatchedTvgIds(cloned);
-      return { ...mem, tvgIds, progCount, map: cloned, fromMemory: true };
+      return { ...mem, progCount, map: cloned, fromMemory: true };
     }
 
     function clearEpgSlotCache(slot) {
@@ -4556,8 +4219,9 @@
         }
         epgUrlInput.placeholder = 'https://.../epg.xml[.gz] (опционально)';
       }
+      const clearBtn = $('epgClearBtn');
+      if (clearBtn && epgUrlInput) clearBtn.hidden = !String(epgUrlInput.value || '').trim();
       if (!epgProgramMap.size) {
-        const activeEpg = epgCustomUrl || epgPlaylistUrl;
         if (epgLastError) {
           setEpgStatusNote(`EPG: ${epgLastError}`);
         } else {
@@ -4574,23 +4238,125 @@
     };
 
     const normalizeEpgKey = (str) => normalizeTvgId(str);
-    const getEpgAliases = (raw) => getExactEpgKeys(raw);
 
-    const pickProgramTitle = (titleEntries) => {
-      let pickedTitle = '';
-      let pickedLang = '';
-      for (const { text, lang } of titleEntries) {
-        if (!text) continue;
-        const normLang = String(lang || '').toLowerCase().trim();
-        const isRu = normLang.startsWith('ru') || /[а-яё]/i.test(text);
-        if (!pickedTitle || (isRu && !(pickedLang.startsWith('ru') || /[а-яё]/i.test(pickedTitle)))) {
-          pickedTitle = text;
-          pickedLang = normLang || (isRu ? 'ru' : '');
-          if (isRu) break;
+    const normalizeChannelName = (raw) => String(raw || '')
+      .toLowerCase()
+      .replace(/ё/g, 'е')
+      .replace(/\[[^\]]*\]/g, ' ')
+      .replace(/\b(fhd|uhd|hd|4k|hevc|h265|h\.?265|orig)\b/g, ' ')
+      .replace(/[^0-9a-zа-я+]+/g, ' ')
+      .trim();
+
+    const getChannelNameKeys = (raw) => {
+      const norm = normalizeChannelName(raw);
+      return norm.length >= 3 ? [norm] : [];
+    };
+
+    function buildPlaylistNameToTvgMap() {
+      const out = new Map();
+      if (!Array.isArray(channels)) return out;
+      for (const ch of channels) {
+        const tvgId = normalizeTvgId(ch && ch.tvgId);
+        if (!tvgId) continue;
+        for (const key of getChannelNameKeys(ch && ch.name)) {
+          if (key && !out.has(key)) out.set(key, tvgId);
         }
       }
-      return { title: pickedTitle, lang: pickedLang };
-    };
+      return out;
+    }
+
+    function loadEpgIdMap(sourceUrl, playlistTvgIds) {
+      const raw = readJson(EPG_ID_MAP_KEY, null);
+      if (!raw || typeof raw !== 'object' || !raw.entries || typeof raw.entries !== 'object') return null;
+      const savedAt = Number(raw.savedAt) || 0;
+      if (!savedAt || (Date.now() - savedAt) > EPG_ID_MAP_TTL_MS) return null;
+      const target = cleanUrl(sourceUrl);
+      if (target && raw.url && cleanUrl(raw.url) !== target) return null;
+      const index = new Map();
+      const tvgIds = new Set();
+      for (const [tvgRaw, epgRaw] of Object.entries(raw.entries)) {
+        const tvgId = normalizeTvgId(tvgRaw);
+        const epgId = String(epgRaw || '').trim().toLowerCase();
+        if (!tvgId || !epgId || tvgId === epgId) continue;
+        const list = index.get(epgId) || [];
+        if (!list.includes(tvgId)) list.push(tvgId);
+        index.set(epgId, list);
+        tvgIds.add(tvgId);
+      }
+      if (!index.size) return null;
+      if (playlistTvgIds && playlistTvgIds.size) {
+        let covered = 0;
+        for (const id of playlistTvgIds) if (tvgIds.has(id)) covered++;
+        if (covered < playlistTvgIds.size * EPG_ID_MAP_MIN_COVERAGE) return null;
+      }
+      return { index, tvgIds, savedAt };
+    }
+
+    function saveEpgIdMap(sourceUrl, entries) {
+      const out = {};
+      let count = 0;
+      for (const [tvgRaw, epgRaw] of Object.entries(entries || {})) {
+        const tvgId = normalizeTvgId(tvgRaw);
+        const epgId = String(epgRaw || '').trim().toLowerCase();
+        if (!tvgId || !epgId || tvgId === epgId) continue;
+        out[tvgId] = epgId;
+        count++;
+      }
+      if (!count || !cleanUrl(sourceUrl)) return;
+      const saved = writeJson(EPG_ID_MAP_KEY, { url: cleanUrl(sourceUrl), savedAt: Date.now(), entries: out });
+      if (!saved) return;
+      appLog('info', 'EPG', `Сопоставление tvg-id и ID канала сохранено: ${count} связей`);
+    }
+
+    function buildEpgAliasIndex(xmlText, playlistNameKeys) {
+      const index = new Map();
+      if (!playlistNameKeys || !playlistNameKeys.size) return index;
+      const channelRe = /<channel\b([^>]*)>([\s\S]*?)<\/channel>/gi;
+      const idNames = new Map();
+      let m;
+      while ((m = channelRe.exec(xmlText)) !== null) {
+        const idMatch = (m[1] || '').match(/\bid="([^"]+)"/i);
+        const id = idMatch ? idMatch[1].trim().toLowerCase() : '';
+        if (!id) continue;
+        const set = idNames.get(id) || new Set();
+        const dnRe = /<display-name[^>]*>([\s\S]*?)<\/display-name>/gi;
+        let dm;
+        while ((dm = dnRe.exec(m[2] || '')) !== null) {
+          const key = normalizeChannelName(decodeXmlEntities((dm[1] || '').replace(/<[^>]+>/g, '').trim()));
+          if (key.length >= 3) set.add(key);
+        }
+        if (set.size) idNames.set(id, set);
+      }
+      const nameIds = new Map();
+      for (const [id, names] of idNames) {
+        for (const n of names) {
+          const owners = nameIds.get(n) || new Set();
+          owners.add(id);
+          nameIds.set(n, owners);
+        }
+      }
+      for (const [id, names] of idNames) {
+        const extra = [];
+        for (const n of names) {
+          const owners = nameIds.get(n);
+          if (playlistNameKeys.has(n) && owners && owners.size === 1) extra.push(n);
+        }
+        if (extra.length) index.set(id, extra);
+      }
+      return index;
+    }
+
+    function buildPlaylistNameKeySet() {
+      const set = new Set();
+      if (Array.isArray(channels)) {
+        for (const ch of channels) {
+          getChannelNameKeys(ch && ch.name).forEach(k => set.add(k));
+        }
+      }
+      return set;
+    }
+
+;
 
     const loadDeadEpgMap = () => {
       const raw = readJson(EPG_DEAD_URLS_KEY, {});
@@ -4645,19 +4411,23 @@
 
     function parseXmltvDate(raw) {
       if (!raw) return 0;
-      const m = String(raw).trim().match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?\s*([+-]\d{4}|Z)?$/);
+      const m = String(raw).trim().match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?\s*(Z|[+-]\d{2}:?\d{2})?$/);
       if (!m) return 0;
       const [, Y, M, D, h, min, s = '00', tz] = m;
-      let iso = `${Y}-${M}-${D}T${h}:${min}:${s}`;
-      if (!tz || tz === 'Z') iso += 'Z';
-      else iso += `${tz.slice(0, 3)}:${tz.slice(3)}`;
-      const ms = Date.parse(iso);
-      return Number.isNaN(ms) ? 0 : ms;
+      const mo = +M, d = +D, hh = +h, mi = +min, ss = +s;
+      if (mo < 1 || mo > 12 || d < 1 || d > 31 || hh > 23 || mi > 59 || ss > 60) return 0;
+      let ms = Date.UTC(+Y, mo - 1, d, hh, mi, Math.min(ss, 59));
+      if (tz && tz !== 'Z') {
+        const sign = tz[0] === '-' ? -1 : 1;
+        const digits = tz.replace(/\D/g, '');
+        const oh = +digits.slice(0, 2);
+        const om = +(digits.slice(2, 4)) || 0;
+        ms -= sign * (oh * 60 + om) * 60000;
+      }
+      return Number.isFinite(ms) ? ms : 0;
     }
 
     async function streamParseXmltvResponse(res, fallbackUrl = '') {
-      // Полная загрузка надёжнее потокового gzip: стрим часто обрывается на 10–15 МБ
-      // и молча отдаёт сотни передач вместо десятков тысяч.
       const buf = await res.arrayBuffer();
       if (buf.byteLength > EPG_MAX_BYTES * EPG_FILE_MAX_MULTIPLIER) {
         throw new Error(`EPG слишком большой (${(buf.byteLength / (1024 * 1024)).toFixed(1)} МБ)`);
@@ -4675,199 +4445,9 @@
       }
       appLog('info', 'EPG', `Текст готов: ${(xmlText.length / (1024 * 1024)).toFixed(2)} МБ, парсим...`);
       setEpgStatusNote(`EPG: разбор ${(xmlText.length / (1024 * 1024)).toFixed(1)} МБ...`);
-      return parseXmltvText(xmlText);
-
-      
-      const body = res.body;
-      const reader = body.getReader();
-      const isGzUrl = /\.gz($|[?#])/i.test(fallbackUrl || res.url || '');
-      let gzipChecked = false;
-
-      const playlistTvgIds = getPlaylistTvgIdSet();
-      const useTvgIdFilter = playlistTvgIds.size > 0;
-      const chKeysById = new Map();
-      const map = new Map();
-      let progCount = 0;
-      const now = Date.now();
-      const minKeep = now - EPG_WINDOW_PAST_MS;
-      const maxKeep = now + EPG_WINDOW_FUTURE_MS;
-
-      let decoder = new TextDecoder('utf-8', { fatal: false });
-      let carry = '';
-      let sawTv = false;
-      let totalBytes = 0;
-      let nextLogBytes = EPG_LOG_STEP_BYTES;
-      const logDecompressProgress = () => {
-        if (totalBytes >= nextLogBytes) {
-          appLog('info', 'EPG', `Распаковка/разбор: ${(totalBytes / (1024 * 1024)).toFixed(2)} МБ, передач=${progCount}, ключей=${map.size}`);
-          setEpgStatusNote(`EPG: разбор ${(totalBytes / (1024 * 1024)).toFixed(1)} МБ (${progCount} пер.)`);
-          nextLogBytes += EPG_LOG_STEP_BYTES;
-        }
-      };
-
-      const processChunkText = (chunkText) => {
-        const data = carry + chunkText;
-        if (!sawTv && /<tv[\s>]/i.test(data)) sawTv = true;
-
-        // Разбираем завершённые <channel ...>...</channel>
-        let chIdx = 0;
-        let lastChEnd = 0;
-        while ((chIdx = data.indexOf('<channel', chIdx)) !== -1) {
-          const chEnd = data.indexOf('</channel>', chIdx);
-          if (chEnd === -1) break;
-          const block = data.slice(chIdx, chEnd + 10);
-          const idMatch = block.match(/id="([^"]+)"/i);
-          if (idMatch) {
-            const id = idMatch[1].trim();
-            const idNorm = normalizeTvgId(id);
-            if (idNorm) chKeysById.set(id, [idNorm]);
-          }
-          chIdx = chEnd + 10;
-          lastChEnd = chIdx;
-        }
-
-        // Разбираем завершённые <programme ...>...</programme>
-        let pIdx = 0;
-        let lastPEnd = 0;
-        while ((pIdx = data.indexOf('<programme', pIdx)) !== -1) {
-          const pEnd = data.indexOf('</programme>', pIdx);
-          if (pEnd === -1) break;
-          const block = data.slice(pIdx, pEnd + 12);
-          const chMatch = block.match(/channel="([^"]+)"/i);
-          const chId = chMatch ? chMatch[1].trim() : '';
-          const chIdLow = chId.toLowerCase();
-          const mapped = chKeysById.get(chId);
-          const rawKeys = useTvgIdFilter ? (playlistTvgIds.has(chIdLow) ? [chIdLow] : []) : getEpgAliases(chId);
-          if (!useTvgIdFilter || mapped || rawKeys.length) {
-            const startMatch = block.match(/start="([^"]+)"/i);
-            const stopMatch = block.match(/stop="([^"]+)"/i);
-            const start = parseXmltvDate(startMatch ? startMatch[1] : '');
-            const stop = parseXmltvDate(stopMatch ? stopMatch[1] : '');
-            if (!(stop && stop < minKeep) && !(!stop && start && start < minKeep - EPG_NO_STOP_GRACE_MS) && !(start && start > maxKeep)) {
-              const titleMatches = [...block.matchAll(/<title([^>]*)>([\s\S]*?)<\/title>/gi)];
-              let pickedTitle = '';
-              let pickedLang = '';
-              for (const tm of titleMatches) {
-                const attrs = tm[1] || '';
-                const lm = attrs.match(/\blang="([^"]*)"/i);
-                const lang = lm ? lm[1].toLowerCase().trim() : '';
-                const text = decodeXmlEntities(tm[2].replace(/<[^>]+>/g, '').trim());
-                if (!text) continue;
-                const isRu = lang.startsWith('ru') || /[а-яё]/i.test(text);
-                if (!pickedTitle || (isRu && !(pickedLang.startsWith('ru') || /[а-яё]/i.test(pickedTitle)))) {
-                  pickedTitle = text;
-                  pickedLang = lang || (isRu ? 'ru' : '');
-                  if (isRu) break;
-                }
-              }
-              const title = pickedTitle;
-              if (title) {
-                const keys = new Set(rawKeys);
-                if (mapped) mapped.forEach(k => keys.add(k));
-                const item = { start, stop, title, lang: pickedLang };
-                keys.forEach(k => {
-                  if (!k) return;
-                  const arr = map.get(k) || [];
-                  arr.push(item);
-                  map.set(k, arr);
-                });
-                progCount++;
-              }
-            }
-          }
-          pIdx = pEnd + 12;
-          lastPEnd = pIdx;
-        }
-
-        const cut = Math.max(lastChEnd, lastPEnd);
-        if (cut > 0) {
-          carry = data.slice(cut);
-        } else {
-          // Держим хвост не больше 64 КБ, чтобы не копить мегабайты
-          carry = data.length > EPG_STREAM_CARRY_MAX_BYTES ? data.slice(-EPG_STREAM_CARRY_MAX_BYTES) : data;
-        }
-      };
-
-      // Определяем gzip по первым байтам и корректно ждём оба потока (запись + чтение).
-      let streamError = null;
-      const first = await reader.read();
-      if (!first.done && first.value) {
-        totalBytes += first.value.byteLength;
-        const b = first.value;
-        const isGzMagic = b.byteLength >= 2 && b[0] === 0x1f && b[1] === 0x8b;
-        gzipChecked = true;
-        appLog('info', 'EPG', `Поток получен: firstBytes=${b.byteLength}, magicGz=${isGzMagic}, urlGz=${isGzUrl}, DecompressionStream=${typeof DecompressionStream === 'function'}`);
-        if ((isGzMagic || isGzUrl) && typeof DecompressionStream === 'function') {
-          const ds = new DecompressionStream('gzip');
-          const writer = ds.writable.getWriter();
-          const pumpWrite = (async () => {
-            try {
-              await writer.ready;
-              await writer.write(b);
-              while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                totalBytes += value.byteLength;
-                if (totalBytes > EPG_MAX_BYTES) {
-                  try { await writer.abort(new Error('EPG слишком большой')); } catch {}
-                  return;
-                }
-                await writer.ready;
-                await writer.write(value);
-              }
-              await writer.ready;
-              await writer.close();
-            } catch (err) {
-              streamError = err;
-              try { await writer.abort(err); } catch {}
-            }
-          })();
-          const readDec = (async () => {
-            const decReader = ds.readable.getReader();
-            try {
-              while (true) {
-                const { done, value } = await decReader.read();
-                if (done) break;
-                processChunkText(decoder.decode(value, { stream: true }));
-                logDecompressProgress();
-              }
-            } catch (err) {
-              if (!streamError) streamError = err;
-            } finally {
-              try { decReader.releaseLock(); } catch {}
-            }
-          })();
-          await Promise.allSettled([pumpWrite, readDec]);
-        } else {
-          if ((isGzMagic || isGzUrl) && typeof DecompressionStream !== 'function') {
-            appLog('warn', 'EPG', 'Архив .gz не поддерживается DecompressionStream в этом браузере - пробуем как текст');
-          }
-          processChunkText(decoder.decode(b, { stream: true }));
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            totalBytes += value.byteLength;
-            if (totalBytes > EPG_MAX_BYTES) break;
-            processChunkText(decoder.decode(value, { stream: true }));
-                logDecompressProgress();
-          }
-        }
-      }
-      processChunkText(decoder.decode());
-      if (!sawTv && !map.size) {
-        throw new Error(streamError?.message || 'Ответ не похож на XMLTV');
-      }
-      if (streamError && progCount < EPG_PARTIAL_OK_MIN_PROGRAMS && totalBytes < EPG_PARTIAL_OK_MIN_BYTES) {
-        throw streamError;
-      }
-      map.__progCount = progCount;
-      map.__streamError = streamError ? (streamError.message || String(streamError)) : '';
-      map.__totalBytes = totalBytes;
-      map.__gzipChecked = gzipChecked;
-      return map;
+      return parseXmltvText(xmlText, { sourceUrl: fallbackUrl || res.url || '' });
     }
 
-    let playlistTvgIdList = [];
     let playlistTvgIdSet = new Set();
 
     function rebuildPlaylistTvgIds(list = channels) {
@@ -4881,7 +4461,6 @@
           ordered.push(id);
         }
       }
-      playlistTvgIdList = ordered;
       playlistTvgIdSet = seen;
       window.__iptvPlaylistTvgIds = ordered;
       return seen;
@@ -4894,40 +4473,28 @@
       return playlistTvgIdSet;
     }
 
-    let primaryKeysCache = null;
-    function getPrimaryPlaylistKeysSet() {
-      if (activeSource && isPrimarySource(activeSource) && channels.length) {
-        const keys = new Set();
-        for (const ch of channels) {
-          for (const k of getEpgAliases(ch?.tvgId)) keys.add(k);
-          for (const k of getEpgAliases(ch?.name)) keys.add(k);
+
+    function finalizeProgramMap(map) {
+      let maxStop = 0;
+      for (const [k, arr] of map.entries()) {
+        if (!k || !Array.isArray(arr) || !arr.length) continue;
+        arr.sort((a, b) => (a.start || 0) - (b.start || 0));
+        for (let i = 0; i < arr.length; i++) {
+          if (!arr[i].stop && arr[i].start) {
+            const next = arr[i + 1];
+            arr[i].stop = (next && next.start > arr[i].start) ? next.start : (arr[i].start + 30 * 60000);
+          }
+          const stopVal = Number(arr[i].stop) || 0;
+          if (stopVal > maxStop) maxStop = stopVal;
         }
-        return keys;
+        map.set(k, arr);
       }
-      const store = readPlaylistCacheStore();
-      const primaryText = store.primary?.text || '';
-      if (!primaryText) {
-        primaryKeysCache = null;
-        return new Set();
-      }
-      if (primaryKeysCache && primaryKeysCache.text === primaryText) {
-        return primaryKeysCache.keys;
-      }
-      const keys = new Set();
-      const parsedPrimary = parseM3U(primaryText);
-      if (parsedPrimary && parsedPrimary.valid) {
-        for (const ch of parsedPrimary.channels) {
-          for (const k of getEpgAliases(ch?.tvgId)) keys.add(k);
-          // только tvg-id, без имён
-        }
-      }
-      primaryKeysCache = { text: primaryText, keys };
-      return keys;
+      map.__maxStop = maxStop;
+      return map;
     }
 
-    function parseXmltvText(xmlText) {
+    function parseXmltvText(xmlText, { sourceUrl = '' } = {}) {
       if (typeof xmlText !== 'string' || !xmlText.trim()) throw new Error('Пустой EPG');
-      // 100 МБ текста — практический потолок для мобильных; DOMParser на 80+ МБ часто падает
       const hardLimit = Math.max(EPG_MAX_BYTES, 100 * 1024 * 1024);
       if (xmlText.length > hardLimit) throw new Error(`XMLTV слишком большой (>${Math.round(hardLimit / (1024 * 1024))} МБ)`);
       const cleanXml = xmlText.replace(/^\uFEFF/, '');
@@ -4935,34 +4502,59 @@
 
       const playlistTvgIds = getPlaylistTvgIdSet();
       const useTvgIdFilter = playlistTvgIds.size > 0;
+      const nameToTvgId = buildPlaylistNameToTvgMap();
+      const savedIdMap = useTvgIdFilter ? loadEpgIdMap(sourceUrl, playlistTvgIds) : null;
+      const savedIndex = savedIdMap ? savedIdMap.index : null;
+      const needNameScan = !savedIndex || !Array.isArray(channels) || channels.some(ch => !normalizeTvgId(ch && ch.tvgId));
+      const playlistNameKeys = needNameScan ? buildPlaylistNameKeySet() : new Set();
+      const aliasIndex = needNameScan ? buildEpgAliasIndex(cleanXml, playlistNameKeys) : new Map();
+      const idMapEntries = {};
+      if (savedIndex) {
+        appLog('info', 'EPG', `Использую сохранённое сопоставление tvg-id и ID канала: ${savedIdMap.tvgIds.size} каналов`);
+      }
+      const keysForEpgChannel = (rawId) => {
+        const low = String(rawId || '').trim().toLowerCase();
+        if (!low || !useTvgIdFilter) return [];
+        if (playlistTvgIds.has(low)) return [low];
+        const out = new Set();
+        const fromSaved = savedIndex ? savedIndex.get(low) : null;
+        if (fromSaved && fromSaved.length) {
+          fromSaved.forEach(k => out.add(k));
+        } else {
+          const aliasKeys = aliasIndex.get(low);
+          if (aliasKeys && aliasKeys.length) {
+            for (const nameKey of aliasKeys) {
+              out.add(nameKey);
+              const tvgId = nameToTvgId.get(nameKey);
+              if (tvgId) out.add(tvgId);
+            }
+          }
+        }
+        const result = Array.from(out);
+        for (const key of result) {
+          if (playlistTvgIds.has(key) && key !== low && !idMapEntries[key]) idMapEntries[key] = low;
+        }
+        return result;
+      };
       const now = Date.now();
       const minKeep = now - EPG_WINDOW_PAST_MS;
       const maxKeep = now + EPG_WINDOW_FUTURE_MS;
       const map = new Map();
       let progCount = 0;
 
-      // Для больших файлов DOMParser ненадёжен — разбор через regex по блокам
       const useDom = cleanXml.length < 12 * 1024 * 1024;
       if (useDom) {
         const doc = new DOMParser().parseFromString(cleanXml, 'application/xml');
         if (doc.querySelector('parsererror')) throw new Error('Ошибка разбора XML');
-        const chKeysById = new Map();
-        doc.querySelectorAll('channel').forEach(chEl => {
-          const id = (chEl.getAttribute('id') || '').trim();
-          if (!id) return;
-          const idNorm = normalizeTvgId(id);
-          if (!useTvgIdFilter || playlistTvgIds.has(idNorm)) {
-            if (idNorm) chKeysById.set(id, [idNorm]);
-          }
-        });
         doc.querySelectorAll('programme').forEach(pEl => {
           const chId = (pEl.getAttribute('channel') || '').trim();
           const chIdLow = chId.toLowerCase();
-          const mapped = chKeysById.get(chId);
-          const rawKeys = useTvgIdFilter ? (playlistTvgIds.has(chIdLow) ? [chIdLow] : []) : [normalizeEpgKey(chId), chIdLow].filter(Boolean);
-          if (useTvgIdFilter && !mapped && !rawKeys.length) return;
+          const mapped = keysForEpgChannel(chId);
+          const rawKeys = useTvgIdFilter ? [] : [normalizeEpgKey(chId), chIdLow].filter(Boolean);
+          if (useTvgIdFilter && !mapped.length) return;
           const start = parseXmltvDate(pEl.getAttribute('start'));
           const stop = parseXmltvDate(pEl.getAttribute('stop'));
+          if (!start && !stop) return;
           if (stop && stop < minKeep) return;
           if (!stop && start && start < minKeep - EPG_NO_STOP_GRACE_MS) return;
           if (start && start > maxKeep) return;
@@ -4979,17 +4571,17 @@
           }
           if (!title) return;
           const keys = new Set(rawKeys);
-          if (mapped) mapped.forEach(k => keys.add(k));
+          mapped.forEach(k => keys.add(k));
           const item = { start, stop, title, lang };
           keys.forEach(k => { if (!k) return; const arr = map.get(k) || []; arr.push(item); map.set(k, arr); });
           progCount++;
         });
         map.__progCount = progCount;
+        if (useTvgIdFilter) saveEpgIdMap(sourceUrl, idMapEntries);
         appLog('info', 'EPG', `Разбор завершён (DOMParser): передач=${progCount}, ключей=${map.size}`);
-        return map;
+        return finalizeProgramMap(map);
       }
 
-      // Regex path for large XMLTV (filters by playlist tvg-id during scan)
       let lastLog = 0;
       const reProg = /<programme\b([^>]*)>([\s\S]*?)<\/programme>/gi;
       let m;
@@ -4999,11 +4591,14 @@
         const chMatch = attrs.match(/\bchannel="([^"]+)"/i);
         const chId = chMatch ? chMatch[1].trim() : '';
         const chIdLow = chId.toLowerCase();
-        if (useTvgIdFilter && !playlistTvgIds.has(chIdLow)) continue;
+        const mapped = keysForEpgChannel(chId);
+        const rawKeys = useTvgIdFilter ? [] : [normalizeEpgKey(chId), chIdLow].filter(Boolean);
+        if (useTvgIdFilter && !mapped.length) continue;
         const startMatch = attrs.match(/\bstart="([^"]+)"/i);
         const stopMatch = attrs.match(/\bstop="([^"]+)"/i);
         const start = parseXmltvDate(startMatch ? startMatch[1] : '');
         const stop = parseXmltvDate(stopMatch ? stopMatch[1] : '');
+        if (!start && !stop) continue;
         if (stop && stop < minKeep) continue;
         if (!stop && start && start < minKeep - EPG_NO_STOP_GRACE_MS) continue;
         if (start && start > maxKeep) continue;
@@ -5023,9 +4618,10 @@
           }
         }
         if (!title) continue;
-        const arr = map.get(chIdLow) || [];
-        arr.push({ start, stop, title, lang });
-        map.set(chIdLow, arr);
+        const item = { start, stop, title, lang };
+        const rxKeys = new Set(rawKeys);
+        mapped.forEach(k => rxKeys.add(k));
+        rxKeys.forEach(k => { if (!k) return; const arr = map.get(k) || []; arr.push(item); map.set(k, arr); });
         progCount++;
         if (progCount - lastLog >= 5000) {
           lastLog = progCount;
@@ -5033,15 +4629,43 @@
         }
       }
       map.__progCount = progCount;
+      if (useTvgIdFilter) saveEpgIdMap(sourceUrl, idMapEntries);
       appLog('info', 'EPG', `Разбор завершён (regex): передач=${progCount}, ключей=${map.size}`);
-      return map;
+      return finalizeProgramMap(map);
+    }
+
+    function formatEpgMoment(ts) {
+      const value = Number(ts) || 0;
+      if (!value) return '';
+      const d = new Date(value);
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function epgCoverageNote() {
+      const maxStop = Number(epgProgramMap.__maxStop) || 0;
+      if (!maxStop) return '';
+      const label = formatEpgMoment(maxStop);
+      return maxStop <= Date.now() ? ` • источник устарел (до ${label})` : ` • данные до ${label}`;
+    }
+
+    function countCurrentEpgChannels() {
+      if (!epgProgramMap.size) return 0;
+      let count = 0;
+      for (const ch of channels) {
+        const info = getCurrentEpgInfo(ch);
+        if (info && !info.isNext && !info.stale) count++;
+      }
+      return count;
     }
 
     function getCurrentEpgInfo(ch) {
       if (!epgEnabled || !epgProgramMap.size || !ch) return null;
       const rawTvgId = normalizeTvgId(ch.tvgId);
-      if (!rawTvgId) return null;
-      const candidateKeys = getExactEpgKeys(rawTvgId);
+      const candidateKeys = Array.from(new Set([
+        ...getExactEpgKeys(rawTvgId),
+        ...getChannelNameKeys(ch.name)
+      ]));
       if (!candidateKeys.length) return null;
       const now = Date.now();
       let bestActive = null;
@@ -5051,7 +4675,7 @@
         const list = epgProgramMap.get(key);
         if (!list || !list.length) continue;
         const active = list
-          .filter(p => (!p.start || p.start <= now) && (!p.stop || p.stop > now))
+          .filter(p => p.start && p.start <= now && (!p.stop || p.stop > now))
           .sort((a, b) => (b.start || 0) - (a.start || 0));
         if (active.length) {
           const ruHit = active.find(p => (p.lang || '').startsWith('ru') || /[а-яё]/i.test(p.title || ''));
@@ -5069,16 +4693,19 @@
             bestNext = upcoming[0];
           }
           const past = list
-            .filter(p => (p.stop || p.start || 0) <= now && (p.stop || p.start))
+            .filter(p => {
+              const end = p.stop || p.start || 0;
+              return end && end <= now && (now - end) <= EPG_STALE_GRACE_MS;
+            })
             .sort((a, b) => (b.stop || b.start || 0) - (a.stop || a.start || 0));
           if (past.length && (!bestPast || (past[0].stop || past[0].start) > (bestPast.stop || bestPast.start))) {
             bestPast = past[0];
           }
         }
       }
-      if (bestActive) return { title: bestActive.title, isNext: false, stale: false };
-      if (bestNext) return { title: bestNext.title, isNext: true, stale: false };
-      if (bestPast) return { title: bestPast.title, isNext: false, stale: true };
+      if (bestActive) return { title: bestActive.title, start: bestActive.start, stop: bestActive.stop, isNext: false, stale: false };
+      if (bestNext) return { title: bestNext.title, start: bestNext.start, stop: bestNext.stop, isNext: true, stale: false };
+      if (bestPast) return { title: bestPast.title, start: bestPast.start, stop: bestPast.stop, isNext: false, stale: true };
       return null;
     }
 
@@ -5094,7 +4721,7 @@
         .filter(ch => !getCurrentEpgInfo(ch))
         .map(ch => {
           const rawId = normalizeTvgId(ch.tvgId);
-          const tried = rawId ? getExactEpgKeys(rawId) : getExactEpgKeys(ch.name);
+          const tried = Array.from(new Set([...getExactEpgKeys(rawId), ...getChannelNameKeys(ch.name)]));
           return { name: ch.name, tvgId: ch.tvgId, group: ch.group, tried };
         });
       const progCount = Number(epgProgramMap.__progCount) || 0;
@@ -5123,6 +4750,7 @@
       appLog('info', 'EPG', `Распарсено (${meta.source || 'epg'}, slot=${meta.slot || '?'}): передач ${progCount}, ключей ${epgProgramMap.size}, совпало ${channels.length - unmatched.length}/${channels.length}`, {
         url: meta.url || epgLoadedLabel,
         durationMs: meta.durationMs ?? null,
+        dataUntil: Number(epgProgramMap.__maxStop) ? new Date(Number(epgProgramMap.__maxStop)).toISOString() : '',
         unmatchedCount: unmatched.length,
         unmatchedExamples: unmatched.slice(0, 20)
       });
@@ -5185,8 +4813,8 @@
           epgLoadedLabel = label || 'Локальный XMLTV';
           epgLastError = '';
           const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
-        logUnmatchedEpgChannels();
-          setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • каналов: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
+          logUnmatchedEpgChannels();
+          setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • совпало: ${matched}/${channels.length} • сейчас: ${countCurrentEpgChannels()}${epgCoverageNote()}`);
           refreshChannelEpgLabels();
           showStatus(`EPG загружен (${epgLoadedLabel}, совпало ${matched})`);
         } catch (err) {
@@ -5205,25 +4833,25 @@
       const deadMap = loadDeadEpgMap();
       if (!isManual && deadMap.has(target)) {
         const minsLeft = Math.max(1, Math.ceil((deadMap.get(target) + EPG_DEAD_TTL_MS - Date.now()) / MS_PER_MINUTE));
-        setEpgStatusNote(`EPG: пауза ${minsLeft} мин после сбоя (нажмите EPG для повтора)`);
+        setEpgStatusNote(`EPG: пауза ${minsLeft} мин после сбоя (нажмите кнопку обновления для повтора)`);
         return;
       }
       const slot = getEpgSlotKey();
       const playlistKey = getPlaylistCacheKey(activeSource || playlistSource);
       const cachedSlot = !isManual ? loadEpgSlotCache(slot, target, playlistKey, false) : null;
       if (cachedSlot && cachedSlot.map && cachedSlot.map.size) {
-        const totalIds = getPlaylistTvgIdSet().size;
-        const cachedIdsCount = Array.isArray(cachedSlot.tvgIds) ? cachedSlot.tvgIds.length : collectMatchedTvgIds(cachedSlot.map).length;
-        const coverageOk = totalIds === 0 || cachedIdsCount >= Math.floor(totalIds * EPG_CACHE_COVERAGE_RATIO);
         epgProgramMap = cachedSlot.map;
-        epgLoadedLabel = cachedSlot.fromMemory ? `${slot} (память)` : `${slot} (кэш)`;
+        epgLoadedLabel = `${epgSlotName(slot)} • память`;
         epgLastError = '';
         const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
-        setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • каналов: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
+        const cachedMatched = Number(cachedSlot.matchedCount) || 0;
+        const coverageOk = matched > 0 && (!cachedMatched || matched >= Math.floor(cachedMatched * 0.8));
+        setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • совпало: ${matched}/${channels.length} • сейчас: ${countCurrentEpgChannels()}${epgCoverageNote()}`);
         logUnmatchedEpgChannels({ source: cachedSlot.fromMemory ? 'memory' : 'cache', slot, url: target });
         refreshChannelEpgLabels();
         enablePiconLogos();
         if (coverageOk) return;
+        appLog('info', 'EPG', `Кэш покрывает меньше каналов (${matched} против ${cachedMatched}) - перезагружаю источник`);
       }
       if (epgInFlightPromise) {
         appLog('info', 'EPG', 'Загрузка уже идёт - ждём текущий запрос');
@@ -5237,7 +4865,6 @@
         let parsedMap = null;
         let lastErr = 'нет ответа';
         const t0 = performance.now();
-        let viaProxy = false;
         const epgCandidates = (isHttpsPage() && /^http:\/\//i.test(target))
           ? [upgradeToHttps(target), target]
           : [target];
@@ -5269,16 +4896,17 @@
         epgLoadedLabel = formatNetworkShortUrl(target);
         epgLastError = '';
         clearDeadEpgUrl(target);
+        const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
         saveEpgSlotCache(slot, {
           url: target,
           playlistKey,
           label: epgLoadedLabel,
           map: epgProgramMap,
-          savedAt: Date.now()
+          savedAt: Date.now(),
+          matchedCount: matched
         });
-        const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
-        setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • каналов: ${epgProgramMap.size} • совпало: ${matched}/${channels.length}`);
-        logUnmatchedEpgChannels({ source: viaProxy ? 'proxy' : 'network', slot, url: target, durationMs, force: true });
+        setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • совпало: ${matched}/${channels.length} • сейчас: ${countCurrentEpgChannels()}${epgCoverageNote()}`);
+        logUnmatchedEpgChannels({ source: 'network', slot, url: target, durationMs, force: true });
         refreshChannelEpgLabels();
         enablePiconLogos();
         if (isManual) showStatus(`EPG обновлён (${epgLoadedLabel}, совпало ${matched})`);
@@ -5302,6 +4930,7 @@
     const epgUrlInput = $('epgUrlInput');
     const epgFileBtn = $('epgFileBtn');
     const epgLoadBtn = $('epgLoadBtn');
+    const epgClearBtn = $('epgClearBtn');
     const epgFileInput = $('epgFileInput');
     if (showEpgSetting) {
       showEpgSetting.checked = epgEnabled;
@@ -5323,14 +4952,21 @@
         }
       });
     }
+    const setEpgLoadBusy = (busy) => {
+      if (!epgLoadBtn) return;
+      epgLoadBtn.classList.toggle('is-busy', Boolean(busy));
+      epgLoadBtn.setAttribute('aria-busy', busy ? 'true' : 'false');
+    };
     const applyEpgUrlAndLoad = (isManual = false) => {
       const val = cleanUrl(epgUrlInput?.value || '');
       epgCustomUrl = (val && val !== epgPlaylistUrl) ? val : '';
       saveEpgState();
       syncEpgSettingsUI();
-      if (epgEnabled || isManual) {
-        loadEpgSource(epgCustomUrl || epgPlaylistUrl, { isManual: true });
-      }
+      if (!epgEnabled && !isManual) return Promise.resolve();
+      setEpgLoadBusy(true);
+      return loadEpgSource(epgCustomUrl || epgPlaylistUrl || DEFAULT_EPG_URL, { isManual: true })
+        .catch(() => {})
+        .finally(() => setEpgLoadBusy(false));
     };
     epgUrlInput?.addEventListener('change', () => applyEpgUrlAndLoad(false));
     epgUrlInput?.addEventListener('keydown', (e) => {
@@ -5340,6 +4976,19 @@
       }
     });
     epgLoadBtn?.addEventListener('click', () => applyEpgUrlAndLoad(true));
+    epgUrlInput?.addEventListener('input', () => {
+      if (epgClearBtn) epgClearBtn.hidden = !String(epgUrlInput.value || '').trim();
+    });
+    epgClearBtn?.addEventListener('click', () => {
+      if (epgUrlInput) epgUrlInput.value = '';
+      epgCustomUrl = '';
+      epgPlaylistUrl = '';
+      saveEpgState();
+      syncEpgSettingsUI();
+      setEpgLoadBusy(true);
+      loadEpgSource(DEFAULT_EPG_URL, { isManual: true }).catch(() => {}).finally(() => setEpgLoadBusy(false));
+      showStatus('Адрес EPG очищен, загружается источник по умолчанию');
+    });
     epgFileBtn?.addEventListener('click', () => epgFileInput?.click());
     epgFileInput?.addEventListener('change', async () => {
       const file = epgFileInput.files?.[0];
@@ -5373,14 +5022,16 @@
       const slot = getEpgSlotKey(src);
       const playlistKey = getPlaylistCacheKey(src);
       const headerEpg = cleanUrl(parsed?.urlTvg || '');
+      const headerUsable = headerEpg && headerEpg !== LEGACY_EPG_URL ? headerEpg : '';
+      const userEpg = cleanUrl(epgCustomUrl || '');
+      const userEpgExplicit = userEpg && userEpg !== DEFAULT_EPG_URL ? userEpg : '';
 
-      // --- primary ---
       if (slot === 'primary') {
-        const targetUrl = headerEpg || (epgCustomUrl || DEFAULT_EPG_URL);
+        const targetUrl = userEpgExplicit || headerUsable || DEFAULT_EPG_URL;
         const hit = loadEpgSlotCache('primary', targetUrl, playlistKey, true);
         if (hit && hit.map && hit.map.size) {
           epgProgramMap = hit.map;
-          epgLoadedLabel = `primary • ${hit.label || 'кэш'}`;
+          epgLoadedLabel = `${epgSlotName('primary')} • ${hit.label || 'кэш'}`;
           epgLastError = '';
           refreshChannelEpgLabels();
           if ((Date.now() - (hit.savedAt || 0)) < EPG_TTL_MS) {
@@ -5390,58 +5041,51 @@
         }
         if (targetUrl) {
           setEpgStatusNote('EPG: обновление из кэша/сети...');
-          loadEpgSource(targetUrl);
+          loadEpgSource(targetUrl).catch(() => {});
         }
         return;
       }
 
-      // --- secondary / custom / local ---
-      // 1) try dedicated secondary memory cache for this playlist
-      const secHit = loadEpgSlotCache('secondary', headerEpg || '', playlistKey, true);
+      const secHit = loadEpgSlotCache('secondary', headerUsable || '', playlistKey, true);
       if (secHit && secHit.map && secHit.map.size) {
         epgProgramMap = secHit.map;
-        epgLoadedLabel = `secondary • ${secHit.label || 'кэш'}`;
+        epgLoadedLabel = `${epgSlotName('secondary')} • ${secHit.label || 'кэш'}`;
         epgLastError = '';
         refreshChannelEpgLabels();
         if ((Date.now() - (secHit.savedAt || 0)) < EPG_TTL_MS) {
-          logUnmatchedEpgChannels({ source: 'memory-fresh', slot, url: headerEpg });
+          logUnmatchedEpgChannels({ source: 'memory-fresh', slot, url: headerUsable });
           return;
         }
       }
 
-      // 2) fallback: reuse primary EPG map (often same channels / same tvg-ids)
       if (primaryEpgMemoryCache && primaryEpgMemoryCache.map && primaryEpgMemoryCache.map.size) {
         epgProgramMap = cloneProgramMap(primaryEpgMemoryCache.map);
         epgLoadedLabel = 'из основного EPG';
         epgLastError = '';
         refreshChannelEpgLabels();
-        // still try to refresh secondary source in background if header has its own EPG
-        if (headerEpg) {
-          loadEpgSource(headerEpg, { isManual: false }).then(() => {
-            // after successful load, loadEpgSource will call saveEpgSlotCache with current slot
+        if (headerUsable) {
+          loadEpgSource(headerUsable, { isManual: false }).then(() => {
           }).catch(() => {});
         }
         return;
       }
 
-      // 3) no primary cache and no header → empty
-      if (!headerEpg) {
+      if (!headerUsable) {
         epgProgramMap = new Map();
         epgLoadedLabel = '';
         refreshChannelEpgLabels();
         return;
       }
 
-      // 4) fetch secondary EPG and keep it in secondary memory cache
       (async () => {
-        const secEpgUrl = (isHttpsPage() && /^http:\/\//i.test(headerEpg)) ? upgradeToHttps(headerEpg) : headerEpg;
+        const secEpgUrl = (isHttpsPage() && /^http:\/\//i.test(headerUsable)) ? upgradeToHttps(headerUsable) : headerUsable;
         try {
           setEpgStatusNote('EPG: загрузка (доп. плейлист)...');
           const res = await fetchWithTimeout(secEpgUrl, {
             cache: 'no-store', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer'
           }, EPG_SECONDARY_FETCH_TIMEOUT_MS);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const parsedMap = await streamParseXmltvResponse(res, headerEpg);
+          const parsedMap = await streamParseXmltvResponse(res, headerUsable);
           if (parsedMap && parsedMap.size) {
             epgProgramMap = parsedMap;
             epgLoadedLabel = formatNetworkShortUrl(secEpgUrl);
@@ -5451,13 +5095,13 @@
               playlistKey,
               label: epgLoadedLabel,
               map: parsedMap,
-              savedAt: Date.now()
+              savedAt: Date.now(),
+              matchedCount: channels.filter(c => Boolean(getCurrentEpgInfo(c))).length
             });
             refreshChannelEpgLabels();
             logUnmatchedEpgChannels({ source: 'network', slot: 'secondary', url: secEpgUrl });
           }
         } catch (err) {
-          // keep whatever we already have (do not wipe primary fallback)
           if (!epgProgramMap.size) {
             epgProgramMap = new Map();
             epgLoadedLabel = '';
@@ -5474,11 +5118,10 @@
       if (epgEnabled && epgProgramMap.size) refreshChannelEpgLabels();
     }, EPG_TICK_MS);
 
-            // Блок запуска: первичная загрузка плейлиста и EPG при открытии страницы
     loadPlaylist();
     const startBackgroundEpg = () => {
       if (epgEnabled && !epgProgramMap.size) {
-        loadEpgSource(epgCustomUrl || epgPlaylistUrl || DEFAULT_EPG_URL).finally(() => enablePiconLogos());
+        loadEpgSource(epgCustomUrl || epgPlaylistUrl || DEFAULT_EPG_URL).catch(() => {}).finally(() => enablePiconLogos());
       } else {
         enablePiconLogos();
       }
@@ -5488,6 +5131,6 @@
     } else {
       setTimeout(startBackgroundEpg, EPG_STARTUP_DELAY_MS);
     }
-  </script>
-</body>
-</html>
+  </script><div class="group-menu" role="listbox"><button type="button" class="group-option active" role="option" aria-selected="true">Все категории</button></div>
+
+</body></html>
