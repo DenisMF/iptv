@@ -4270,7 +4270,7 @@ const unlockSoundOnGesture = (ev) => {
 
         // ===================== ПОДСИСТЕМА ТЕЛЕПРОГРАММЫ (EPG / XMLTV) =====================
 const EPG_STATE_KEY = 'denismf_iptv_epg_state_v1';
-    const DEFAULT_EPG_URL = 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/epg2.xml.gz';
+    const DEFAULT_EPG_URL = 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz';
     const savedEpgState = readJson(EPG_STATE_KEY, { enabled: false, customUrl: DEFAULT_EPG_URL, playlistUrl: '' });
     let epgEnabled = typeof savedEpgState.enabled === 'boolean' ? savedEpgState.enabled : false;
     let epgCustomUrl = cleanUrl(savedEpgState.customUrl || DEFAULT_EPG_URL);
