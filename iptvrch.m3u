@@ -2934,6 +2934,10 @@ https://bl.rutube.ru/livestream/76de13007ff82a001f786f148e9fd39a/index.m3u8?s=_D
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/25a96d214a176541fba1d342ac760ee9/index.m3u8?s=f4JjhI17hfYZ2Jjki2I62A&e=2096218384&scheme=https
 
+#EXTINF:-1 group-title="Детские" tvg-id="2na2"" tvg-logo="https://pic.rtbcdn.ru/video/8f/81/8f81d6eee5dd79054a3559dea18c1175.jpg?width=200",2x2
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
+https://bl.rutube.ru/livestream/392b4686b770bae2da6bf5ac4574add5/index.m3u8?s=UHl1aj32QF5YApI00ikJaA&e=2096217006&scheme=https
+
 #EXTINF:-1 group-title="Детские" tvg-id="smotrim-100-detskoe" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/901/595/3.png",Смотрим 100% Детское
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://stream.smotrim.ru/hls3/fasttv05/playlist.m3u8?entity=channel&id=397&sign=3f2815ff49d992157fb3d2e817d17cfa
@@ -3045,14 +3049,6 @@ https://bl.rutube.ru/livestream/b1eb8e90d7e636677b3eb73b4fcbb717/index.m3u8?s=O3
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/e7e04192431a24a750fd8704fa221461/index.m3u8?s=GC-WbcJXWdaRWjlnG_sD9g&e=2096218297&scheme=https
 
-#EXTINF:-1 group-title="Музыка" tvg-id="mixm-tv" tvg-logo="https://smotret-online.tv/images/mixm-tv.png",MIXM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/88eba514854a55d87a4b66b66b1977e7/index.m3u8?s=8NxPwi13nb4ePupM2cnt9Q&e=2096300656&scheme=https
-
-#EXTINF:-1 group-title="Музыка" tvg-id="no_epg_music" tvg-logo="https://www.cableman.ru/sites/default/files/illi.png",Илли ТВ
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-https://bl.rutube.ru/livestream/eda2da42eea89951e4135141a30915f7/index.m3u8?s=SzNqUPxEFk9jj3Wy74C-6g&e=2096300730&scheme=https
-
 #EXTINF:-1 group-title="Музыка" tvg-id="deluxe-dance-de" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4djibmhk079s3jpkng.png",Deluxe Dance
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/47fdffd6ab82bbab0a19039d7018839f/index.m3u8?s=5iVKech65NpuxgeUevT0Hg&e=2068506968&scheme=https
@@ -3083,7 +3079,7 @@ http://s45177.cdn.ngenix.net/hls/CH_R02_MATURTV/variant.m3u8
 
 #EXTINF:-1 group-title="Музыка" tvg-id="radio-strana-fm-tv" tvg-logo="https://cdn.ruwiki.ru/ruwiki/files/thumb/d/d8/Логотип_радиостанции_Страна_FM.png/299px-Логотип_радиостанции_Страна_FM.png",Страна ФМ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://live.stranafm.cdnvideo.ru/stranafm/stranafm_hd.sdp/playlist.m3u8
+https://live.stranafm.cdnvideo.ru/stranafm/stranafm_hd.sdp/playlist.m3u8
 
 #EXTINF:-1 group-title="Музыка" tvg-id="shanson-tv" tvg-logo="https://pic.rtbcdn.ru/user/bc/b3/bcb3ca796e4c117f6be32aa27cd0b98d.jpg?width=200",Шансон-TB
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -3091,7 +3087,7 @@ http://hls-shansontv.cdnvideo.ru/shansontv/shansontv.sdp/playlist.m3u8
 
 #EXTINF:-1 group-title="Музыка" tvg-id="no_epg_music" tvg-logo="https://avatars.mds.yandex.net/i?id=35248ffcd19091c529ff2033c07ad903_sr-13618325-images-thumbs&n=13&n=13&w=345&h=230",CHD-TV Rock
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://194.26.229.213/chdtv_rock/index.m3u8
+https://194.26.229.213/chdtv_rock/index.m3u8
 
 #EXTINF:-1 group-title="Музыка" tvg-id="no_epg_music" tvg-logo="https://smotret.tv/images/chd-tv-ru-rock.webp",CHD-TV RU Rock HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
