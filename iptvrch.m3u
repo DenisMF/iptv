@@ -1,6 +1,6 @@
 #EXTM3U deinterlace=1 m3uautoload=1 url-tvg="https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/EPG_LITE.xml.gz"
 
-#EXTINF:-1 tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",Автор DenisMF denismf.github.io
+#EXTINF:-1 group-title="Эфирные" tvg-id="no_epg" tvg-logo="https://avatars.githubusercontent.com/u/7298815?v=4",Автор DenisMF denismf.github.io
 https://denismf.github.io/iptv/logo.mp4
 
 #EXTINF:-1 group-title="Эфирные" tvg-id="pervy" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}" tvg-logo="https://pic.rtbcdn.ru/video/2025-09-21/24/95/2495f5c3038d85c003c2c5a69f874407.jpg?width=200",Первый канал
@@ -572,6 +572,10 @@ http://rt-nw-murm-htlive.cdn.ngenix.net/hls/CH_R03_ARCTIC/variant.m3u8
 #EXTINF:-1 group-title="Региональные" tvg-id="arktika-24",Арктика 24 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://live-gtrk.smotrim.ru/vgtrk/arhangelsk/arktika24-hd/index.m3u8
+
+#EXTINF:-1 group-title="Региональные" tvg-id="arxyz24" channelId="313",Архыз-24
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
+http://live.mediacdn.ru/sr1/arhis24/playlist.m3u8
 
 #EXTINF:-1 group-title="Региональные" tvg-id="arxyz24" channelId="313" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Архыз-24 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -1244,6 +1248,10 @@ http://rt-sth-stavr-htlive.cdn.ngenix.net/hls/CH_R03_STV-PLUS/variant.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://rt-sth-stavr-htlive.cdn.ngenix.net/hls/CH_R03_OTT_STH_STAVR_STV-PLUS/variant.m3u8
 
+#EXTINF:-1 group-title="Региональные" tvg-id="sever",Север
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
+https://live2.mediacdn.ru/sr1/sever/playlist_hdhigh.m3u8
+
 #EXTINF:-1 group-title="Региональные" tvg-id="sever" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Север (Нарьян-Мар)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://rt-nw-arkh-htlive.cdn.ngenix.net/hls/CH_R01_SEVER/variant.m3u8
@@ -1255,6 +1263,10 @@ https://live-gtrk.smotrim.ru/vgtrk/novosibirsk/sibir24-hd/index.m3u8
 #EXTINF:-1 group-title="Региональные" tvg-id="sochi24" tvg-name="Сочи24" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Сочи24 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 http://rt-sth-krdar-htlive.cdn.ngenix.net/hls/CH_R01_MAKS241/variant.m3u8
+
+#EXTINF:-1 group-title="Региональные" tvg-id="sojuzny",Союзный
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
+https://live3.mediacdn.ru/sr1/tro/playlist_1.5M.m3u8
 
 #EXTINF:-1 group-title="Региональные" tvg-id="surgut-24" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",Сургут 24
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -2956,9 +2968,6 @@ http://1.1usd.tv/ch2124/mono.m3u8?token=1usdtv_klmnop.v2_61jgxR4fGOBHKd--fzmfvV2
 #EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч! Футбол 3
 http://1.1usd.tv/ch2125/mono.m3u8?token=1usdtv_klmnop.v2__1o0yuEHEL1UDUYu3okPqtnRArhqRXTePQWwlN8KclCZ398IL9udavPZD4wHuFWiGRhtCVlbec5ivx-kKhZw
 
-#EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч Футбол 3
-http://185.57.68.33/110/index.m3u8
-
 #EXTINF:-1 group-title="Спорт" tvg-id="start" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dkkbmhk079s3jppv0.png",Старт
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://bl.webcaster.pro/media/playlist/api_free_fd14ed34164a52d1090e4cb9db93683f/4_79276517/480p/d33bbf3e6ac7c41524eae5d1c3d9258d/4873167902.m3u8?live=15&ref=https://tvstart.ru/channels/tv-start/
@@ -3782,10 +3791,6 @@ https://bl.rutube.ru/livestream/4004c8f6817b9ae1bd0d418905ae2b02/index.m3u8?s=e6
 #EXTINF:-1 group-title="Познавательные" tvg-id="id-xtra-eu" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-04/69/0c/690cbd1fad8f12549bc74f7d6fd5fbac.jpg?width=200",ID Xtra
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
 https://bl.rutube.ru/livestream/a91d58870b9a0d23b2309d020ac4b354/index.m3u8?s=qFqb8XS3QzSzBDPF49_9Ow&e=2096203894&scheme=https
-
-#EXTINF:-1 group-title="Познавательные" tvg-id="id-xtra-eu" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-04/69/0c/690cbd1fad8f12549bc74f7d6fd5fbac.jpg?width=200",ID Xtra HD
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-https://tvcdnpotok.com/570/index.m3u8?wmsAuthSign=f35fb61034b4388c588e56bfa4b0581e-1798525644-02i642i591i901
 
 #EXTINF:-1 group-title="Познавательные" tvg-id="id-xtra-eu" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-04/69/0c/690cbd1fad8f12549bc74f7d6fd5fbac.jpg?width=200",Investigation Discovery
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
