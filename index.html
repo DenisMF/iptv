@@ -1310,7 +1310,7 @@ input, select, button {
         <span class="ico brand-ico" data-ico="tv" data-ico-size="18" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"></rect><path d="M10 9.2 15.2 11.5 10 13.8z" fill="currentColor" stroke="none"></path><path d="M8.5 21h7"></path></svg></span>
         IPTV Плеер
       </h1>
-      <span class="build-ver" id="buildVersion" title="Версия сборки кода">261229-0310</span>
+      <span class="build-ver" id="buildVersion" title=""></span>
       <button type="button" class="brand-badge" id="aboutBtn" title="О плеере: возможности, управление и версия" aria-label="О плеере">DenisMF</button>
     </div>
 
@@ -1426,7 +1426,7 @@ input, select, button {
       </div>
       <div class="about-meta">
         <span>Автор: <b>DenisMF</b></span>
-        <span>Версия: <code id="aboutBuildVersion">261229-0310</code></span>
+        <span>Версия: <code id="aboutBuildVersion"></code></span>
         <span>Хранение настроек: <code>localStorage</code></span>
       </div>
       <p>Простой плеер для телеканалов прямо в браузере. Ничего устанавливать и регистрировать не нужно - избранное, настройки и сохранённые списки остаются только на вашем устройстве.</p>
@@ -1523,7 +1523,7 @@ input, select, button {
     <!-- ===================== ЛОГИКА ПРИЛОЖЕНИЯ (JAVASCRIPT) ===================== -->
 <script>
         // Версия текущей сборки (формат ГГММДД-ЧЧММ) — отображается в шапке, окне «О плеере» и имени бэкапа
-const BUILD_VERSION = '261229-0310';
+const BUILD_VERSION = '261229-0648';
         // Встроенные предустановленные плейлисты (ключ -> короткое имя, полное имя, URL)
 const PLAYLIST_PRESETS = {
       denismf: { shortLabel: 'Основной', label: 'Основной плейлист', url: 'https://denismf.github.io/iptv/iptvrch.m3u' },
@@ -1640,8 +1640,8 @@ const hydrateIcons = (root = document) => {
 const CATCHUP_ARCHIVE_GROUP = '__CATCHUP__';
         // Ключ localStorage для временно недоступных URL EPG (чтобы не спамить запросами)
 const EPG_DEAD_URLS_KEY = 'denismf_iptv_epg_dead_v1';
-        // Базовый лимит размера EPG-файла (80 МБ)
-const EPG_MAX_BYTES = 80 * 1024 * 1024;
+        // Базовый лимит размера EPG-файла (300 МБ)
+const EPG_MAX_BYTES = 300 * 1024 * 1024;
         // Время жизни кэша EPG в памяти (3 часа)
 const EPG_TTL_MS = 3 * 3600 * 1000;
 
@@ -1658,11 +1658,11 @@ const MS_PER_MINUTE = 60 * 1000;
     const EPG_STALE_GRACE_MS          = 30 * 60000;
     const EPG_DEAD_MAX_ENTRIES        = 30;
     const EPG_DEAD_TTL_MS             = 20 * MS_PER_MINUTE;
-    const EPG_FETCH_TIMEOUT_MS        = 60 * 1000;
-    const EPG_SECONDARY_FETCH_TIMEOUT_MS = 30 * 1000;
+    const EPG_FETCH_TIMEOUT_MS        = 180 * 1000; // 3 минуты на скачивание и распаковку большого EPG в фоне
+    const EPG_SECONDARY_FETCH_TIMEOUT_MS = 120 * 1000; // 2 минуты для доп. плейлиста
     const EPG_TICK_MS                 = 60 * 1000;
-    const EPG_STARTUP_DELAY_MS        = 900;
-    const EPG_IDLE_TIMEOUT_MS         = 1500;
+    const EPG_STARTUP_DELAY_MS        = 1200; // Мягкая задержка перед фоновым стартом EPG
+    const EPG_IDLE_TIMEOUT_MS         = 2500; // Больше времени браузеру на первый кадр видео
 
     const PLAYLIST_FETCH_TIMEOUT_MS   = 2500;
 
@@ -2087,7 +2087,10 @@ const buildVersionEl = $('buildVersion');
     const nextChannelBtn = $('nextChannelBtn');
     hydrateIcons(document);
 
-    if (buildVersionEl) buildVersionEl.textContent = BUILD_VERSION;
+    if (buildVersionEl) {
+      buildVersionEl.textContent = BUILD_VERSION;
+      buildVersionEl.title = `Версия сборки кода: ${BUILD_VERSION}`;
+    }
     if (aboutBuildVersionEl) aboutBuildVersionEl.textContent = BUILD_VERSION;
     customPlaylistInput.value = playlistSource.mode === 'local' ? '' : playlistSource.customUrl;
     video.muted = Boolean(readJson(MUTE_STATE_KEY, false));
@@ -2805,7 +2808,7 @@ function saveSettings() { writeJson(SETTINGS_KEY, settings); applySettings(); }
       try { localStorage.removeItem(LAST_CHANNEL_KEY); } catch {}
       try { localStorage.removeItem(FAVORITES_BY_PLAYLIST_KEY); } catch {}
       try { localStorage.removeItem(EPG_STATE_KEY); } catch {}
-      clearEpgSlotCache('primary');
+      clearEpgSlotCache('primary'); clearEpgIdbCache();
       try { localStorage.removeItem(EPG_DEAD_URLS_KEY); } catch {}
       epgEnabled = false;
       epgCustomUrl = DEFAULT_EPG_URL;
@@ -2995,7 +2998,7 @@ async function loadPlaylist(options = {}) {
         const parsed = parseM3U(text);
         if (!parsed.valid) throw new Error(parsed.reason || 'Некорректный формат плейлиста');
         const headerEpgUrl = cleanUrl(parsed.urlTvg || '');
-        if (headerEpgUrl && headerEpgUrl !== LEGACY_EPG_URL && typeof saveEpgState === 'function') {
+        if (headerEpgUrl && typeof saveEpgState === 'function') {
           epgPlaylistUrl = headerEpgUrl;
           saveEpgState();
           if (typeof syncEpgSettingsUI === 'function') syncEpgSettingsUI();
@@ -3186,7 +3189,7 @@ function applyLocalPlaylistText(text, fileName = 'Локальный файл') 
       populateGroups(allGroups);
       renderChannels();
       const headerEpgUrl = cleanUrl(parsed.urlTvg || '');
-      if (headerEpgUrl && headerEpgUrl !== LEGACY_EPG_URL && typeof saveEpgState === 'function') {
+      if (headerEpgUrl && typeof saveEpgState === 'function') {
         epgPlaylistUrl = headerEpgUrl;
         saveEpgState();
         if (typeof syncEpgSettingsUI === 'function') syncEpgSettingsUI();
@@ -4267,11 +4270,10 @@ const unlockSoundOnGesture = (ev) => {
 
         // ===================== ПОДСИСТЕМА ТЕЛЕПРОГРАММЫ (EPG / XMLTV) =====================
 const EPG_STATE_KEY = 'denismf_iptv_epg_state_v1';
-    const LEGACY_EPG_URL = 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/epg.xml';
     const DEFAULT_EPG_URL = 'https://raw.githubusercontent.com/Lorax121/epg_v2/main/data/epg2.xml.gz';
     const savedEpgState = readJson(EPG_STATE_KEY, { enabled: false, customUrl: DEFAULT_EPG_URL, playlistUrl: '' });
     let epgEnabled = typeof savedEpgState.enabled === 'boolean' ? savedEpgState.enabled : false;
-    let epgCustomUrl = cleanUrl(!savedEpgState.customUrl || savedEpgState.customUrl === LEGACY_EPG_URL ? DEFAULT_EPG_URL : savedEpgState.customUrl);
+    let epgCustomUrl = cleanUrl(savedEpgState.customUrl || DEFAULT_EPG_URL);
     let epgPlaylistUrl = cleanUrl(savedEpgState.playlistUrl || '');
     let epgProgramMap = new Map();
     let epgLoadedLabel = '';
@@ -4348,6 +4350,8 @@ function saveEpgSlotCache(slot, { url = '', playlistKey = '', label = '', map = 
       };
       if (slot === 'primary') primaryEpgMemoryCache = entry;
       else secondaryEpgMemoryCache = entry;
+      // Асинхронно сохраняем компактный срез (только нужные tvg-id) в IndexedDB на 3 часа
+      saveEpgIdbCache(slot, entry).catch(() => {});
     }
 
         // Загружает EPG из кэша в памяти с проверкой срока годности (TTL) и актуальности
@@ -4372,6 +4376,142 @@ function clearEpgSlotCache(slot) {
       if (slot === 'primary') primaryEpgMemoryCache = null;
       else if (slot === 'secondary') secondaryEpgMemoryCache = null;
     }
+
+    // ===================== ПОСТОЯННЫЙ 3-ЧАСОВОЙ КЭШ EPG (INDEXEDDB) =====================
+    // Хранит компактный срез телепрограммы только по tvg-id и ключам каналов текущего плейлиста.
+    // Позволяет не скачивать заново большой XMLTV (десятки МБ) при перезагрузке вкладки в течение 3 часов.
+    const EPG_IDB_NAME = 'denismf_iptv_epg_cache_v1';
+    const EPG_IDB_STORE = 'epg_slots';
+    const EPG_IDB_VERSION = 1;
+    let epgIdbPromise = null;
+
+    // Открывает (или создаёт) базу IndexedDB; возвращает null, если API недоступен (например, в приватном режиме)
+    function openEpgIdb() {
+      if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+      if (epgIdbPromise) return epgIdbPromise;
+      epgIdbPromise = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(EPG_IDB_NAME, EPG_IDB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(EPG_IDB_STORE)) {
+              db.createObjectStore(EPG_IDB_STORE, { keyPath: 'slot' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+      return epgIdbPromise;
+    }
+
+    // Сохраняет срез EPG (уже отфильтрованный по tvg-id) в IndexedDB для заданного слота ('primary' / 'secondary')
+    async function saveEpgIdbCache(slot, entry) {
+      if (!entry || !entry.map || !entry.map.size) return false;
+      const db = await openEpgIdb();
+      if (!db) return false;
+      try {
+        const now = Date.now();
+        // Сохраняем передачи от недавнего прошлого (-2ч) до будущего, чтобы не раздувать базу
+        const minSaveTs = now - 2 * MS_PER_HOUR;
+        const entriesArr = [];
+        let progCount = 0;
+        let maxStop = Number(entry.map.__maxStop) || 0;
+        for (const [k, arr] of entry.map.entries()) {
+          if (!k || !Array.isArray(arr) || !arr.length) continue;
+          const filtered = arr.filter(p => (Number(p.stop) || Number(p.start) || 0) >= minSaveTs);
+          if (!filtered.length) continue;
+          entriesArr.push([k, filtered]);
+          progCount += filtered.length;
+        }
+        const payload = {
+          slot,
+          url: cleanUrl(entry.url),
+          playlistKey: String(entry.playlistKey || ''),
+          label: String(entry.label || ''),
+          savedAt: Number(entry.savedAt) || now,
+          matchedCount: Number(entry.matchedCount) || 0,
+          progCount,
+          maxStop,
+          entries: entriesArr
+        };
+        return await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(EPG_IDB_STORE, 'readwrite');
+            tx.objectStore(EPG_IDB_STORE).put(payload);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch {
+            resolve(false);
+          }
+        });
+      } catch {
+        return false;
+      }
+    }
+
+    // Загружает срез EPG из IndexedDB с проверкой URL, ключа плейлиста, TTL (3 часа) и актуальности передач
+    async function loadEpgIdbCache(slot, expectedUrl = '', expectedPlaylistKey = '', allowExpired = false) {
+      const db = await openEpgIdb();
+      if (!db) return null;
+      try {
+        const raw = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(EPG_IDB_STORE, 'readonly');
+            const req = tx.objectStore(EPG_IDB_STORE).get(slot);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+        if (!raw || !Array.isArray(raw.entries) || !raw.entries.length) return null;
+        const normExpected = cleanUrl(expectedUrl);
+        if (normExpected && raw.url && cleanUrl(raw.url) !== normExpected) return null;
+        if (expectedPlaylistKey && raw.playlistKey && raw.playlistKey !== expectedPlaylistKey) return null;
+        const now = Date.now();
+        const fresh = (now - (Number(raw.savedAt) || 0)) < EPG_TTL_MS;
+        const coversNow = (Number(raw.maxStop) || 0) > now;
+        if (!coversNow || (!fresh && !allowExpired)) return null;
+        const map = new Map();
+        for (const [k, arr] of raw.entries) {
+          if (k && Array.isArray(arr) && arr.length) map.set(k, arr);
+        }
+        map.__progCount = Number(raw.progCount) || 0;
+        map.__maxStop = Number(raw.maxStop) || 0;
+        return {
+          slot,
+          url: raw.url || '',
+          playlistKey: raw.playlistKey || '',
+          label: raw.label || '',
+          savedAt: Number(raw.savedAt) || 0,
+          matchedCount: Number(raw.matchedCount) || 0,
+          progCount: map.__progCount,
+          map,
+          fromIdb: true
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    // Удаляет запись слота из IndexedDB (используется при сбросе настроек)
+    async function clearEpgIdbCache(slot) {
+      const db = await openEpgIdb();
+      if (!db) return;
+      try {
+        await new Promise((resolve) => {
+          const tx = db.transaction(EPG_IDB_STORE, 'readwrite');
+          if (slot) tx.objectStore(EPG_IDB_STORE).delete(slot);
+          else tx.objectStore(EPG_IDB_STORE).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {}
+    }
+
 
         // Сохраняет настройки EPG (вкл/выкл, свой URL, URL из плейлиста) в localStorage
 function saveEpgState() {
@@ -4680,8 +4820,7 @@ function finalizeProgramMap(map) {
         // Парсит XMLTV-текст (через DOMParser для файлов <12 МБ или быстрый regex для больших)
 function parseXmltvText(xmlText, { sourceUrl = '' } = {}) {
       if (typeof xmlText !== 'string' || !xmlText.trim()) throw new Error('Пустой EPG');
-      const hardLimit = Math.max(EPG_MAX_BYTES, 300 * 1024 * 1024);
-      if (xmlText.length > hardLimit) throw new Error(`XMLTV слишком большой (>${Math.round(hardLimit / (1024 * 1024))} МБ)`);
+      if (xmlText.length > EPG_MAX_BYTES) throw new Error(`XMLTV слишком большой (>${Math.round(EPG_MAX_BYTES / (1024 * 1024))} МБ)`);
       const cleanXml = xmlText.replace(/^\uFEFF/, '');
       if (!/<tv[\s>]/i.test(cleanXml)) throw new Error('Ответ не похож на XMLTV');
 
@@ -5026,16 +5165,26 @@ async function loadEpgSource(sourceUrl, { isManual = false, rawXml = '', label =
       }
       const slot = getEpgSlotKey();
       const playlistKey = getPlaylistCacheKey(activeSource || playlistSource);
-      const cachedSlot = !isManual ? loadEpgSlotCache(slot, target, playlistKey, false) : null;
+      let cachedSlot = !isManual ? loadEpgSlotCache(slot, target, playlistKey, false) : null;
+      if (!cachedSlot && !isManual) {
+        // Если в оперативной памяти пусто (например, после перезагрузки вкладки) — пробуем 3-часовой кэш IndexedDB
+        cachedSlot = await loadEpgIdbCache(slot, target, playlistKey, false);
+        if (cachedSlot && cachedSlot.map && cachedSlot.map.size) {
+          // Прогреваем кэш в памяти, чтобы дальнейшие переключения были мгновенными
+          if (slot === 'primary') primaryEpgMemoryCache = cachedSlot;
+          else secondaryEpgMemoryCache = cachedSlot;
+        }
+      }
       if (cachedSlot && cachedSlot.map && cachedSlot.map.size) {
         epgProgramMap = cachedSlot.map;
-        epgLoadedLabel = `${epgSlotName(slot)} • память`;
+        const cacheKind = cachedSlot.fromIdb ? 'кэш 3ч (IndexedDB)' : 'память 3ч';
+        epgLoadedLabel = `${epgSlotName(slot)} • ${cacheKind}`;
         epgLastError = '';
         const matched = channels.filter(c => Boolean(getCurrentEpgInfo(c))).length;
         const cachedMatched = Number(cachedSlot.matchedCount) || 0;
         const coverageOk = matched > 0 && (!cachedMatched || matched >= Math.floor(cachedMatched * 0.8));
         setEpgStatusNote(`EPG: ${epgLoadedLabel} • передач: ${epgProgramMap.__progCount || 0} • совпало: ${matched}/${channels.length} • сейчас: ${countCurrentEpgChannels()}${epgCoverageNote()}`);
-        logUnmatchedEpgChannels({ source: cachedSlot.fromMemory ? 'memory' : 'cache', slot, url: target });
+        logUnmatchedEpgChannels({ source: cachedSlot.fromIdb ? 'indexeddb' : 'memory', slot, url: target });
         refreshChannelEpgLabels();
         enablePiconLogos();
         if (coverageOk) return;
@@ -5100,8 +5249,12 @@ async function loadEpgSource(sourceUrl, { isManual = false, rawXml = '', label =
         if (isManual) showStatus(`EPG обновлён (${epgLoadedLabel}, совпало ${matched})`);
       } catch (err) {
         if (abortController.signal.aborted) return;
-        markDeadEpgUrl(target);
-        epgLastError = `недоступен (${err?.message || err})`;
+        // Не блокируем URL на 20 минут из-за единичного таймаута в фоне — только при явной ошибке HTTP/сети
+        const errMsg = String(err?.message || err);
+        if (isManual || !/таймаут|timeout/i.test(errMsg)) {
+          markDeadEpgUrl(target);
+        }
+        epgLastError = `недоступен (${errMsg})`;
         setEpgStatusNote(`EPG: ${epgLastError}`);
         logDiag('EPG', { event: 'epg-load-failed', url: target, error: err?.message || String(err) });
         if (isManual) showStatus(`EPG недоступен: ${err?.message || err}`, { isError: true });
@@ -5211,7 +5364,7 @@ function syncEpgForActivePlaylist(src, parsed) {
       const slot = getEpgSlotKey(src);
       const playlistKey = getPlaylistCacheKey(src);
       const headerEpg = cleanUrl(parsed?.urlTvg || '');
-      const headerUsable = headerEpg && headerEpg !== LEGACY_EPG_URL ? headerEpg : '';
+      const headerUsable = headerEpg || '';
       const userEpg = cleanUrl(epgCustomUrl || '');
       const userEpgExplicit = userEpg && userEpg !== DEFAULT_EPG_URL ? userEpg : '';
 
