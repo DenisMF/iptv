@@ -2728,15 +2728,15 @@ https://bl.rutube.ru/livestream/efc2833169ec20a3ea61197714bea6ab/index.m3u8?s=mT
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch526" tvg-name="ch526" tvg-logo="http://1usd.tv/images/chIcons/526.png",MMA-TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch526/mono.m3u8?token=1usdtv_klmnop.v2_SFv687uSAnN4T7KdmdlBMk16HFde1PJWIt7YZD0by5fJkDx0jskYzuqlvuBeNkxujNhv5mjU4b3UyyzMJbo
+#http://1.1usd.tv/ch526/mono.m3u8?token=1usdtv_klmnop.v2_SFv687uSAnN4T7KdmdlBMk16HFde1PJWIt7YZD0by5fJkDx0jskYzuqlvuBeNkxujNhv5mjU4b3UyyzMJbo
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch037" tvg-name="ch037" tvg-logo="http://1usd.tv/images/chIcons/37.png",Бокс ТВ
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch037/mono.m3u8?token=1usdtv_klmnop.v2_cFWzXTbMXqQ3ozOWN7hist2liuSv4ISmh2Edt5dOhJN05j3riZf0C1Hafe3umzIG51VrxDyIkbVtI1oS7w
+#http://1.1usd.tv/ch037/mono.m3u8?token=1usdtv_klmnop.v2_cFWzXTbMXqQ3ozOWN7hist2liuSv4ISmh2Edt5dOhJN05j3riZf0C1Hafe3umzIG51VrxDyIkbVtI1oS7w
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch456" tvg-name="ch456" tvg-logo="http://1usd.tv/images/chIcons/456.png", Авто плюс HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch456/mono.m3u8?token=1usdtv_klmnop.v2_0DJ7cW9K5VOgZtzADsjB2FFzKPbrJ8PjF5RFslr1Zj0rk6ASahPiFiKRDN_byypYmwJ4dh8xpAm8KbgPCBI
+#http://1.1usd.tv/ch456/mono.m3u8?token=1usdtv_klmnop.v2_0DJ7cW9K5VOgZtzADsjB2FFzKPbrJ8PjF5RFslr1Zj0rk6ASahPiFiKRDN_byypYmwJ4dh8xpAm8KbgPCBI
 
 #EXTINF:-1 group-title="Спорт" tvg-id="nba-tv" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-15/de/3b/de3bbad416ed18b4c4add5931e97a771.jpg?width=200",NBA TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -2763,23 +2763,23 @@ http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-premier" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-17/d4/c6/d4c68a59dd2f846d9bbe48b69a4218c4.jpg?width=200",Матч! Премьер HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch2005/mono.m3u8?token=1usdtv_klmnop.v2_61VxaZEUSJM-XPGXQ9ph5shN0iHugAXTYSomm1A8uBl-vNMVUsVQEn9NYDhcqXb_MggfdFWaRIUSrDHg9OCl
+#http://1.1usd.tv/ch2005/mono.m3u8?token=1usdtv_klmnop.v2_61VxaZEUSJM-XPGXQ9ph5shN0iHugAXTYSomm1A8uBl-vNMVUsVQEn9NYDhcqXb_MggfdFWaRIUSrDHg9OCl
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-football1" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/60/82/6082749262968071c61e6498a21be743.jpg?width=200",Матч! Футбол 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch2123/mono.m3u8?token=1usdtv_klmnop.v2_3g3tpOhPvf4OTX8LFNcga2XDdI5vTP2f-bxlpsVddOfMzzE3SYzopoPqNRsU_E_rXYhMtd5uo9lkD5V3BEL5
+#http://1.1usd.tv/ch2123/mono.m3u8?token=1usdtv_klmnop.v2_3g3tpOhPvf4OTX8LFNcga2XDdI5vTP2f-bxlpsVddOfMzzE3SYzopoPqNRsU_E_rXYhMtd5uo9lkD5V3BEL5
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-football2" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-31/f1/d5/f1d52f00c1085bf040eba407bcade21e.jpg?width=200",Матч! Футбол 2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch2124/mono.m3u8?token=1usdtv_klmnop.v2_61jgxR4fGOBHKd--fzmfvV2YqRSBEn_uI7MJxXbZyk_iYkmDJEh1iRWP46dt0nE_eANDv79M9-KWHL69E0oQ
+#http://1.1usd.tv/ch2124/mono.m3u8?token=1usdtv_klmnop.v2_61jgxR4fGOBHKd--fzmfvV2YqRSBEn_uI7MJxXbZyk_iYkmDJEh1iRWP46dt0nE_eANDv79M9-KWHL69E0oQ
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-football3" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/85/63/85631406783b4448bcab829649c2ba9a.jpg?width=200",Матч! Футбол 3
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch2125/mono.m3u8?token=1usdtv_klmnop.v2__1o0yuEHEL1UDUYu3okPqtnRArhqRXTePQWwlN8KclCZ398IL9udavPZD4wHuFWiGRhtCVlbec5ivx-kKhZw
+#http://1.1usd.tv/ch2125/mono.m3u8?token=1usdtv_klmnop.v2__1o0yuEHEL1UDUYu3okPqtnRArhqRXTePQWwlN8KclCZ398IL9udavPZD4wHuFWiGRhtCVlbec5ivx-kKhZw
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch036" tvg-name="ch036" tvg-logo="http://1usd.tv/images/chIcons/36.png",Матч! Боец HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch036/mono.m3u8?token=1usdtv_klmnop.v2_5jqguuSz9tklJOglCLtz_lrHmJ5sVCf8iAnj2sqTQiWkcWrBTt4rJz_hoFuYo_Eg7Ncry4suQY0qkDstOg
+#http://1.1usd.tv/ch036/mono.m3u8?token=1usdtv_klmnop.v2_5jqguuSz9tklJOglCLtz_lrHmJ5sVCf8iAnj2sqTQiWkcWrBTt4rJz_hoFuYo_Eg7Ncry4suQY0qkDstOg
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-nash-sport" tvg-logo="https://pic.rtbcdn.ru/video/2026-07-30/24/75/24751760478a5a6b2272bcded955c251.jpg?width=200",Матч! Страна
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -2787,11 +2787,11 @@ https://bl.video.matchtv.ru/media/playlist/free_d10054e3245839377104585927f08479
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch056" tvg-name="ch056" tvg-logo="http://1usd.tv/images/chIcons/56.png",Матч! Игра FHD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch056/mono.m3u8?token=1usdtv_klmnop.v2_p6EelFUkVm0ybarEi2TCK6YFW4rna9YSxgesBFoTWh9DGPoFEj32BXkVCPQAUqgxizeSxUmitpP0x8wDhg
+#http://1.1usd.tv/ch056/mono.m3u8?token=1usdtv_klmnop.v2_p6EelFUkVm0ybarEi2TCK6YFW4rna9YSxgesBFoTWh9DGPoFEj32BXkVCPQAUqgxizeSxUmitpP0x8wDhg
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch055" tvg-name="ch055" tvg-logo="http://1usd.tv/images/chIcons/55.png",Матч! Арена FHD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch055/mono.m3u8?token=1usdtv_klmnop.v2_4ud8-EfC3h2fJ7FzghV3vq1_IRkBrDT9tk4LLH86jwPwQG9HFt7lRmvSeKkms4bHaYvii_PukJj3tLZK3g
+#http://1.1usd.tv/ch055/mono.m3u8?token=1usdtv_klmnop.v2_4ud8-EfC3h2fJ7FzghV3vq1_IRkBrDT9tk4LLH86jwPwQG9HFt7lRmvSeKkms4bHaYvii_PukJj3tLZK3g
 
 #EXTINF:-1 group-title="Спорт" tvg-id="1sport-ge",1TV Sport
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -2799,11 +2799,11 @@ https://tv.cdn.xsg.ge/gpb-2tv/playlist.m3u8
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch039" tvg-name="ch039" tvg-logo="http://1usd.tv/images/chIcons/39.png",Eurosport 1 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch039/mono.m3u8?token=1usdtv_klmnop.v2_k_EeBdvP59j8TwBEkWovNe9mk1kN2Jyrzd4RuVq5fZlYBHsis7kfgGjfHHv9BoFmoy6iBbveubdRjmgDqA
+#http://1.1usd.tv/ch039/mono.m3u8?token=1usdtv_klmnop.v2_k_EeBdvP59j8TwBEkWovNe9mk1kN2Jyrzd4RuVq5fZlYBHsis7kfgGjfHHv9BoFmoy6iBbveubdRjmgDqA
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch071" tvg-name="ch071" tvg-logo="http://1usd.tv/images/chIcons/71.png",Eurosport 2 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch071/mono.m3u8?token=1usdtv_klmnop.v2_QVTuvNvFWxrz1QlLOY4fdwQgZtt2ULeAOPgPsBYEF7kFybbyOwjA2TG4HMrdDK0KLLz6XkyqM7mGI0qsPQ
+#http://1.1usd.tv/ch071/mono.m3u8?token=1usdtv_klmnop.v2_QVTuvNvFWxrz1QlLOY4fdwQgZtt2ULeAOPgPsBYEF7kFybbyOwjA2TG4HMrdDK0KLLz6XkyqM7mGI0qsPQ
 
 #EXTINF:-1 group-title="Спорт" tvg-id="fightbox-hd",FightBox HD
 https://nosignal1.antenaplay.ro/hls/fightbox-hd/index.m3u8
@@ -2822,11 +2822,11 @@ https://bl.rutube.ru/livestream/362d68a2d5d5b48dbf23522573e64d57/index.m3u8?s=_G
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch475" tvg-name="ch475" tvg-logo="http://1usd.tv/images/chIcons/475.png",Viju+ Sport HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch475/mono.m3u8?token=1usdtv_klmnop.v2_e_Lb6VbVzjIoKnfl1RJyK-pIT7bYcvCdEKk90_Rcnk2cZ9A3En_8qb237pGxWlVuSAeEIb9Hdt8JI7ahEqs
+#http://1.1usd.tv/ch475/mono.m3u8?token=1usdtv_klmnop.v2_e_Lb6VbVzjIoKnfl1RJyK-pIT7bYcvCdEKk90_Rcnk2cZ9A3En_8qb237pGxWlVuSAeEIb9Hdt8JI7ahEqs
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch549" tvg-name="ch549" tvg-logo="http://1usd.tv/images/chIcons/549.png",UDAR TV HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch549/mono.m3u8?token=1usdtv_klmnop.v2_P3ZsgvMdWAoNSJbSC-Wi1-7wVJf8H125qlgBoStXk86cqX5ExbJbcQu8M1Sq9mMBXwnaR8QisaazYTXDohc
+#http://1.1usd.tv/ch549/mono.m3u8?token=1usdtv_klmnop.v2_P3ZsgvMdWAoNSJbSC-Wi1-7wVJf8H125qlgBoStXk86cqX5ExbJbcQu8M1Sq9mMBXwnaR8QisaazYTXDohc
 
 #EXTINF:-1 group-title="Спорт" tvg-id="belarus5" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/dbatu50mifebrbnh9f3g.png",Беларусь 5
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -2838,11 +2838,11 @@ https://fonbet.mediacdn.ru/live/volleyball/playlist.m3u8
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch138" tvg-name="ch138" tvg-logo="http://1usd.tv/images/chIcons/138.png",КХЛ Prime HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch138/mono.m3u8?token=1usdtv_klmnop.v2_1zYGFzsLvvlZ3EBe9Fxl9dbgeslJaQ6n6U4tLYhF5Vm4fXMlbg2dxHED50HOouPZZFAczVj_e-xAJkUwQ1Q
+#http://1.1usd.tv/ch018/mono.m3u8?token=1usdtv_klmnop.v2_1zYGFzsLvvlZ3EBe9Fxl9dbgeslJaQ6n6U4tLYhF5Vm4fXMlbg2dxHED50HOouPZZFAczVj_e-xAJkUwQ1Q
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch034" tvg-name="ch034" tvg-logo="http://1usd.tv/images/chIcons/34.png",КХЛ HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch034/mono.m3u8?token=1usdtv_klmnop.v2_DZdhV8Oi21TeARM44PA3imq7B4_qCEMhoVni6ostVZ5VPsswmxGeuhN-g-1hkovRo7IprAVZr1P0s9Bsyg
+#http://1.1usd.tv/ch034/mono.m3u8?token=1usdtv_klmnop.v2_DZdhV8Oi21TeARM44PA3imq7B4_qCEMhoVni6ostVZ5VPsswmxGeuhN-g-1hkovRo7IprAVZr1P0s9Bsyg
 
 #EXTINF:-1 group-title="Спорт" tvg-id="match-planeta" tvg-logo="https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-ott/1672343/2a0000018986d98eae1422b476dffdaa9082/orig",Матч! Планета
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -2850,11 +2850,11 @@ https://bl.video.matchtv.ru/media/playlist/free_04fc20484b40a76bf33b537081ec7bf3
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch708" tvg-name="ch708" tvg-logo="http://1usd.tv/images/chIcons/708.png",Мяч HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch708/mono.m3u8?token=1usdtv_klmnop.v2_yQLIzONF803eLf_LDv42-fopQfYCcjuk5Ew0kKq7wOfq1WwcyIOFNUZd2P-F0MlQ9QAPO80ixCH9NR9QLFQ
+#http://1.1usd.tv/ch708/mono.m3u8?token=1usdtv_klmnop.v2_yQLIzONF803eLf_LDv42-fopQfYCcjuk5Ew0kKq7wOfq1WwcyIOFNUZd2P-F0MlQ9QAPO80ixCH9NR9QLFQ
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch543" tvg-name="ch543" tvg-logo="http://1usd.tv/images/chIcons/543.png",Поединок HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch543/mono.m3u8?token=1usdtv_klmnop.v2_OiYqYWojwNcrRM_8uabuBzXVg1ZdF1cNrMz4CciQIsUyCQ7yqJVA8RWaeygr0pkPaoMvbJ_Y8OkqCb4Wurs
+#http://1.1usd.tv/ch543/mono.m3u8?token=1usdtv_klmnop.v2_OiYqYWojwNcrRM_8uabuBzXVg1ZdF1cNrMz4CciQIsUyCQ7yqJVA8RWaeygr0pkPaoMvbJ_Y8OkqCb4Wurs
 
 #EXTINF:-1 group-title="Спорт" tvg-id="start" tvg-logo="https://images.restream-media.net/imo/transform/profile=channelposter176x100/images/ch4dkkbmhk079s3jppv0.png",Старт
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
@@ -2881,8 +2881,7 @@ http://live-3.otcnet.ru/sportivny/index.m3u8
 https://xusjyfnxpsk.a.trbcdn.net/livemaster/2x3s2_live-jeoolhrj61r.smil/playlist.m3u8
 
 #EXTINF:-1 group-title="Спорт" tvg-id="ch663" tvg-name="ch663" tvg-logo="http://1usd.tv/images/chIcons/663.png",Хоккей ТВ HD
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch663/mono.m3u8?token=1usdtv_klmnop.v2_if1Up3k55YofjnOj_56Ddoa6rmb9Eh0cf0SvWcQufeTfzeyU4jTJuJdQ_nfqyGGCxbGK2pYNrsBBSBsLbcE
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.3ch18ttp://1.1usd.tv/ch663/mono.m3u8?token=1usdtv_klmnop.v2_if1Up3k55YofjnOj_56Ddoa6rmb9Eh0cf0SvWcQufeTfzeyU4jTJuJdQ_nfqyGGCxbGK2pYNrsBBSBsLbcE
 
 
 
@@ -3686,7 +3685,7 @@ https://bl.rutube.ru/livestream/a91d58870b9a0d23b2309d020ac4b354/index.m3u8?s=qF
 
 #EXTINF:-1 group-title="Познавательные" tvg-id="id-xtra-eu" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-04/69/0c/690cbd1fad8f12549bc74f7d6fd5fbac.jpg?width=200",Investigation Discovery
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
-http://1.1usd.tv/ch434/mono.m3u8?token=1usdtv_klmnop.v2_vI1XzaR2iE_C-dtEwu4gKxvnf_hT88Z_LS82Mmvp5uQa_hEj-lubz4OAM0uS31TZ1n2FJekVuTZNTEanq_s
+#http://1.1usd.tv/ch434/mono.m3u8?token=1usdtv_klmnop.v2_vI1XzaR2iE_C-dtEwu4gKxvnf_hT88Z_LS82Mmvp5uQa_hEj-lubz4OAM0uS31TZ1n2FJekVuTZNTEanq_s
 
 #EXTINF:-1 group-title="Познавательные" tvg-id="travel-channel" tvg-logo="https://pic.rtbcdn.ru/video/2026-09-04/a8/da/a8da9243c3eb734a62a1f59d758b7309.jpg?width=200",Travel Channel HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36
